@@ -1,0 +1,51 @@
+appId: com.northfield.quarterset
+---
+- launchApp:
+    appId: "com.northfield.quarterset"
+    clearState: true
+- assertVisible:
+    id: "screen_pipeline"
+- scrollUntilVisible:
+    element:
+      id: "btn_load_sample"
+    direction: DOWN
+- tapOn:
+    id: "btn_load_sample"
+- tapOn:
+    id: "btn_open_settings"
+- assertVisible:
+    id: "sheet_settings"
+- scrollUntilVisible:
+    element:
+      id: "switch_debug_pro"
+    direction: DOWN
+- tapOn:
+    id: "switch_debug_pro"
+- pressKey: Back
+- tapOn:
+    id: "nav_ledger"
+- assertVisible:
+    id: "screen_ledger"
+- tapOn:
+    id: "btn_ledger_add_deduction"
+- tapOn:
+    id: "input_ai_receipt_text"
+- inputText: "Adobe Creative Cloud 59.99"
+- hideKeyboard
+- tapOn:
+    id: "btn_ai_classify_text"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_deduction"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_deduction"
+- tapOn:
+    id: "nav_cpa_packet"
+- assertVisible:
+    id: "screen_cpa_packet"
+- assertVisible:
+    id: "btn_export_schedule_c_csv"
+- takeScreenshot: "03-schedule-c-csv-export"
+- tapOn:
+    id: "btn_export_schedule_c_csv"

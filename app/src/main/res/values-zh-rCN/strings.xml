@@ -142,4 +142,5 @@
     <string name="cd_open_settings">打开税务档案设置</string>
     <string name="cd_delete_entry">删除条目</string>
     <string name="cd_ai_classified">由 Gemini AI 智能分类</string>
+    <string name="paywall_pending_purchase">购买正在等待 Google Play 确认。付款完成后将解锁 Pro。</string>
 </resources>

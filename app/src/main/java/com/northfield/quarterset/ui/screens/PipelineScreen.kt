@@ -125,7 +125,9 @@ private fun HeroSafeHarborCard(
                     text = stringResource(R.string.pipeline_set_aside_label, activeQuarterNumber),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
                 )
+                Spacer(modifier = Modifier.width(8.dp))
                 Surface(
                     color = MaterialTheme.colorScheme.tertiaryContainer,
                     shape = MaterialTheme.shapes.small,

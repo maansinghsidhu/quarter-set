@@ -112,6 +112,7 @@
     <string name="plan_monthly_name">Aylık Pro</string>
     <string name="plan_yearly_name">Yıllık Pro (En İyi Değer)</string>
     <string name="plan_lifetime_name">Ömür Boyu Kilit Açma</string>
+    <string name="paywall_pending_purchase">Satın alma Google Play onayı bekliyor. Ödeme tamamlandığında Pro açılacaktır.</string>
 
     <string name="settings_title">Vergi Profili &amp; Defter Ayarları</string>
     <string name="settings_filing_status">IRS Dosyalama Durumu</string>

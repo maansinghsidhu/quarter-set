@@ -142,4 +142,5 @@
     <string name="cd_open_settings">Buka pengaturan profil pajak</string>
     <string name="cd_delete_entry">Hapus entri</string>
     <string name="cd_ai_classified">Diklasifikasikan oleh Gemini AI</string>
+    <string name="paywall_pending_purchase">Pembelian menunggu konfirmasi Google Play. Pro terbuka setelah pembayaran selesai.</string>
 </resources>

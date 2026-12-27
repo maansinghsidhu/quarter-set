@@ -112,6 +112,7 @@
     <string name="plan_monthly_name">Pro mensual</string>
     <string name="plan_yearly_name">Pro anual (Mejor valor)</string>
     <string name="plan_lifetime_name">Desbloqueo de por vida</string>
+    <string name="paywall_pending_purchase">Compra pendiente de confirmación en Google Play. Pro se desbloqueará al confirmarse el pago.</string>
 
     <string name="settings_title">Perfil fiscal y ajustes de mesa de trabajo</string>
     <string name="settings_filing_status">Estado civil fiscal IRS</string>

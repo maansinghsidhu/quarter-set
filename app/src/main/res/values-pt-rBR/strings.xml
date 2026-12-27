@@ -142,4 +142,5 @@
     <string name="cd_open_settings">Abrir ajustes de perfil fiscal</string>
     <string name="cd_delete_entry">Excluir entrada</string>
     <string name="cd_ai_classified">Classificado pela IA Gemini</string>
+    <string name="paywall_pending_purchase">Compra pendente de confirmação no Google Play. O Pro será liberado após a aprovação.</string>
 </resources>

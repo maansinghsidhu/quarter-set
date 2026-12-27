@@ -30,7 +30,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -44,6 +44,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.quarterset.R
 import com.northfield.quarterset.data.billing.BillingPlanId
+import com.northfield.quarterset.data.billing.BillingPlanOffer
 import com.northfield.quarterset.domain.ExportFormatter
 import com.northfield.quarterset.domain.FilingStatus
 import com.northfield.quarterset.ui.QuarterSetUiState
@@ -85,44 +86,12 @@ fun ProPaywallSheet(
                 Text(text = "• " + stringResource(resId), style = MaterialTheme.typography.bodyMedium)
             }
             state.entitlement.offers.forEach { offer ->
-                val isBestValue = offer.plan == BillingPlanId.YEARLY
-                Surface(
-                    color = if (isBestValue) {
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerLow
-                    },
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(14.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = when (offer.plan) {
-                                    BillingPlanId.MONTHLY -> stringResource(R.string.plan_monthly_name)
-                                    BillingPlanId.YEARLY -> stringResource(R.string.plan_yearly_name)
-                                    BillingPlanId.LIFETIME -> stringResource(R.string.plan_lifetime_name)
-                                },
-                                style = MaterialTheme.typography.titleSmall,
-                            )
-                            Text(
-                                text = offer.formattedPrice,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                        Button(
-                            onClick = { onSelectPlan(offer.plan) },
-                            modifier = Modifier.testTag("btn_buy_${offer.plan.name.lowercase()}"),
-                        ) {
-                            Text(stringResource(R.string.cta_subscribe))
-                        }
-                    }
-                }
+                PaywallOfferCard(offer = offer, onSelectPlan = onSelectPlan)
             }
+            PaywallStatusBanners(
+                hasPendingPurchase = state.entitlement.hasPendingPurchase,
+                statusMessage = state.entitlement.statusMessage,
+            )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 TextButton(onClick = onRestorePurchases, modifier = Modifier.testTag("btn_restore_purchases")) {
                     Text(stringResource(R.string.cta_restore_purchases))
@@ -138,6 +107,85 @@ fun ProPaywallSheet(
                 }
             }
             Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+private fun PaywallOfferCard(
+    offer: BillingPlanOffer,
+    onSelectPlan: (BillingPlanId) -> Unit,
+) {
+    val isBestValue = offer.plan == BillingPlanId.YEARLY
+    Surface(
+        color = if (isBestValue) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        },
+        shape = MaterialTheme.shapes.medium,
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = when (offer.plan) {
+                        BillingPlanId.MONTHLY -> stringResource(R.string.plan_monthly_name)
+                        BillingPlanId.YEARLY -> stringResource(R.string.plan_yearly_name)
+                        BillingPlanId.LIFETIME -> stringResource(R.string.plan_lifetime_name)
+                    },
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    text = offer.formattedPrice,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Button(
+                onClick = { onSelectPlan(offer.plan) },
+                modifier = Modifier.testTag("btn_buy_${offer.plan.name.lowercase()}"),
+            ) {
+                Text(stringResource(R.string.cta_subscribe))
+            }
+        }
+    }
+}
+
+@Composable
+private fun PaywallStatusBanners(
+    hasPendingPurchase: Boolean,
+    statusMessage: String?,
+) {
+    if (hasPendingPurchase) {
+        Surface(
+            color = MaterialTheme.colorScheme.tertiaryContainer,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth().testTag("banner_pending_purchase"),
+        ) {
+            Text(
+                text = stringResource(R.string.paywall_pending_purchase),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                modifier = Modifier.padding(10.dp),
+            )
+        }
+    }
+    statusMessage?.let { msg ->
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth().testTag("banner_billing_status"),
+        ) {
+            Text(
+                text = msg,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(10.dp),
+            )
         }
     }
 }
@@ -206,21 +254,102 @@ fun SettingsSheet(
     }
 }
 
+@Composable
+private fun PaywallOfferCard(
+    offer: BillingPlanOffer,
+    onSelectPlan: (BillingPlanId) -> Unit,
+) {
+    val isBestValue = offer.plan == BillingPlanId.YEARLY
+    Surface(
+        color = if (isBestValue) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        },
+        shape = MaterialTheme.shapes.medium,
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = when (offer.plan) {
+                        BillingPlanId.MONTHLY -> stringResource(R.string.plan_monthly_name)
+                        BillingPlanId.YEARLY -> stringResource(R.string.plan_yearly_name)
+                        BillingPlanId.LIFETIME -> stringResource(R.string.plan_lifetime_name)
+                    },
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    text = offer.formattedPrice,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Button(
+                onClick = { onSelectPlan(offer.plan) },
+                modifier = Modifier.testTag("btn_buy_${offer.plan.name.lowercase()}"),
+            ) {
+                Text(stringResource(R.string.cta_subscribe))
+            }
+        }
+    }
+}
+
+@Composable
+private fun PaywallStatusBanners(
+    hasPendingPurchase: Boolean,
+    statusMessage: String?,
+) {
+    if (hasPendingPurchase) {
+        Surface(
+            color = MaterialTheme.colorScheme.tertiaryContainer,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth().testTag("banner_pending_purchase"),
+        ) {
+            Text(
+                text = stringResource(R.string.paywall_pending_purchase),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                modifier = Modifier.padding(10.dp),
+            )
+        }
+    }
+    statusMessage?.let { msg ->
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth().testTag("banner_billing_status"),
+        ) {
+            Text(
+                text = msg,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(10.dp),
+            )
+        }
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SettingsTaxProfileSection(
     state: QuarterSetUiState,
     onSave: (WorkbenchAction.UpdateTaxSettings) -> Unit,
 ) {
-    var filingStatus by remember(state.config) { mutableStateOf(state.config.filingStatus) }
-    var stateRateText by remember(state.config) { mutableStateOf(state.config.stateTaxRatePercent.toString()) }
-    var priorTaxDollars by remember(state.config) {
+    var filingStatus by rememberSaveable(state.config.taxYear) { mutableStateOf(state.config.filingStatus) }
+    var stateRateText by rememberSaveable(state.config.taxYear) {
+        mutableStateOf(state.config.stateTaxRatePercent.toString())
+    }
+    var priorTaxDollars by rememberSaveable(state.config.taxYear) {
         mutableStateOf((state.config.priorYearTotalTaxCents / 100.0).toString())
     }
-    var priorAgiDollars by remember(state.config) {
+    var priorAgiDollars by rememberSaveable(state.config.taxYear) {
         mutableStateOf((state.config.priorYearAgiCents / 100.0).toString())
     }
-    var mileageRateCents by remember(state.config) {
+    var mileageRateCents by rememberSaveable(state.config.taxYear) {
         mutableStateOf(state.config.mileageRateCentsPerMile.toString())
     }
 
@@ -322,7 +451,7 @@ fun MarkPaidDialog(
     onDismiss: () -> Unit,
     onConfirm: (Int, Long) -> Unit,
 ) {
-    var amountText by remember(quarter, suggestedCents) {
+    var amountText by rememberSaveable(quarter, suggestedCents) {
         mutableStateOf(String.format(Locale.US, "%.2f", suggestedCents / 100.0))
     }
 

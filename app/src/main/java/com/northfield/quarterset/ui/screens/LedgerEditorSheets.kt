@@ -39,7 +39,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -69,13 +69,13 @@ fun IncomeEditorSheet(
     onDismiss: () -> Unit,
     onAction: (WorkbenchAction) -> Unit,
 ) {
-    var clientName by remember(existing) { mutableStateOf(existing?.clientName.orEmpty()) }
-    var amountDollars by remember(existing) {
+    var clientName by rememberSaveable(existing?.id) { mutableStateOf(existing?.clientName.orEmpty()) }
+    var amountDollars by rememberSaveable(existing?.id) {
         mutableStateOf(existing?.let { (it.amountCents / 100.0).toString() }.orEmpty())
     }
-    var quarter by remember(existing) { mutableIntStateOf(existing?.quarter ?: defaultQuarter) }
-    var category by remember(existing) { mutableStateOf(existing?.category ?: IncomeCategory.NEC_1099) }
-    var notes by remember(existing) { mutableStateOf(existing?.notes.orEmpty()) }
+    var quarter by rememberSaveable(existing?.id) { mutableIntStateOf(existing?.quarter ?: defaultQuarter) }
+    var category by rememberSaveable(existing?.id) { mutableStateOf(existing?.category ?: IncomeCategory.NEC_1099) }
+    var notes by rememberSaveable(existing?.id) { mutableStateOf(existing?.notes.orEmpty()) }
 
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -154,19 +154,19 @@ fun DeductionInspectorSheet(
     onAction: (WorkbenchAction) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var vendorName by remember(existing) { mutableStateOf(existing?.vendorName.orEmpty()) }
-    var amountDollars by remember(existing) {
+    var vendorName by rememberSaveable(existing?.id) { mutableStateOf(existing?.vendorName.orEmpty()) }
+    var amountDollars by rememberSaveable(existing?.id) {
         mutableStateOf(existing?.let { (it.amountCents / 100.0).toString() }.orEmpty())
     }
-    var quarter by remember(existing) { mutableIntStateOf(existing?.quarter ?: defaultQuarter) }
-    var category by remember(existing) {
+    var quarter by rememberSaveable(existing?.id) { mutableIntStateOf(existing?.quarter ?: defaultQuarter) }
+    var category by rememberSaveable(existing?.id) {
         mutableStateOf(existing?.scheduleCCategory ?: ScheduleCCategory.LINE_22_SUPPLIES)
     }
-    var ratioPercent by remember(existing) {
+    var ratioPercent by rememberSaveable(existing?.id) {
         mutableIntStateOf(existing?.deductibleRatioPercent ?: category.defaultDeductiblePercent)
     }
-    var notes by remember(existing) { mutableStateOf(existing?.notes.orEmpty()) }
-    var aiUsed by remember(existing) { mutableStateOf(existing?.aiClassified ?: false) }
+    var notes by rememberSaveable(existing?.id) { mutableStateOf(existing?.notes.orEmpty()) }
+    var aiUsed by rememberSaveable(existing?.id) { mutableStateOf(existing?.aiClassified ?: false) }
 
     LaunchedEffect(aiSuggestion) {
         if (aiSuggestion != null) {
@@ -262,7 +262,7 @@ private fun AiReceiptClassifierBox(
     onClassify: (String, Uri?) -> Unit,
     onOpenPaywall: () -> Unit,
 ) {
-    var receiptRawText by remember { mutableStateOf("") }
+    var receiptRawText by rememberSaveable { mutableStateOf("") }
     val photoPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
     ) { uri ->
@@ -370,11 +370,11 @@ fun MileageTripSheet(
     onDismiss: () -> Unit,
     onAction: (WorkbenchAction) -> Unit,
 ) {
-    var purpose by remember { mutableStateOf("") }
-    var startText by remember { mutableStateOf((suggestedStartTenths / 10.0).toString()) }
-    var endText by remember { mutableStateOf("") }
-    var quarter by remember { mutableIntStateOf(defaultQuarter) }
-    var isRoundTrip by remember { mutableStateOf(false) }
+    var purpose by rememberSaveable { mutableStateOf("") }
+    var startText by rememberSaveable { mutableStateOf((suggestedStartTenths / 10.0).toString()) }
+    var endText by rememberSaveable { mutableStateOf("") }
+    var quarter by rememberSaveable { mutableIntStateOf(defaultQuarter) }
+    var isRoundTrip by rememberSaveable { mutableStateOf(false) }
 
     val startTenths = ((startText.toDoubleOrNull() ?: 0.0) * 10.0).roundToLong()
     val endTenths = ((endText.toDoubleOrNull() ?: 0.0) * 10.0).roundToLong()

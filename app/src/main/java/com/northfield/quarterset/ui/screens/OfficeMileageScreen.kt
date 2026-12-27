@@ -158,6 +158,7 @@ private fun HomeOfficeConfigCard(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     text = stringResource(
@@ -167,7 +168,9 @@ private fun HomeOfficeConfigCard(
                     ),
                     style = MaterialTheme.typography.bodySmall.merge(LedgerNumericStyle),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
                 )
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = ExportFormatter.formatCents(homeOffice.activeDeductionCents),
                     style = MaterialTheme.typography.titleSmall.merge(LedgerNumericStyle),

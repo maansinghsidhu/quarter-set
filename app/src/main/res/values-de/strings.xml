@@ -112,6 +112,7 @@
     <string name="plan_monthly_name">Monatliches Pro</string>
     <string name="plan_yearly_name">Jahres-Pro (Bestes Angebot)</string>
     <string name="plan_lifetime_name">Lebenslange Freischaltung</string>
+    <string name="paywall_pending_purchase">Kauf wartet auf Google Play-Bestätigung. Pro wird nach Zahlungseingang freigeschaltet.</string>
 
     <string name="settings_title">Steuerprofil &amp; Einstellungen</string>
     <string name="settings_filing_status">IRS-Einreichungsstatus</string>

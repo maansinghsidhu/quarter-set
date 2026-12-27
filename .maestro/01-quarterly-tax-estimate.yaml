@@ -1,0 +1,44 @@
+appId: com.northfield.quarterset
+---
+- launchApp:
+    appId: "com.northfield.quarterset"
+    clearState: true
+- assertVisible:
+    id: "screen_pipeline"
+- assertVisible:
+    id: "text_quarter_set_aside"
+- tapOn:
+    id: "btn_add_income"
+- tapOn:
+    id: "input_income_client"
+- inputText: "Northstar Consulting"
+- hideKeyboard
+- tapOn:
+    id: "input_income_amount"
+- inputText: "25000"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_income"
+- scrollUntilVisible:
+    element:
+      id: "text_gross_income"
+    direction: DOWN
+- assertVisible:
+    id: "text_gross_income"
+- scrollUntilVisible:
+    element:
+      id: "canvas_tax_buckets"
+    direction: UP
+- assertVisible:
+    id: "canvas_tax_buckets"
+- scrollUntilVisible:
+    element:
+      id: "btn_mark_paid"
+    direction: UP
+- tapOn:
+    id: "btn_mark_paid"
+- assertVisible:
+    id: "btn_confirm_paid"
+- tapOn:
+    id: "btn_confirm_paid"
+- takeScreenshot: "01-quarterly-tax-estimate"
