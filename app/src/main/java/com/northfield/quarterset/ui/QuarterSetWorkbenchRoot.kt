@@ -15,10 +15,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.DirectionsCar
-import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.FilterChip
@@ -388,7 +388,7 @@ private fun WorkbenchBottomNav(
         NavigationBarItem(
             selected = current == WorkbenchDestination.LEDGER,
             onClick = { onSelect(WorkbenchDestination.LEDGER) },
-            icon = { Icon(Icons.Outlined.ReceiptLong, contentDescription = null) },
+            icon = { Icon(Icons.AutoMirrored.Outlined.ReceiptLong, contentDescription = null) },
             label = { Text(stringResource(R.string.nav_ledger)) },
             modifier = Modifier.testTag("nav_ledger"),
         )

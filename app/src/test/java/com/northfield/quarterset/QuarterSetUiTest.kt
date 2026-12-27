@@ -1,6 +1,7 @@
 package com.northfield.quarterset
 
 import android.app.Application
+import android.os.Looper
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -16,6 +17,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -42,12 +44,19 @@ class QuarterSetUiTest {
             }
         }
 
+        composeRule.waitUntil(timeoutMillis = 10_000L) {
+            Shadows.shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(15)
+            !vm.uiState.value.isLoading
+        }
+
         composeRule.onNodeWithTag("screen_pipeline").assertIsDisplayed()
         composeRule.onNodeWithTag("screen_pipeline").performScrollToNode(hasTestTag("btn_load_sample"))
         composeRule.onNodeWithTag("btn_load_sample").performClick()
 
         composeRule.waitUntil(timeoutMillis = 10_000L) {
-            Thread.sleep(25)
+            Shadows.shadowOf(Looper.getMainLooper()).idle()
+            Thread.sleep(20)
             vm.uiState.value.summary.grossIncomeCents > 0L
         }
         composeRule.waitForIdle()

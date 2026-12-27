@@ -14,10 +14,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.DirectionsCar
-import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
@@ -201,7 +201,7 @@ private fun HeroActionButtons(
             Text(stringResource(R.string.cta_add_1099))
         }
         FilledTonalButton(onClick = onOpenAddDeduction, modifier = Modifier.testTag("btn_add_deduction")) {
-            Icon(Icons.Outlined.ReceiptLong, contentDescription = null)
+            Icon(Icons.AutoMirrored.Outlined.ReceiptLong, contentDescription = null)
             Spacer(modifier = Modifier.width(6.dp))
             Text(stringResource(R.string.cta_add_expense))
         }

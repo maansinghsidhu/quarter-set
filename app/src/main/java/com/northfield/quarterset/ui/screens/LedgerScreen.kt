@@ -14,9 +14,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
@@ -123,7 +123,7 @@ private fun LedgerActionsRow(
                 .weight(1f)
                 .testTag("btn_ledger_add_deduction"),
         ) {
-            Icon(Icons.Outlined.ReceiptLong, contentDescription = null)
+            Icon(Icons.AutoMirrored.Outlined.ReceiptLong, contentDescription = null)
             Spacer(modifier = Modifier.width(4.dp))
             Text(stringResource(R.string.cta_add_expense), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
