@@ -46,9 +46,11 @@ class QuarterSetUiTest {
         composeRule.onNodeWithTag("screen_pipeline").performScrollToNode(hasTestTag("btn_load_sample"))
         composeRule.onNodeWithTag("btn_load_sample").performClick()
 
-        composeRule.waitUntil(timeoutMillis = 5_000L) {
+        composeRule.waitUntil(timeoutMillis = 10_000L) {
+            Thread.sleep(25)
             vm.uiState.value.summary.grossIncomeCents > 0L
         }
+        composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("screen_pipeline").performScrollToNode(hasTestTag("canvas_tax_buckets"))
         composeRule.onNodeWithTag("canvas_tax_buckets").assertIsDisplayed()

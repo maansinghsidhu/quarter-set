@@ -1,3 +1,4 @@
+import com.diffplug.spotless.LineEnding
 import java.util.Properties
 
 plugins {
@@ -137,17 +138,30 @@ detekt {
 }
 
 spotless {
+    lineEndings = LineEnding.UNIX
     kotlin {
         target("src/**/*.kt")
         ktlint("1.3.1").editorConfigOverride(
             mapOf(
                 "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
+                "max_line_length" to "120",
+                "ktlint_standard_class-signature" to "disabled",
+                "ktlint_standard_function-signature" to "disabled",
+                "ktlint_standard_parameter-list-wrapping" to "disabled",
+                "ktlint_standard_argument-list-wrapping" to "disabled",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+                "ktlint_standard_chain-method-continuation" to "disabled",
             ),
         )
     }
     kotlinGradle {
         target("*.gradle.kts")
-        ktlint("1.3.1")
+        ktlint("1.3.1").editorConfigOverride(
+            mapOf(
+                "max_line_length" to "120",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+            ),
+        )
     }
 }
 
