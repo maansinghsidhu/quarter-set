@@ -7,7 +7,7 @@
     <string name="nav_cpa_packet">Mali Müşavir Paketi</string>
 
     <string name="pipeline_set_aside_label">Q%1$d Güvenli Liman (Safe-Harbor) Karşılığı</string>
-    <string name="pipeline_due_badge">Q%1$d Son Ödeme %2$s/%3$s (%4$d gün)</string>
+    <string name="pipeline_due_badge">Q%1$d Son Ödeme %2$d/%3$d (%4$d gün)</string>
     <string name="pipeline_effective_rate_line" formatted="false">Efekt. Oran %1$s%% · Tahmini Yıllık %2$s · %3$d%% Liman</string>
     <string name="pipeline_bucket_title">Üç Aylık Güvenli Liman Havuzları</string>
     <string name="pipeline_bucket_hint">Filtrelemek için bir havuza dokunun</string>

@@ -7,7 +7,7 @@
     <string name="nav_cpa_packet">Pacote CPA</string>
 
     <string name="pipeline_set_aside_label">Reserva Safe-Harbor Q%1$d</string>
-    <string name="pipeline_due_badge">Q%1$d Vence %2$s/%3$s (%4$d d)</string>
+    <string name="pipeline_due_badge">Q%1$d Vence %2$d/%3$d (%4$d d)</string>
     <string name="pipeline_effective_rate_line" formatted="false">Taxa efet. %1$s%% · Est. anual %2$s · Harbor %3$d%%</string>
     <string name="pipeline_bucket_title">Baldes trimestrais Safe-Harbor</string>
     <string name="pipeline_bucket_hint">Toque em um balde para filtrar</string>
