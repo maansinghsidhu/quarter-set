@@ -463,12 +463,28 @@ class QuarterSetViewModel(
         )
         deps.ledgerRepo.apply(
             LedgerMutation.UpsertIncome(
-                IncomeEntry("sample-inc-1", year, 1, "Northstar Advisory", 1_450_000L, IncomeCategory.NEC_1099, today - 45),
+                IncomeEntry(
+                    id = "sample-inc-1",
+                    taxYear = year,
+                    quarter = 1,
+                    clientName = "Northstar Advisory",
+                    amountCents = 1_450_000L,
+                    category = IncomeCategory.NEC_1099,
+                    receivedDateEpochDays = today - 45,
+                ),
             ),
         )
         deps.ledgerRepo.apply(
             LedgerMutation.UpsertIncome(
-                IncomeEntry("sample-inc-2", year, 2, "Atlas Design Co", 1_820_000L, IncomeCategory.DIRECT_INVOICE, today - 12),
+                IncomeEntry(
+                    id = "sample-inc-2",
+                    taxYear = year,
+                    quarter = 2,
+                    clientName = "Atlas Design Co",
+                    amountCents = 1_820_000L,
+                    category = IncomeCategory.DIRECT_INVOICE,
+                    receivedDateEpochDays = today - 12,
+                ),
             ),
         )
         deps.ledgerRepo.apply(
