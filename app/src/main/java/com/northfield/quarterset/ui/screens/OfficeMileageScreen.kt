@@ -113,11 +113,6 @@ private fun HomeOfficeConfigCard(
     homeOffice: HomeOfficeBreakdown,
     onUpdateHomeOffice: (Int, Int, Boolean, Long) -> Unit,
 ) {
-    var totalSqFtText by remember(config.homeTotalSqFt) { mutableStateOf(config.homeTotalSqFt.toString()) }
-    var actualExpensesText by remember(config.actualHomeExpensesAnnualCents) {
-        mutableStateOf((config.actualHomeExpensesAnnualCents / 100L).toString())
-    }
-
     Surface(
         modifier = Modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -158,49 +153,7 @@ private fun HomeOfficeConfigCard(
                 }
             }
             Spacer(modifier = Modifier.height(10.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                OutlinedTextField(
-                    value = totalSqFtText,
-                    onValueChange = { raw ->
-                        totalSqFtText = raw.filter { it.isDigit() }
-                        val parsed = totalSqFtText.toIntOrNull()
-                        if (parsed != null && parsed >= 100) {
-                            onUpdateHomeOffice(
-                                parsed,
-                                config.officeSqFt,
-                                config.useSimplifiedHomeOffice,
-                                config.actualHomeExpensesAnnualCents,
-                            )
-                        }
-                    },
-                    label = { Text(stringResource(R.string.office_total_sqft_label)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = actualExpensesText,
-                    onValueChange = { raw ->
-                        actualExpensesText = raw.filter { it.isDigit() }
-                        val parsedDollars = actualExpensesText.toDoubleOrNull()
-                        if (parsedDollars != null) {
-                            onUpdateHomeOffice(
-                                config.homeTotalSqFt,
-                                config.officeSqFt,
-                                config.useSimplifiedHomeOffice,
-                                (parsedDollars * 100.0).roundToLong(),
-                            )
-                        }
-                    },
-                    label = { Text(stringResource(R.string.office_actual_expenses_label)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-            }
+            HomeOfficeSquareFootageFields(config = config, onUpdateHomeOffice = onUpdateHomeOffice)
             Spacer(modifier = Modifier.height(10.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -223,6 +176,60 @@ private fun HomeOfficeConfigCard(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun HomeOfficeSquareFootageFields(
+    config: TaxYearConfig,
+    onUpdateHomeOffice: (Int, Int, Boolean, Long) -> Unit,
+) {
+    var totalSqFtText by remember(config.homeTotalSqFt) { mutableStateOf(config.homeTotalSqFt.toString()) }
+    var actualExpensesText by remember(config.actualHomeExpensesAnnualCents) {
+        mutableStateOf((config.actualHomeExpensesAnnualCents / 100L).toString())
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        OutlinedTextField(
+            value = totalSqFtText,
+            onValueChange = { raw ->
+                totalSqFtText = raw.filter { it.isDigit() }
+                val parsed = totalSqFtText.toIntOrNull()
+                if (parsed != null && parsed >= 100) {
+                    onUpdateHomeOffice(
+                        parsed,
+                        config.officeSqFt,
+                        config.useSimplifiedHomeOffice,
+                        config.actualHomeExpensesAnnualCents,
+                    )
+                }
+            },
+            label = { Text(stringResource(R.string.office_total_sqft_label)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+        OutlinedTextField(
+            value = actualExpensesText,
+            onValueChange = { raw ->
+                actualExpensesText = raw.filter { it.isDigit() }
+                val parsedDollars = actualExpensesText.toDoubleOrNull()
+                if (parsedDollars != null) {
+                    onUpdateHomeOffice(
+                        config.homeTotalSqFt,
+                        config.officeSqFt,
+                        config.useSimplifiedHomeOffice,
+                        (parsedDollars * 100.0).roundToLong(),
+                    )
+                }
+            },
+            label = { Text(stringResource(R.string.office_actual_expenses_label)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
 
