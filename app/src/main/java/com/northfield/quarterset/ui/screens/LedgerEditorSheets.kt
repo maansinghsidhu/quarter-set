@@ -57,6 +57,8 @@ import com.northfield.quarterset.domain.ExportFormatter
 import com.northfield.quarterset.domain.IncomeCategory
 import com.northfield.quarterset.domain.IncomeEntry
 import com.northfield.quarterset.domain.ScheduleCCategory
+import com.northfield.quarterset.ui.WorkbenchAction
+import java.util.Locale
 import kotlin.math.roundToLong
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
@@ -65,8 +67,7 @@ fun IncomeEditorSheet(
     existing: IncomeEntry?,
     defaultQuarter: Int,
     onDismiss: () -> Unit,
-    onSave: (String?, String, Long, Int, IncomeCategory, String) -> Unit,
-    onDelete: (String) -> Unit,
+    onAction: (WorkbenchAction) -> Unit,
 ) {
     var clientName by remember(existing) { mutableStateOf(existing?.clientName.orEmpty()) }
     var amountDollars by remember(existing) {
@@ -85,40 +86,24 @@ fun IncomeEditorSheet(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(
-                        if (existing == null) R.string.sheet_add_income_title else R.string.sheet_edit_income_title,
-                    ),
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                if (existing != null) {
-                    IconButton(
-                        onClick = {
-                            onDelete(existing.id)
-                            onDismiss()
-                        },
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.DeleteOutline,
-                            contentDescription = stringResource(R.string.cd_delete_entry),
-                        )
+            SheetHeaderRow(
+                title = stringResource(
+                    if (existing == null) R.string.sheet_add_income_title else R.string.sheet_edit_income_title,
+                ),
+                canDelete = existing != null,
+                onDelete = {
+                    if (existing != null) {
+                        onAction(WorkbenchAction.DeleteIncome(existing.id))
+                        onDismiss()
                     }
-                }
-            }
-
+                },
+            )
             OutlinedTextField(
                 value = clientName,
                 onValueChange = { clientName = it },
                 label = { Text(stringResource(R.string.field_client_name)) },
                 singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_income_client"),
+                modifier = Modifier.fillMaxWidth().testTag("input_income_client"),
             )
             OutlinedTextField(
                 value = amountDollars,
@@ -126,40 +111,30 @@ fun IncomeEditorSheet(
                 label = { Text(stringResource(R.string.field_amount_usd)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_income_amount"),
+                modifier = Modifier.fillMaxWidth().testTag("input_income_amount"),
             )
-
             QuarterPickerRow(selectedQuarter = quarter, onSelect = { quarter = it })
-
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 IncomeCategory.entries.forEach { cat ->
-                    FilterChip(
-                        selected = category == cat,
-                        onClick = { category = cat },
-                        label = { Text(cat.name) },
-                    )
+                    FilterChip(selected = category == cat, onClick = { category = cat }, label = { Text(cat.name) })
                 }
             }
-
             OutlinedTextField(
                 value = notes,
                 onValueChange = { notes = it },
                 label = { Text(stringResource(R.string.field_notes)) },
                 modifier = Modifier.fillMaxWidth(),
             )
-
             val parsedCents = ((amountDollars.toDoubleOrNull() ?: 0.0) * 100.0).roundToLong()
             Button(
                 onClick = {
-                    onSave(existing?.id, clientName, parsedCents, quarter, category, notes)
+                    onAction(
+                        WorkbenchAction.SaveIncome(existing?.id, clientName, parsedCents, quarter, category, notes),
+                    )
                     onDismiss()
                 },
                 enabled = clientName.isNotBlank() && parsedCents > 0L,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("btn_save_income"),
+                modifier = Modifier.fillMaxWidth().testTag("btn_save_income"),
             ) {
                 Text(stringResource(R.string.cta_save_income))
             }
@@ -168,7 +143,7 @@ fun IncomeEditorSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun DeductionInspectorSheet(
     existing: DeductionEntry?,
@@ -176,12 +151,8 @@ fun DeductionInspectorSheet(
     isPro: Boolean,
     isAiClassifying: Boolean,
     aiSuggestion: ClassifiedReceiptResult?,
-    onClassifyReceipt: (String, Uri?) -> Unit,
-    onClearAiSuggestion: () -> Unit,
-    onOpenPaywall: () -> Unit,
+    onAction: (WorkbenchAction) -> Unit,
     onDismiss: () -> Unit,
-    onSave: (String?, String, Long, Int, ScheduleCCategory, Int, String, Boolean) -> Unit,
-    onDelete: (String) -> Unit,
 ) {
     var vendorName by remember(existing) { mutableStateOf(existing?.vendorName.orEmpty()) }
     var amountDollars by remember(existing) {
@@ -195,21 +166,12 @@ fun DeductionInspectorSheet(
         mutableIntStateOf(existing?.deductibleRatioPercent ?: category.defaultDeductiblePercent)
     }
     var notes by remember(existing) { mutableStateOf(existing?.notes.orEmpty()) }
-    var receiptRawText by remember { mutableStateOf("") }
     var aiUsed by remember(existing) { mutableStateOf(existing?.aiClassified ?: false) }
-
-    val photoPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia(),
-    ) { uri ->
-        if (uri != null) {
-            onClassifyReceipt(receiptRawText, uri)
-        }
-    }
 
     LaunchedEffect(aiSuggestion) {
         if (aiSuggestion != null) {
             vendorName = aiSuggestion.vendorName
-            amountDollars = String.format("%.2f", aiSuggestion.amountCents / 100.0)
+            amountDollars = String.format(Locale.US, "%.2f", aiSuggestion.amountCents / 100.0)
             category = aiSuggestion.category
             ratioPercent = aiSuggestion.deductibleRatioPercent
             notes = aiSuggestion.rationaleNote
@@ -219,7 +181,7 @@ fun DeductionInspectorSheet(
 
     ModalBottomSheet(
         onDismissRequest = {
-            onClearAiSuggestion()
+            onAction(WorkbenchAction.ClearAiSuggestion)
             onDismiss()
         },
     ) {
@@ -231,158 +193,172 @@ fun DeductionInspectorSheet(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.sheet_deduction_inspector_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                )
-                if (existing != null) {
-                    IconButton(
-                        onClick = {
-                            onDelete(existing.id)
-                            onDismiss()
-                        },
-                    ) {
-                        Icon(
-                            imageVector = Icons.Outlined.DeleteOutline,
-                            contentDescription = stringResource(R.string.cd_delete_entry),
-                        )
+            SheetHeaderRow(
+                title = stringResource(R.string.sheet_deduction_inspector_title),
+                canDelete = existing != null,
+                onDelete = {
+                    if (existing != null) {
+                        onAction(WorkbenchAction.DeleteDeduction(existing.id))
+                        onDismiss()
                     }
-                }
-            }
-
-            OutlinedTextField(
-                value = receiptRawText,
-                onValueChange = { receiptRawText = it },
-                label = { Text(stringResource(R.string.ai_receipt_prompt_label)) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_ai_receipt_text"),
+                },
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedButton(
-                    onClick = {
-                        if (isPro) {
-                            onClassifyReceipt(receiptRawText, null)
-                        } else {
-                            onOpenPaywall()
-                        }
-                    },
-                    enabled = !isAiClassifying && receiptRawText.isNotBlank(),
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_ai_classify_text"),
-                ) {
-                    if (isAiClassifying) {
-                        CircularProgressIndicator(strokeWidth = 2.dp)
-                    } else {
-                        Icon(Icons.Outlined.AutoAwesome, contentDescription = null)
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(stringResource(R.string.cta_ai_classify))
-                    }
-                }
-                OutlinedButton(
-                    onClick = {
-                        if (isPro) {
-                            photoPicker.launch(
-                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                            )
-                        } else {
-                            onOpenPaywall()
-                        }
-                    },
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_ai_pick_photo"),
-                ) {
-                    Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.cta_ai_photo))
-                }
-            }
-
+            AiReceiptClassifierBox(
+                isPro = isPro,
+                isAiClassifying = isAiClassifying,
+                onClassify = { text, uri -> onAction(WorkbenchAction.ClassifyReceipt(text, uri)) },
+                onOpenPaywall = { onAction(WorkbenchAction.SetPaywallVisible(true)) },
+            )
             HorizontalDivider()
-
-            OutlinedTextField(
-                value = vendorName,
-                onValueChange = { vendorName = it },
-                label = { Text(stringResource(R.string.field_vendor_name)) },
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_deduction_vendor"),
+            DeductionFormFields(
+                vendorName = vendorName,
+                onVendorChange = { vendorName = it },
+                amountDollars = amountDollars,
+                onAmountChange = { amountDollars = it.filter { ch -> ch.isDigit() || ch == '.' } },
+                quarter = quarter,
+                onQuarterChange = { quarter = it },
+                category = category,
+                onCategoryChange = {
+                    category = it
+                    ratioPercent = it.defaultDeductiblePercent
+                },
+                ratioPercent = ratioPercent,
+                onRatioChange = { ratioPercent = it },
+                notes = notes,
+                onNotesChange = { notes = it },
             )
-            OutlinedTextField(
-                value = amountDollars,
-                onValueChange = { amountDollars = it.filter { ch -> ch.isDigit() || ch == '.' } },
-                label = { Text(stringResource(R.string.field_amount_usd)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_deduction_amount"),
-            )
-
-            QuarterPickerRow(selectedQuarter = quarter, onSelect = { quarter = it })
-
-            Text(
-                text = stringResource(R.string.field_schedule_c_line),
-                style = MaterialTheme.typography.labelLarge,
-            )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                ScheduleCCategory.entries.forEach { cat ->
-                    FilterChip(
-                        selected = category == cat,
-                        onClick = {
-                            category = cat
-                            ratioPercent = cat.defaultDeductiblePercent
-                        },
-                        label = { Text("${cat.irsLineCode} · ${cat.name.substringAfter('_').take(10)}") },
-                    )
-                }
-            }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(100, 50, 25).forEach { pct ->
-                    FilterChip(
-                        selected = ratioPercent == pct,
-                        onClick = { ratioPercent = pct },
-                        label = { Text("$pct%") },
-                    )
-                }
-            }
-
-            OutlinedTextField(
-                value = notes,
-                onValueChange = { notes = it },
-                label = { Text(stringResource(R.string.field_notes)) },
-                modifier = Modifier.fillMaxWidth(),
-            )
-
             val parsedCents = ((amountDollars.toDoubleOrNull() ?: 0.0) * 100.0).roundToLong()
             Button(
                 onClick = {
-                    onSave(existing?.id, vendorName, parsedCents, quarter, category, ratioPercent, notes, aiUsed)
-                    onClearAiSuggestion()
+                    onAction(
+                        WorkbenchAction.SaveDeduction(
+                            existing?.id,
+                            vendorName,
+                            parsedCents,
+                            quarter,
+                            category,
+                            ratioPercent,
+                            notes,
+                            aiUsed,
+                        ),
+                    )
+                    onAction(WorkbenchAction.ClearAiSuggestion)
                     onDismiss()
                 },
                 enabled = vendorName.isNotBlank() && parsedCents > 0L,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("btn_save_deduction"),
+                modifier = Modifier.fillMaxWidth().testTag("btn_save_deduction"),
             ) {
                 Text(stringResource(R.string.cta_save_deduction))
             }
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
+}
+
+@Composable
+private fun AiReceiptClassifierBox(
+    isPro: Boolean,
+    isAiClassifying: Boolean,
+    onClassify: (String, Uri?) -> Unit,
+    onOpenPaywall: () -> Unit,
+) {
+    var receiptRawText by remember { mutableStateOf("") }
+    val photoPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia(),
+    ) { uri ->
+        if (uri != null) onClassify(receiptRawText, uri)
+    }
+
+    OutlinedTextField(
+        value = receiptRawText,
+        onValueChange = { receiptRawText = it },
+        label = { Text(stringResource(R.string.ai_receipt_prompt_label)) },
+        modifier = Modifier.fillMaxWidth().testTag("input_ai_receipt_text"),
+    )
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(
+            onClick = { if (isPro) onClassify(receiptRawText, null) else onOpenPaywall() },
+            enabled = !isAiClassifying && receiptRawText.isNotBlank(),
+            modifier = Modifier.weight(1f).testTag("btn_ai_classify_text"),
+        ) {
+            if (isAiClassifying) {
+                CircularProgressIndicator(strokeWidth = 2.dp)
+            } else {
+                Icon(Icons.Outlined.AutoAwesome, contentDescription = null)
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(stringResource(R.string.cta_ai_classify))
+            }
+        }
+        OutlinedButton(
+            onClick = {
+                if (isPro) {
+                    photoPicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                } else {
+                    onOpenPaywall()
+                }
+            },
+            modifier = Modifier.weight(1f).testTag("btn_ai_pick_photo"),
+        ) {
+            Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.cta_ai_photo))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DeductionFormFields(
+    vendorName: String,
+    onVendorChange: (String) -> Unit,
+    amountDollars: String,
+    onAmountChange: (String) -> Unit,
+    quarter: Int,
+    onQuarterChange: (Int) -> Unit,
+    category: ScheduleCCategory,
+    onCategoryChange: (ScheduleCCategory) -> Unit,
+    ratioPercent: Int,
+    onRatioChange: (Int) -> Unit,
+    notes: String,
+    onNotesChange: (String) -> Unit,
+) {
+    OutlinedTextField(
+        value = vendorName,
+        onValueChange = onVendorChange,
+        label = { Text(stringResource(R.string.field_vendor_name)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag("input_deduction_vendor"),
+    )
+    OutlinedTextField(
+        value = amountDollars,
+        onValueChange = onAmountChange,
+        label = { Text(stringResource(R.string.field_amount_usd)) },
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag("input_deduction_amount"),
+    )
+    QuarterPickerRow(selectedQuarter = quarter, onSelect = onQuarterChange)
+    Text(text = stringResource(R.string.field_schedule_c_line), style = MaterialTheme.typography.labelLarge)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        ScheduleCCategory.entries.forEach { cat ->
+            FilterChip(
+                selected = category == cat,
+                onClick = { onCategoryChange(cat) },
+                label = { Text("${cat.irsLineCode} · ${cat.name.substringAfter('_').take(10)}") },
+            )
+        }
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(100, 50, 25).forEach { pct ->
+            FilterChip(selected = ratioPercent == pct, onClick = { onRatioChange(pct) }, label = { Text("$pct%") })
+        }
+    }
+    OutlinedTextField(
+        value = notes,
+        onValueChange = onNotesChange,
+        label = { Text(stringResource(R.string.field_notes)) },
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
@@ -392,7 +368,7 @@ fun MileageTripSheet(
     suggestedStartTenths: Long,
     rateCentsPerMile: Int,
     onDismiss: () -> Unit,
-    onSave: (String, Long, Long, Int, Boolean) -> Unit,
+    onAction: (WorkbenchAction) -> Unit,
 ) {
     var purpose by remember { mutableStateOf("") }
     var startText by remember { mutableStateOf((suggestedStartTenths / 10.0).toString()) }
@@ -415,32 +391,22 @@ fun MileageTripSheet(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                text = stringResource(R.string.sheet_log_trip_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Text(text = stringResource(R.string.sheet_log_trip_title), style = MaterialTheme.typography.headlineSmall)
             OutlinedTextField(
                 value = purpose,
                 onValueChange = { purpose = it },
                 label = { Text(stringResource(R.string.field_trip_purpose)) },
                 singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("input_trip_purpose"),
+                modifier = Modifier.fillMaxWidth().testTag("input_trip_purpose"),
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
                     value = startText,
                     onValueChange = { startText = it.filter { ch -> ch.isDigit() || ch == '.' } },
                     label = { Text(stringResource(R.string.field_odometer_start)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("input_odo_start"),
+                    modifier = Modifier.weight(1f).testTag("input_odo_start"),
                 )
                 OutlinedTextField(
                     value = endText,
@@ -448,9 +414,7 @@ fun MileageTripSheet(
                     label = { Text(stringResource(R.string.field_odometer_end)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                     singleLine = true,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("input_odo_end"),
+                    modifier = Modifier.weight(1f).testTag("input_odo_end"),
                 )
             }
             Row(
@@ -477,13 +441,11 @@ fun MileageTripSheet(
             )
             Button(
                 onClick = {
-                    onSave(purpose, startTenths, endTenths, quarter, isRoundTrip)
+                    onAction(WorkbenchAction.LogTrip(purpose, startTenths, endTenths, quarter, isRoundTrip))
                     onDismiss()
                 },
                 enabled = purpose.isNotBlank() && oneWayTenths > 0L,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("btn_save_trip"),
+                modifier = Modifier.fillMaxWidth().testTag("btn_save_trip"),
             ) {
                 Text(stringResource(R.string.cta_save_trip))
             }
@@ -493,9 +455,28 @@ fun MileageTripSheet(
 }
 
 @Composable
+private fun SheetHeaderRow(title: String, canDelete: Boolean, onDelete: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = title, style = MaterialTheme.typography.headlineSmall)
+        if (canDelete) {
+            IconButton(onClick = onDelete) {
+                Icon(
+                    imageVector = Icons.Outlined.DeleteOutline,
+                    contentDescription = stringResource(R.string.cd_delete_entry),
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun QuarterPickerRow(selectedQuarter: Int, onSelect: (Int) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        (1..4).forEach { q ->
+        for (q in 1..4) {
             FilterChip(
                 selected = selectedQuarter == q,
                 onClick = { onSelect(q) },

@@ -9,6 +9,7 @@ import android.os.Build
 import android.provider.MediaStore
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.northfield.quarterset.data.LedgerMutation
 import com.northfield.quarterset.data.QuarterSetRepository
 import com.northfield.quarterset.data.ai.ClassifiedReceiptResult
 import com.northfield.quarterset.data.ai.ReceiptTaxClassifier
@@ -32,6 +33,7 @@ import com.northfield.quarterset.domain.QuarterPaymentRecord
 import com.northfield.quarterset.domain.ScheduleCCategory
 import com.northfield.quarterset.domain.TaxCalculationSummary
 import com.northfield.quarterset.domain.TaxEngine
+import com.northfield.quarterset.domain.TaxLedgerInputs
 import com.northfield.quarterset.domain.TaxYearConfig
 import com.northfield.quarterset.domain.YearlyVarianceRow
 import kotlinx.coroutines.Dispatchers
@@ -62,6 +64,70 @@ enum class LedgerTypeFilter {
     DEDUCTIONS,
 }
 
+sealed interface WorkbenchAction {
+    data class SelectDestination(val destination: WorkbenchDestination) : WorkbenchAction
+    data class SelectQuarter(val filter: QuarterFilter) : WorkbenchAction
+    data class SelectLedgerFilter(val filter: LedgerTypeFilter) : WorkbenchAction
+    data class SetTaxYear(val year: Int) : WorkbenchAction
+    data class SetPaywallVisible(val visible: Boolean) : WorkbenchAction
+    data class SetSettingsVisible(val visible: Boolean) : WorkbenchAction
+    data class SaveIncome(
+        val existingId: String?,
+        val clientName: String,
+        val amountCents: Long,
+        val quarter: Int,
+        val category: IncomeCategory,
+        val notes: String,
+    ) : WorkbenchAction
+    data class DeleteIncome(val id: String) : WorkbenchAction
+    data class SaveDeduction(
+        val existingId: String?,
+        val vendorName: String,
+        val amountCents: Long,
+        val quarter: Int,
+        val category: ScheduleCCategory,
+        val deductibleRatioPercent: Int,
+        val notes: String,
+        val aiClassified: Boolean,
+    ) : WorkbenchAction
+    data class DeleteDeduction(val id: String) : WorkbenchAction
+    data class LogTrip(
+        val purpose: String,
+        val startTenths: Long,
+        val endTenths: Long,
+        val quarter: Int,
+        val isRoundTrip: Boolean,
+    ) : WorkbenchAction
+    data class DeleteTrip(val id: String) : WorkbenchAction
+    data class UpdateHomeOffice(
+        val homeTotalSqFt: Int,
+        val officeSqFt: Int,
+        val useSimplified: Boolean,
+        val actualAnnualExpensesCents: Long,
+    ) : WorkbenchAction
+    data class UpdateTaxSettings(
+        val filingStatus: FilingStatus,
+        val stateTaxRatePercent: Double,
+        val priorYearTotalTaxCents: Long,
+        val priorYearAgiCents: Long,
+        val mileageRateCentsPerMile: Int,
+    ) : WorkbenchAction
+    data class RecordPayment(val quarter: Int, val paidCents: Long) : WorkbenchAction
+    data class ToggleDynamicColor(val enabled: Boolean) : WorkbenchAction
+    data class ToggleDebugPro(val enabled: Boolean) : WorkbenchAction
+    data class ClassifyReceipt(val rawText: String, val imageUri: Uri?) : WorkbenchAction
+    data object ClearAiSuggestion : WorkbenchAction
+    data object RestorePurchases : WorkbenchAction
+    data object ExportScheduleCCsv : WorkbenchAction
+    data object ExportMileageCsv : WorkbenchAction
+    data object ExportCpaPdf : WorkbenchAction
+    data object ExportJsonBackup : WorkbenchAction
+    data class ImportJsonBackup(val uri: Uri) : WorkbenchAction
+    data object SignOutCloud : WorkbenchAction
+    data object SyncCloudNow : WorkbenchAction
+    data object LoadSampleData : WorkbenchAction
+}
+
 data class QuarterSetUiState(
     val isLoading: Boolean = true,
     val destination: WorkbenchDestination = WorkbenchDestination.PIPELINE,
@@ -71,10 +137,7 @@ data class QuarterSetUiState(
     val config: TaxYearConfig = TaxYearConfig(),
     val summary: TaxCalculationSummary = TaxEngine.calculate(
         TaxYearConfig(),
-        emptyList(),
-        emptyList(),
-        emptyList(),
-        emptyList(),
+        TaxLedgerInputs(emptyList(), emptyList(), emptyList(), emptyList()),
     ),
     val yearIncomes: List<IncomeEntry> = emptyList(),
     val yearDeductions: List<DeductionEntry> = emptyList(),
@@ -131,388 +194,25 @@ class QuarterSetViewModel(
         deps.cloudSyncRepo.state,
         combine(navState, aiState) { n, a -> n to a },
     ) { slice, payments, entitlement, cloud, (nav, ai) ->
-        val year = slice.prefs.activeTaxYear
-        val activeConfig = slice.configs.firstOrNull { it.taxYear == year }
-            ?: TaxYearConfig(taxYear = year)
-        val summary = TaxEngine.calculate(
-            config = activeConfig,
-            incomeEntries = slice.incomes,
-            deductionEntries = slice.deductions,
-            mileageTrips = slice.trips,
-            payments = payments,
-        )
-        val qNum = nav.quarterFilter.quarterNumber
-        val filteredIncomes = slice.incomes.filter {
-            it.taxYear == year && (qNum == null || it.quarter == qNum)
-        }
-        val filteredDeductions = slice.deductions.filter {
-            it.taxYear == year && (qNum == null || it.quarter == qNum)
-        }
-        val filteredTrips = slice.trips.filter {
-            it.taxYear == year && (qNum == null || it.quarter == qNum)
-        }
-        val yearlyRows = TaxEngine.computeYearlyComparison(
-            configs = slice.configs,
-            incomeEntries = slice.incomes,
-            deductionEntries = slice.deductions,
-            mileageTrips = slice.trips,
-            payments = payments,
-        )
-        QuarterSetUiState(
-            isLoading = false,
-            destination = nav.destination,
-            activeTaxYear = year,
-            quarterFilter = nav.quarterFilter,
-            ledgerTypeFilter = nav.ledgerTypeFilter,
-            config = activeConfig,
-            summary = summary,
-            yearIncomes = filteredIncomes,
-            yearDeductions = filteredDeductions,
-            yearTrips = filteredTrips,
-            yearPayments = payments.filter { it.taxYear == year },
-            yearlyComparison = yearlyRows,
-            entitlement = entitlement,
-            cloudSync = cloud,
-            useDynamicColor = slice.prefs.useDynamicColor,
-            isAiClassifying = ai.isClassifying,
-            lastAiSuggestion = ai.lastResult,
-            showPaywallSheet = nav.showPaywall,
-            showSettingsSheet = nav.showSettings,
-        )
+        buildUiState(slice, payments, entitlement, cloud, nav, ai)
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000L),
         initialValue = QuarterSetUiState(),
     )
 
-    fun selectDestination(dest: WorkbenchDestination) {
-        navState.update { it.copy(destination = dest) }
-    }
-
-    fun selectQuarter(filter: QuarterFilter) {
-        navState.update { it.copy(quarterFilter = filter) }
-    }
-
-    fun selectLedgerTypeFilter(filter: LedgerTypeFilter) {
-        navState.update { it.copy(ledgerTypeFilter = filter) }
-    }
-
-    fun setTaxYear(year: Int) {
-        viewModelScope.launch {
-            deps.ledgerRepo.setActiveTaxYear(year)
-        }
-    }
-
-    fun setPaywallVisible(visible: Boolean) {
-        navState.update { it.copy(showPaywall = visible) }
-    }
-
-    fun setSettingsVisible(visible: Boolean) {
-        navState.update { it.copy(showSettings = visible) }
-    }
-
     fun onResume() {
-        deps.entitlementRepo.onResume()
+        deps.entitlementRepo.connectAndRefresh()
         deps.cloudSyncRepo.refreshAuthSnapshot()
-    }
-
-    fun addOrUpdateIncome(
-        existingId: String?,
-        clientName: String,
-        amountCents: Long,
-        quarter: Int,
-        category: IncomeCategory,
-        notes: String,
-    ) {
-        if (clientName.isBlank() || amountCents <= 0L) return
-        val currentState = uiState.value
-        viewModelScope.launch {
-            deps.ledgerRepo.upsertIncome(
-                IncomeEntry(
-                    id = existingId ?: UUID.randomUUID().toString(),
-                    taxYear = currentState.activeTaxYear,
-                    quarter = quarter.coerceIn(1, 4),
-                    clientName = clientName.trim(),
-                    amountCents = amountCents,
-                    category = category,
-                    receivedDateEpochDays = LocalDate.now().toEpochDay(),
-                    notes = notes.trim(),
-                ),
-            )
-            syncWidgetSnapshot()
-        }
-    }
-
-    fun deleteIncome(id: String) {
-        viewModelScope.launch {
-            deps.ledgerRepo.deleteIncome(id)
-            syncWidgetSnapshot()
-        }
-    }
-
-    fun addOrUpdateDeduction(
-        existingId: String?,
-        vendorName: String,
-        amountCents: Long,
-        quarter: Int,
-        category: ScheduleCCategory,
-        deductibleRatioPercent: Int,
-        notes: String,
-        aiClassified: Boolean = false,
-    ) {
-        if (vendorName.isBlank() || amountCents <= 0L) return
-        val currentState = uiState.value
-        viewModelScope.launch {
-            deps.ledgerRepo.upsertDeduction(
-                DeductionEntry(
-                    id = existingId ?: UUID.randomUUID().toString(),
-                    taxYear = currentState.activeTaxYear,
-                    quarter = quarter.coerceIn(1, 4),
-                    vendorName = vendorName.trim(),
-                    amountCents = amountCents,
-                    scheduleCCategory = category,
-                    deductibleRatioPercent = deductibleRatioPercent.coerceIn(1, 100),
-                    dateEpochDays = LocalDate.now().toEpochDay(),
-                    notes = notes.trim(),
-                    aiClassified = aiClassified,
-                ),
-            )
-            syncWidgetSnapshot()
-        }
-    }
-
-    fun deleteDeduction(id: String) {
-        viewModelScope.launch {
-            deps.ledgerRepo.deleteDeduction(id)
-            syncWidgetSnapshot()
-        }
-    }
-
-    fun logOdometerTrip(
-        purpose: String,
-        startTenths: Long,
-        endTenths: Long,
-        quarter: Int,
-        isRoundTrip: Boolean,
-    ) {
-        val delta = (endTenths - startTenths).coerceAtLeast(0L)
-        if (purpose.isBlank() || delta <= 0L) return
-        val totalTenths = if (isRoundTrip) delta * 2L else delta
-        val currentState = uiState.value
-        viewModelScope.launch {
-            deps.ledgerRepo.upsertMileageTrip(
-                MileageTrip(
-                    id = UUID.randomUUID().toString(),
-                    taxYear = currentState.activeTaxYear,
-                    quarter = quarter.coerceIn(1, 4),
-                    purpose = purpose.trim(),
-                    odometerStartTenths = startTenths,
-                    odometerEndTenths = endTenths,
-                    milesTenths = totalTenths,
-                    dateEpochDays = LocalDate.now().toEpochDay(),
-                    isRoundTrip = isRoundTrip,
-                ),
-            )
-            syncWidgetSnapshot(lastOdometer = endTenths)
-        }
-    }
-
-    fun deleteMileageTrip(id: String) {
-        viewModelScope.launch {
-            deps.ledgerRepo.deleteMileageTrip(id)
-            syncWidgetSnapshot()
-        }
-    }
-
-    fun updateHomeOffice(
-        homeTotalSqFt: Int,
-        officeSqFt: Int,
-        useSimplified: Boolean,
-        actualAnnualExpensesCents: Long,
-    ) {
-        val current = uiState.value.config
-        val clampedTotal = homeTotalSqFt.coerceIn(100, 20_000)
-        val clampedOffice = officeSqFt.coerceIn(0, clampedTotal)
-        viewModelScope.launch {
-            deps.ledgerRepo.saveConfig(
-                current.copy(
-                    homeTotalSqFt = clampedTotal,
-                    officeSqFt = clampedOffice,
-                    useSimplifiedHomeOffice = useSimplified,
-                    actualHomeExpensesAnnualCents = actualAnnualExpensesCents.coerceAtLeast(0L),
-                ),
-            )
-            syncWidgetSnapshot()
-        }
-    }
-
-    fun updateTaxSettings(
-        filingStatus: FilingStatus,
-        stateTaxRatePercent: Double,
-        priorYearTotalTaxCents: Long,
-        priorYearAgiCents: Long,
-        mileageRateCentsPerMile: Int,
-    ) {
-        val current = uiState.value.config
-        viewModelScope.launch {
-            deps.ledgerRepo.saveConfig(
-                current.copy(
-                    filingStatus = filingStatus,
-                    stateTaxRatePercent = stateTaxRatePercent.coerceIn(0.0, 20.0),
-                    priorYearTotalTaxCents = priorYearTotalTaxCents.coerceAtLeast(0L),
-                    priorYearAgiCents = priorYearAgiCents.coerceAtLeast(0L),
-                    mileageRateCentsPerMile = mileageRateCentsPerMile.coerceIn(1, 300),
-                ),
-            )
-            syncWidgetSnapshot()
-        }
-    }
-
-    fun recordQuarterPayment(quarter: Int, paidCents: Long) {
-        val year = uiState.value.activeTaxYear
-        viewModelScope.launch {
-            deps.ledgerRepo.upsertPayment(
-                QuarterPaymentRecord(
-                    taxYear = year,
-                    quarter = quarter.coerceIn(1, 4),
-                    paidCents = paidCents.coerceAtLeast(0L),
-                    paidEpochDays = LocalDate.now().toEpochDay(),
-                ),
-            )
-            syncWidgetSnapshot()
-        }
-    }
-
-    fun toggleDynamicColor(enabled: Boolean) {
-        viewModelScope.launch {
-            deps.ledgerRepo.setUseDynamicColor(enabled)
-        }
-    }
-
-    fun toggleDebugProPreview(enabled: Boolean) {
-        viewModelScope.launch {
-            deps.ledgerRepo.setDebugProPreview(enabled)
-        }
     }
 
     fun launchPurchase(activity: Activity, plan: BillingPlanId) {
         deps.entitlementRepo.launchPurchase(activity, plan)
     }
 
-    fun restorePurchases() {
-        viewModelScope.launch {
-            deps.entitlementRepo.restorePurchases()
-        }
-    }
-
-    fun clearAiSuggestion() {
-        aiState.update { it.copy(lastResult = null) }
-    }
-
-    fun classifyReceipt(rawText: String, imageUri: Uri? = null) {
-        if (!uiState.value.entitlement.isPro) {
-            setPaywallVisible(true)
-            return
-        }
-        viewModelScope.launch {
-            aiState.update { it.copy(isClassifying = true) }
-            val bitmap = imageUri?.let { decodeBitmapSafely(it) }
-            val result = deps.classifier.classifyReceipt(rawText, bitmap)
-            aiState.update { it.copy(isClassifying = false, lastResult = result) }
-        }
-    }
-
-    fun exportScheduleCCsv() {
-        val state = uiState.value
-        viewModelScope.launch {
-            val csv = ExportFormatter.buildScheduleCCsv(
-                summary = state.summary,
-                incomeEntries = state.yearIncomes,
-                deductionEntries = state.yearDeductions,
-            )
-            val file = PdfTaxPacketGenerator.writeExportFile(
-                context = getApplication(),
-                fileName = "QuarterSet_ScheduleC_FY${state.activeTaxYear}.csv",
-                content = csv,
-            )
-            mutableEvents.emit(UiEvent.ShareExportFile(file, "text/csv", "Schedule C CSV"))
-        }
-    }
-
-    fun exportMileageCsv() {
-        val state = uiState.value
-        viewModelScope.launch {
-            val csv = ExportFormatter.buildMileageCsv(
-                taxYear = state.activeTaxYear,
-                rateCentsPerMile = state.config.mileageRateCentsPerMile,
-                trips = state.yearTrips,
-            )
-            val file = PdfTaxPacketGenerator.writeExportFile(
-                context = getApplication(),
-                fileName = "QuarterSet_Mileage_FY${state.activeTaxYear}.csv",
-                content = csv,
-            )
-            mutableEvents.emit(UiEvent.ShareExportFile(file, "text/csv", "Mileage Log CSV"))
-        }
-    }
-
-    fun exportCpaPdfPacket() {
-        val state = uiState.value
-        if (!state.entitlement.isPro) {
-            setPaywallVisible(true)
-            return
-        }
-        viewModelScope.launch {
-            val file = PdfTaxPacketGenerator.generateCpaPdfPacket(
-                context = getApplication(),
-                summary = state.summary,
-                incomes = state.yearIncomes,
-                deductions = state.yearDeductions,
-            )
-            mutableEvents.emit(UiEvent.ShareExportFile(file, "application/pdf", "CPA Tax Packet PDF"))
-        }
-    }
-
-    fun exportJsonBackup() {
-        viewModelScope.launch {
-            val payload = deps.ledgerRepo.exportBackupPayload()
-            val json = ExportFormatter.encodeBackupJson(payload)
-            val file = PdfTaxPacketGenerator.writeExportFile(
-                context = getApplication(),
-                fileName = "QuarterSet_Backup.json",
-                content = json,
-            )
-            mutableEvents.emit(UiEvent.ShareExportFile(file, "application/json", "QuarterSet JSON Backup"))
-        }
-    }
-
-    fun importJsonBackup(uri: Uri) {
-        viewModelScope.launch {
-            val bytesResult = withContext(Dispatchers.IO) {
-                runCatching {
-                    getApplication<Application>().contentResolver.openInputStream(uri)?.use { stream ->
-                        val raw = stream.readBytes()
-                        require(raw.size <= ExportFormatter.MAX_IMPORT_BYTES) {
-                            "Backup file exceeds 2 MB limit"
-                        }
-                        raw
-                    } ?: error("Unable to open backup file")
-                }
-            }
-            val parsed = bytesResult.mapCatching { ExportFormatter.decodeBackupJson(it).getOrThrow() }
-            parsed.onSuccess { payload ->
-                deps.ledgerRepo.importBackupPayload(payload)
-                syncWidgetSnapshot()
-                mutableEvents.emit(UiEvent.ShowMessage("Imported backup (${payload.incomeEntries.size} income)"))
-            }.onFailure { err ->
-                mutableEvents.emit(UiEvent.ShowMessage(err.message ?: "Import failed"))
-            }
-        }
-    }
-
     fun signInCloud(activity: Activity) {
         if (!uiState.value.entitlement.isPro) {
-            setPaywallVisible(true)
+            navState.update { it.copy(showPaywall = true) }
             return
         }
         viewModelScope.launch {
@@ -522,30 +222,231 @@ class QuarterSetViewModel(
         }
     }
 
-    fun signOutCloud() {
-        viewModelScope.launch {
-            deps.cloudSyncRepo.signOut()
-            mutableEvents.emit(UiEvent.ShowMessage("Signed out of cloud sync"))
+    fun onAction(action: WorkbenchAction) {
+        when (action) {
+            is WorkbenchAction.SelectDestination -> navState.update { it.copy(destination = action.destination) }
+            is WorkbenchAction.SelectQuarter -> navState.update { it.copy(quarterFilter = action.filter) }
+            is WorkbenchAction.SelectLedgerFilter -> navState.update { it.copy(ledgerTypeFilter = action.filter) }
+            is WorkbenchAction.SetPaywallVisible -> navState.update { it.copy(showPaywall = action.visible) }
+            is WorkbenchAction.SetSettingsVisible -> navState.update { it.copy(showSettings = action.visible) }
+            is WorkbenchAction.ClearAiSuggestion -> aiState.update { it.copy(lastResult = null) }
+            else -> handleAsyncAction(action)
         }
     }
 
-    fun syncCloudNow() {
+    private fun handleAsyncAction(action: WorkbenchAction) {
+        viewModelScope.launch {
+            when (action) {
+                is WorkbenchAction.SetTaxYear -> deps.ledgerRepo.apply(LedgerMutation.SetTaxYear(action.year))
+                is WorkbenchAction.ToggleDynamicColor ->
+                    deps.ledgerRepo.apply(LedgerMutation.SetDynamicColor(action.enabled))
+                is WorkbenchAction.ToggleDebugPro -> deps.ledgerRepo.apply(LedgerMutation.SetDebugPro(action.enabled))
+                is WorkbenchAction.SaveIncome -> saveIncome(action)
+                is WorkbenchAction.DeleteIncome -> {
+                    deps.ledgerRepo.apply(LedgerMutation.DeleteIncome(action.id))
+                    syncWidgetSnapshot()
+                }
+                is WorkbenchAction.SaveDeduction -> saveDeduction(action)
+                is WorkbenchAction.DeleteDeduction -> {
+                    deps.ledgerRepo.apply(LedgerMutation.DeleteDeduction(action.id))
+                    syncWidgetSnapshot()
+                }
+                is WorkbenchAction.LogTrip -> saveTrip(action)
+                is WorkbenchAction.DeleteTrip -> {
+                    deps.ledgerRepo.apply(LedgerMutation.DeleteTrip(action.id))
+                    syncWidgetSnapshot()
+                }
+                is WorkbenchAction.UpdateHomeOffice -> saveHomeOffice(action)
+                is WorkbenchAction.UpdateTaxSettings -> saveTaxSettings(action)
+                is WorkbenchAction.RecordPayment -> {
+                    val rec = QuarterPaymentRecord(
+                        uiState.value.activeTaxYear,
+                        action.quarter.coerceIn(1, 4),
+                        action.paidCents.coerceAtLeast(0L),
+                        LocalDate.now().toEpochDay(),
+                    )
+                    deps.ledgerRepo.apply(LedgerMutation.UpsertPayment(rec))
+                    syncWidgetSnapshot()
+                }
+                is WorkbenchAction.ClassifyReceipt -> classifyReceipt(action.rawText, action.imageUri)
+                is WorkbenchAction.RestorePurchases -> deps.entitlementRepo.restorePurchases()
+                is WorkbenchAction.ExportScheduleCCsv -> exportCsv(isMileage = false)
+                is WorkbenchAction.ExportMileageCsv -> exportCsv(isMileage = true)
+                is WorkbenchAction.ExportCpaPdf -> exportCpaPdf()
+                is WorkbenchAction.ExportJsonBackup -> exportJsonBackup()
+                is WorkbenchAction.ImportJsonBackup -> importJsonBackup(action.uri)
+                is WorkbenchAction.SignOutCloud -> {
+                    deps.cloudSyncRepo.signOut()
+                    mutableEvents.emit(UiEvent.ShowMessage("Signed out of cloud sync"))
+                }
+                is WorkbenchAction.SyncCloudNow -> syncCloudNow()
+                is WorkbenchAction.LoadSampleData -> loadSampleQuarterData()
+                else -> Unit
+            }
+        }
+    }
+
+    private suspend fun saveIncome(action: WorkbenchAction.SaveIncome) {
+        if (action.clientName.isBlank() || action.amountCents <= 0L) return
+        val entry = IncomeEntry(
+            id = action.existingId ?: UUID.randomUUID().toString(),
+            taxYear = uiState.value.activeTaxYear,
+            quarter = action.quarter.coerceIn(1, 4),
+            clientName = action.clientName.trim(),
+            amountCents = action.amountCents,
+            category = action.category,
+            receivedDateEpochDays = LocalDate.now().toEpochDay(),
+            notes = action.notes.trim(),
+        )
+        deps.ledgerRepo.apply(LedgerMutation.UpsertIncome(entry))
+        syncWidgetSnapshot()
+    }
+
+    private suspend fun saveDeduction(action: WorkbenchAction.SaveDeduction) {
+        if (action.vendorName.isBlank() || action.amountCents <= 0L) return
+        val entry = DeductionEntry(
+            id = action.existingId ?: UUID.randomUUID().toString(),
+            taxYear = uiState.value.activeTaxYear,
+            quarter = action.quarter.coerceIn(1, 4),
+            vendorName = action.vendorName.trim(),
+            amountCents = action.amountCents,
+            scheduleCCategory = action.category,
+            deductibleRatioPercent = action.deductibleRatioPercent.coerceIn(1, 100),
+            dateEpochDays = LocalDate.now().toEpochDay(),
+            notes = action.notes.trim(),
+            aiClassified = action.aiClassified,
+        )
+        deps.ledgerRepo.apply(LedgerMutation.UpsertDeduction(entry))
+        syncWidgetSnapshot()
+    }
+
+    private suspend fun saveTrip(action: WorkbenchAction.LogTrip) {
+        val delta = (action.endTenths - action.startTenths).coerceAtLeast(0L)
+        if (action.purpose.isBlank() || delta <= 0L) return
+        val trip = MileageTrip(
+            id = UUID.randomUUID().toString(),
+            taxYear = uiState.value.activeTaxYear,
+            quarter = action.quarter.coerceIn(1, 4),
+            purpose = action.purpose.trim(),
+            odometerStartTenths = action.startTenths,
+            odometerEndTenths = action.endTenths,
+            milesTenths = if (action.isRoundTrip) delta * 2L else delta,
+            dateEpochDays = LocalDate.now().toEpochDay(),
+            isRoundTrip = action.isRoundTrip,
+        )
+        deps.ledgerRepo.apply(LedgerMutation.UpsertTrip(trip))
+        syncWidgetSnapshot(lastOdometer = action.endTenths)
+    }
+
+    private suspend fun saveHomeOffice(action: WorkbenchAction.UpdateHomeOffice) {
+        val total = action.homeTotalSqFt.coerceIn(100, 20_000)
+        val office = action.officeSqFt.coerceIn(0, total)
+        val updated = uiState.value.config.copy(
+            homeTotalSqFt = total,
+            officeSqFt = office,
+            useSimplifiedHomeOffice = action.useSimplified,
+            actualHomeExpensesAnnualCents = action.actualAnnualExpensesCents.coerceAtLeast(0L),
+        )
+        deps.ledgerRepo.apply(LedgerMutation.SaveConfig(updated))
+        syncWidgetSnapshot()
+    }
+
+    private suspend fun saveTaxSettings(action: WorkbenchAction.UpdateTaxSettings) {
+        val updated = uiState.value.config.copy(
+            filingStatus = action.filingStatus,
+            stateTaxRatePercent = action.stateTaxRatePercent.coerceIn(0.0, 20.0),
+            priorYearTotalTaxCents = action.priorYearTotalTaxCents.coerceAtLeast(0L),
+            priorYearAgiCents = action.priorYearAgiCents.coerceAtLeast(0L),
+            mileageRateCentsPerMile = action.mileageRateCentsPerMile.coerceIn(1, 300),
+        )
+        deps.ledgerRepo.apply(LedgerMutation.SaveConfig(updated))
+        syncWidgetSnapshot()
+    }
+
+    private suspend fun classifyReceipt(rawText: String, imageUri: Uri?) {
         if (!uiState.value.entitlement.isPro) {
-            setPaywallVisible(true)
+            navState.update { it.copy(showPaywall = true) }
             return
         }
-        viewModelScope.launch {
-            deps.cloudSyncRepo.syncNow()
-                .onSuccess { count -> mutableEvents.emit(UiEvent.ShowMessage("Synced $count records")) }
-                .onFailure { err -> mutableEvents.emit(UiEvent.ShowMessage(err.message ?: "Sync failed")) }
-        }
+        aiState.update { it.copy(isClassifying = true) }
+        val bitmap = imageUri?.let { decodeBitmapSafely(it) }
+        val result = deps.classifier.classifyReceipt(rawText, bitmap)
+        aiState.update { it.copy(isClassifying = false, lastResult = result) }
     }
 
-    fun loadSampleQuarterData() {
+    private suspend fun exportCsv(isMileage: Boolean) {
+        val state = uiState.value
+        val content = if (isMileage) {
+            ExportFormatter.buildMileageCsv(state.activeTaxYear, state.config.mileageRateCentsPerMile, state.yearTrips)
+        } else {
+            ExportFormatter.buildScheduleCCsv(state.summary, state.yearIncomes, state.yearDeductions)
+        }
+        val name = if (isMileage) {
+            "QuarterSet_Mileage_FY${state.activeTaxYear}.csv"
+        } else {
+            "QuarterSet_ScheduleC_FY${state.activeTaxYear}.csv"
+        }
+        val file = PdfTaxPacketGenerator.writeExportFile(getApplication(), name, content)
+        mutableEvents.emit(UiEvent.ShareExportFile(file, "text/csv", name))
+    }
+
+    private suspend fun exportCpaPdf() {
+        val state = uiState.value
+        if (!state.entitlement.isPro) {
+            navState.update { it.copy(showPaywall = true) }
+            return
+        }
+        val file = PdfTaxPacketGenerator.generateCpaPdfPacket(
+            getApplication(),
+            state.summary,
+            state.yearIncomes,
+            state.yearDeductions,
+        )
+        mutableEvents.emit(UiEvent.ShareExportFile(file, "application/pdf", "CPA Tax Packet PDF"))
+    }
+
+    private suspend fun exportJsonBackup() {
+        val json = ExportFormatter.encodeBackupJson(deps.ledgerRepo.exportBackupPayload())
+        val file = PdfTaxPacketGenerator.writeExportFile(getApplication(), "QuarterSet_Backup.json", json)
+        mutableEvents.emit(UiEvent.ShareExportFile(file, "application/json", "QuarterSet JSON Backup"))
+    }
+
+    private suspend fun importJsonBackup(uri: Uri) {
+        val bytesResult = withContext(Dispatchers.IO) {
+            runCatching {
+                getApplication<Application>().contentResolver.openInputStream(uri)?.use { stream ->
+                    val raw = stream.readBytes()
+                    require(raw.size <= ExportFormatter.MAX_IMPORT_BYTES) { "Backup file exceeds 2 MB limit" }
+                    raw
+                } ?: error("Unable to open backup file")
+            }
+        }
+        bytesResult.mapCatching { ExportFormatter.decodeBackupJson(it).getOrThrow() }
+            .onSuccess { payload ->
+                deps.ledgerRepo.importBackupPayload(payload)
+                syncWidgetSnapshot()
+                mutableEvents.emit(UiEvent.ShowMessage("Imported backup (${payload.incomeEntries.size} income)"))
+            }
+            .onFailure { err ->
+                mutableEvents.emit(UiEvent.ShowMessage(err.message ?: "Import failed"))
+            }
+    }
+
+    private suspend fun syncCloudNow() {
+        if (!uiState.value.entitlement.isPro) {
+            navState.update { it.copy(showPaywall = true) }
+            return
+        }
+        deps.cloudSyncRepo.syncNow()
+            .onSuccess { count -> mutableEvents.emit(UiEvent.ShowMessage("Synced $count records")) }
+            .onFailure { err -> mutableEvents.emit(UiEvent.ShowMessage(err.message ?: "Sync failed")) }
+    }
+
+    private suspend fun loadSampleQuarterData() {
         val year = uiState.value.activeTaxYear
         val today = LocalDate.now().toEpochDay()
-        viewModelScope.launch {
-            deps.ledgerRepo.saveConfig(
+        deps.ledgerRepo.apply(
+            LedgerMutation.SaveConfig(
                 TaxYearConfig(
                     taxYear = year,
                     filingStatus = FilingStatus.SINGLE,
@@ -558,30 +459,20 @@ class QuarterSetViewModel(
                     actualHomeExpensesAnnualCents = 2_640_000L,
                     mileageRateCentsPerMile = 70,
                 ),
-            )
-            deps.ledgerRepo.upsertIncome(
-                IncomeEntry(
-                    id = "sample-inc-1",
-                    taxYear = year,
-                    quarter = 1,
-                    clientName = "Northstar Advisory",
-                    amountCents = 1_450_000L,
-                    category = IncomeCategory.NEC_1099,
-                    receivedDateEpochDays = today - 45,
-                ),
-            )
-            deps.ledgerRepo.upsertIncome(
-                IncomeEntry(
-                    id = "sample-inc-2",
-                    taxYear = year,
-                    quarter = 2,
-                    clientName = "Atlas Design Co",
-                    amountCents = 1_820_000L,
-                    category = IncomeCategory.DIRECT_INVOICE,
-                    receivedDateEpochDays = today - 12,
-                ),
-            )
-            deps.ledgerRepo.upsertDeduction(
+            ),
+        )
+        deps.ledgerRepo.apply(
+            LedgerMutation.UpsertIncome(
+                IncomeEntry("sample-inc-1", year, 1, "Northstar Advisory", 1_450_000L, IncomeCategory.NEC_1099, today - 45),
+            ),
+        )
+        deps.ledgerRepo.apply(
+            LedgerMutation.UpsertIncome(
+                IncomeEntry("sample-inc-2", year, 2, "Atlas Design Co", 1_820_000L, IncomeCategory.DIRECT_INVOICE, today - 12),
+            ),
+        )
+        deps.ledgerRepo.apply(
+            LedgerMutation.UpsertDeduction(
                 DeductionEntry(
                     id = "sample-ded-1",
                     taxYear = year,
@@ -593,8 +484,10 @@ class QuarterSetViewModel(
                     dateEpochDays = today - 38,
                     notes = "Annual studio license",
                 ),
-            )
-            deps.ledgerRepo.upsertDeduction(
+            ),
+        )
+        deps.ledgerRepo.apply(
+            LedgerMutation.UpsertDeduction(
                 DeductionEntry(
                     id = "sample-ded-2",
                     taxYear = year,
@@ -606,8 +499,10 @@ class QuarterSetViewModel(
                     dateEpochDays = today - 8,
                     notes = "Q2 project scoping",
                 ),
-            )
-            deps.ledgerRepo.upsertMileageTrip(
+            ),
+        )
+        deps.ledgerRepo.apply(
+            LedgerMutation.UpsertTrip(
                 MileageTrip(
                     id = "sample-trip-1",
                     taxYear = year,
@@ -619,9 +514,9 @@ class QuarterSetViewModel(
                     dateEpochDays = today - 5,
                     isRoundTrip = true,
                 ),
-            )
-            syncWidgetSnapshot(lastOdometer = 42_485L)
-        }
+            ),
+        )
+        syncWidgetSnapshot(lastOdometer = 42_485L)
     }
 
     private suspend fun syncWidgetSnapshot(lastOdometer: Long? = null) {
@@ -633,7 +528,7 @@ class QuarterSetViewModel(
             ?.remainingSetAsideCents
             ?: state.summary.remainingAnnualBalanceCents
         val odo = lastOdometer ?: state.yearTrips.firstOrNull()?.odometerEndTenths ?: 42_150L
-        deps.ledgerRepo.updateWidgetSummary(dueLabel, nextQuarterBalance, odo)
+        deps.ledgerRepo.apply(LedgerMutation.UpdateWidget(dueLabel, nextQuarterBalance, odo))
     }
 
     private suspend fun decodeBitmapSafely(uri: Uri): Bitmap? = withContext(Dispatchers.IO) {
@@ -655,6 +550,42 @@ class QuarterSetViewModel(
                 MediaStore.Images.Media.getBitmap(resolver, uri)
             }
         }.getOrNull()
+    }
+
+    private fun buildUiState(
+        slice: LedgerDataSlice,
+        payments: List<QuarterPaymentRecord>,
+        entitlement: EntitlementState,
+        cloud: CloudSyncState,
+        nav: NavControls,
+        ai: AiProgress,
+    ): QuarterSetUiState {
+        val year = slice.prefs.activeTaxYear
+        val activeConfig = slice.configs.firstOrNull { it.taxYear == year } ?: TaxYearConfig(taxYear = year)
+        val inputs = TaxLedgerInputs(slice.incomes, slice.deductions, slice.trips, payments)
+        val summary = TaxEngine.calculate(activeConfig, inputs)
+        val qNum = nav.quarterFilter.quarterNumber
+        return QuarterSetUiState(
+            isLoading = false,
+            destination = nav.destination,
+            activeTaxYear = year,
+            quarterFilter = nav.quarterFilter,
+            ledgerTypeFilter = nav.ledgerTypeFilter,
+            config = activeConfig,
+            summary = summary,
+            yearIncomes = slice.incomes.filter { it.taxYear == year && (qNum == null || it.quarter == qNum) },
+            yearDeductions = slice.deductions.filter { it.taxYear == year && (qNum == null || it.quarter == qNum) },
+            yearTrips = slice.trips.filter { it.taxYear == year && (qNum == null || it.quarter == qNum) },
+            yearPayments = payments.filter { it.taxYear == year },
+            yearlyComparison = TaxEngine.computeYearlyComparison(slice.configs, inputs),
+            entitlement = entitlement,
+            cloudSync = cloud,
+            useDynamicColor = slice.prefs.useDynamicColor,
+            isAiClassifying = ai.isClassifying,
+            lastAiSuggestion = ai.lastResult,
+            showPaywallSheet = nav.showPaywall,
+            showSettingsSheet = nav.showSettings,
+        )
     }
 
     private data class NavControls(

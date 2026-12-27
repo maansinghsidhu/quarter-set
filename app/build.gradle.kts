@@ -15,10 +15,9 @@ if (file("google-services.json").exists()) {
 }
 
 val keystorePropsFile = rootProject.file("keystore.properties")
-val keystoreProps = Properties().apply {
-    if (keystorePropsFile.exists()) {
-        keystorePropsFile.inputStream().use(::load)
-    }
+val keystoreProps = Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.inputStream().use(keystoreProps::load)
 }
 
 android {
@@ -45,12 +44,13 @@ android {
             val envAlias = System.getenv("PLAY_KEY_ALIAS")
             val envKeyPass = System.getenv("PLAY_KEY_PASSWORD")
 
-            val resolvedStoreFile = when {
-                !envPath.isNullOrBlank() -> file(envPath)
-                keystoreProps.getProperty("storeFile") != null ->
-                    rootProject.file(keystoreProps.getProperty("storeFile"))
-                else -> null
-            }
+            val resolvedStoreFile =
+                when {
+                    !envPath.isNullOrBlank() -> file(envPath)
+                    keystoreProps.getProperty("storeFile") != null ->
+                        rootProject.file(keystoreProps.getProperty("storeFile"))
+                    else -> null
+                }
 
             if (resolvedStoreFile != null && resolvedStoreFile.exists()) {
                 storeFile = resolvedStoreFile
@@ -139,7 +139,11 @@ detekt {
 spotless {
     kotlin {
         target("src/**/*.kt")
-        ktlint("1.3.1")
+        ktlint("1.3.1").editorConfigOverride(
+            mapOf(
+                "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
+            ),
+        )
     }
     kotlinGradle {
         target("*.gradle.kts")

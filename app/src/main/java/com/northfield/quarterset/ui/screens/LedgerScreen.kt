@@ -52,6 +52,8 @@ fun LedgerScreen(
 ) {
     val showIncome = state.ledgerTypeFilter != LedgerTypeFilter.DEDUCTIONS
     val showDeductions = state.ledgerTypeFilter != LedgerTypeFilter.INCOME
+    val visibleIncomeCount = if (showIncome) state.yearIncomes.size else 0
+    val visibleDeductionCount = if (showDeductions) state.yearDeductions.size else 0
 
     LazyColumn(
         modifier = modifier
@@ -61,80 +63,15 @@ fun LedgerScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = onOpenNewIncome,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_ledger_add_income"),
-                ) {
-                    Icon(Icons.Outlined.Add, contentDescription = null)
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.cta_add_1099), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-                FilledTonalButton(
-                    onClick = onOpenNewDeduction,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("btn_ledger_add_deduction"),
-                ) {
-                    Icon(Icons.Outlined.ReceiptLong, contentDescription = null)
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(R.string.cta_add_expense), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                }
-            }
+            LedgerActionsRow(onOpenNewIncome = onOpenNewIncome, onOpenNewDeduction = onOpenNewDeduction)
         }
-
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                FilterChip(
-                    selected = state.ledgerTypeFilter == LedgerTypeFilter.ALL,
-                    onClick = { onSelectTypeFilter(LedgerTypeFilter.ALL) },
-                    label = { Text(stringResource(R.string.filter_all)) },
-                )
-                FilterChip(
-                    selected = state.ledgerTypeFilter == LedgerTypeFilter.INCOME,
-                    onClick = { onSelectTypeFilter(LedgerTypeFilter.INCOME) },
-                    label = { Text(stringResource(R.string.filter_income)) },
-                )
-                FilterChip(
-                    selected = state.ledgerTypeFilter == LedgerTypeFilter.DEDUCTIONS,
-                    onClick = { onSelectTypeFilter(LedgerTypeFilter.DEDUCTIONS) },
-                    label = { Text(stringResource(R.string.filter_deductions)) },
-                )
-            }
+            LedgerFilterChipsRow(selected = state.ledgerTypeFilter, onSelect = onSelectTypeFilter)
         }
-
-        if (showIncome && state.yearIncomes.isEmpty() && (!showDeductions || state.yearDeductions.isEmpty())) {
-            item {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Column(modifier = Modifier.padding(20.dp)) {
-                        Text(
-                            text = stringResource(R.string.ledger_empty_title),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = stringResource(R.string.ledger_empty_body),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
+        if (visibleIncomeCount == 0 && visibleDeductionCount == 0) {
+            item { LedgerEmptyCard() }
         }
-
-        if (showIncome && state.yearIncomes.isNotEmpty()) {
+        if (visibleIncomeCount > 0) {
             item {
                 Text(
                     text = stringResource(R.string.ledger_section_income),
@@ -146,8 +83,7 @@ fun LedgerScreen(
                 IncomeLedgerRow(entry = entry, onClick = { onEditIncome(entry) })
             }
         }
-
-        if (showDeductions && state.yearDeductions.isNotEmpty()) {
+        if (visibleDeductionCount > 0) {
             item {
                 Text(
                     text = stringResource(R.string.ledger_section_deductions),
@@ -158,6 +94,87 @@ fun LedgerScreen(
             items(state.yearDeductions, key = { "ded_${it.id}" }) { entry ->
                 DeductionLedgerRow(entry = entry, onClick = { onInspectDeduction(entry) })
             }
+        }
+    }
+}
+
+@Composable
+private fun LedgerActionsRow(
+    onOpenNewIncome: () -> Unit,
+    onOpenNewDeduction: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onOpenNewIncome,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_ledger_add_income"),
+        ) {
+            Icon(Icons.Outlined.Add, contentDescription = null)
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(stringResource(R.string.cta_add_1099), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        FilledTonalButton(
+            onClick = onOpenNewDeduction,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("btn_ledger_add_deduction"),
+        ) {
+            Icon(Icons.Outlined.ReceiptLong, contentDescription = null)
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(stringResource(R.string.cta_add_expense), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+private fun LedgerFilterChipsRow(
+    selected: LedgerTypeFilter,
+    onSelect: (LedgerTypeFilter) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        FilterChip(
+            selected = selected == LedgerTypeFilter.ALL,
+            onClick = { onSelect(LedgerTypeFilter.ALL) },
+            label = { Text(stringResource(R.string.filter_all)) },
+        )
+        FilterChip(
+            selected = selected == LedgerTypeFilter.INCOME,
+            onClick = { onSelect(LedgerTypeFilter.INCOME) },
+            label = { Text(stringResource(R.string.filter_income)) },
+        )
+        FilterChip(
+            selected = selected == LedgerTypeFilter.DEDUCTIONS,
+            onClick = { onSelect(LedgerTypeFilter.DEDUCTIONS) },
+            label = { Text(stringResource(R.string.filter_deductions)) },
+        )
+    }
+}
+
+@Composable
+private fun LedgerEmptyCard() {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        shape = MaterialTheme.shapes.medium,
+    ) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Text(
+                text = stringResource(R.string.ledger_empty_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = stringResource(R.string.ledger_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

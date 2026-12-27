@@ -35,12 +35,6 @@ fun HomeOfficeFloorPlanCanvasCard(
     onOfficeSqFtChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val primaryColor = MaterialTheme.colorScheme.primary
-    val secondaryColor = MaterialTheme.colorScheme.secondary
-    val gridColor = MaterialTheme.colorScheme.outlineVariant
-    val bgPlanColor = MaterialTheme.colorScheme.surfaceContainerLow
-    val floorDesc = stringResource(R.string.cd_floor_plan_canvas)
-
     val ratio = (homeOffice.officeSqFt.toFloat() / homeOffice.homeTotalSqFt.coerceAtLeast(1).toFloat())
         .coerceIn(0f, 1f)
 
@@ -69,72 +63,11 @@ fun HomeOfficeFloorPlanCanvasCard(
                         homeOffice.ratioPercent,
                     ),
                     style = MaterialTheme.typography.labelMedium,
-                    color = primaryColor,
+                    color = MaterialTheme.colorScheme.primary,
                 )
             }
             Spacer(modifier = Modifier.height(10.dp))
-            Canvas(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(126.dp)
-                    .testTag("canvas_home_office_floorplan")
-                    .semantics { contentDescription = floorDesc },
-            ) {
-                val pad = 6.dp.toPx()
-                val planW = size.width - pad * 2f
-                val planH = size.height - pad * 2f
-
-                drawRect(
-                    color = bgPlanColor,
-                    topLeft = Offset(pad, pad),
-                    size = Size(planW, planH),
-                )
-
-                val cols = 8
-                val rows = 4
-                for (c in 1 until cols) {
-                    val x = pad + (planW / cols) * c
-                    drawLine(
-                        color = gridColor.copy(alpha = 0.45f),
-                        start = Offset(x, pad),
-                        end = Offset(x, pad + planH),
-                        strokeWidth = 1.dp.toPx(),
-                    )
-                }
-                for (r in 1 until rows) {
-                    val y = pad + (planH / rows) * r
-                    drawLine(
-                        color = gridColor.copy(alpha = 0.45f),
-                        start = Offset(pad, y),
-                        end = Offset(pad + planW, y),
-                        strokeWidth = 1.dp.toPx(),
-                    )
-                }
-
-                // Draw dedicated office zone whose area equals ratio of the total floor plan
-                val sideScale = sqrt(ratio)
-                val officeW = (planW * sideScale).coerceAtLeast(16.dp.toPx())
-                val officeH = (planH * sideScale).coerceAtLeast(16.dp.toPx())
-
-                drawRect(
-                    color = secondaryColor.copy(alpha = 0.25f),
-                    topLeft = Offset(pad, pad),
-                    size = Size(officeW, officeH),
-                )
-                drawRect(
-                    color = secondaryColor,
-                    topLeft = Offset(pad, pad),
-                    size = Size(officeW, officeH),
-                    style = Stroke(width = 2.dp.toPx()),
-                )
-
-                drawRect(
-                    color = primaryColor,
-                    topLeft = Offset(pad, pad),
-                    size = Size(planW, planH),
-                    style = Stroke(width = 2.dp.toPx()),
-                )
-            }
+            HomeOfficeBlueprintCanvas(ratio = ratio)
             Spacer(modifier = Modifier.height(8.dp))
             Slider(
                 value = homeOffice.officeSqFt.toFloat(),
@@ -160,5 +93,43 @@ fun HomeOfficeFloorPlanCanvasCard(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun HomeOfficeBlueprintCanvas(ratio: Float) {
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val secondaryColor = MaterialTheme.colorScheme.secondary
+    val gridColor = MaterialTheme.colorScheme.outlineVariant
+    val bgPlanColor = MaterialTheme.colorScheme.surfaceContainerLow
+    val floorDesc = stringResource(R.string.cd_floor_plan_canvas)
+
+    Canvas(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(126.dp)
+            .testTag("canvas_home_office_floorplan")
+            .semantics { contentDescription = floorDesc },
+    ) {
+        val pad = 6.dp.toPx()
+        val planW = size.width - pad * 2f
+        val planH = size.height - pad * 2f
+        drawRect(bgPlanColor, Offset(pad, pad), Size(planW, planH))
+
+        for (c in 1 until 8) {
+            val x = pad + (planW / 8) * c
+            drawLine(gridColor.copy(alpha = 0.45f), Offset(x, pad), Offset(x, pad + planH), 1.dp.toPx())
+        }
+        for (r in 1 until 4) {
+            val y = pad + (planH / 4) * r
+            drawLine(gridColor.copy(alpha = 0.45f), Offset(pad, y), Offset(pad + planW, y), 1.dp.toPx())
+        }
+
+        val sideScale = sqrt(ratio)
+        val officeW = (planW * sideScale).coerceAtLeast(16.dp.toPx())
+        val officeH = (planH * sideScale).coerceAtLeast(16.dp.toPx())
+        drawRect(secondaryColor.copy(alpha = 0.25f), Offset(pad, pad), Size(officeW, officeH))
+        drawRect(secondaryColor, Offset(pad, pad), Size(officeW, officeH), style = Stroke(2.dp.toPx()))
+        drawRect(primaryColor, Offset(pad, pad), Size(planW, planH), style = Stroke(2.dp.toPx()))
     }
 }

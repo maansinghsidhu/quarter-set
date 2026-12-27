@@ -45,7 +45,10 @@ class ExportAndAiTest {
                 dateEpochDays = 20_101L,
             ),
         )
-        val summary = TaxEngine.calculate(cfg, incomes, deds, emptyList(), emptyList())
+        val summary = TaxEngine.calculate(
+            cfg,
+            com.northfield.quarterset.domain.TaxLedgerInputs(incomes, deds, emptyList(), emptyList()),
+        )
         val csv = ExportFormatter.buildScheduleCCsv(summary, incomes, deds)
         assertTrue(csv.contains("'=EvilClient"))
         assertTrue(csv.contains("Line 27a (100%)"))

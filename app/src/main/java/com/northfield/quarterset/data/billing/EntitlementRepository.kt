@@ -100,35 +100,30 @@ class EntitlementRepository(
     }
 
     fun connectAndRefresh() {
-        if (billingClient.isReady) {
-            scope.launch { refreshAll() }
+        if (!billingClient.isReady) {
+            runCatching {
+                billingClient.startConnection(
+                    object : BillingClientStateListener {
+                        override fun onBillingSetupFinished(result: BillingResult) {
+                            val ready = result.responseCode == BillingClient.BillingResponseCode.OK
+                            mutableState.update { it.copy(isBillingReady = ready) }
+                            if (ready) {
+                                scope.launch {
+                                    querySkuCatalog()
+                                    queryExistingPurchases()
+                                }
+                            }
+                        }
+
+                        override fun onBillingServiceDisconnected() {
+                            mutableState.update { it.copy(isBillingReady = false) }
+                        }
+                    },
+                )
+            }
             return
         }
-        runCatching {
-            billingClient.startConnection(
-                object : BillingClientStateListener {
-                    override fun onBillingSetupFinished(result: BillingResult) {
-                        val ready = result.responseCode == BillingClient.BillingResponseCode.OK
-                        mutableState.update { it.copy(isBillingReady = ready) }
-                        if (ready) {
-                            scope.launch { refreshAll() }
-                        }
-                    }
-
-                    override fun onBillingServiceDisconnected() {
-                        mutableState.update { it.copy(isBillingReady = false) }
-                    }
-                },
-            )
-        }
-    }
-
-    fun onResume() {
-        if (billingClient.isReady) {
-            scope.launch { queryExistingPurchases() }
-        } else {
-            connectAndRefresh()
-        }
+        scope.launch { queryExistingPurchases() }
     }
 
     suspend fun restorePurchases(): Boolean {
@@ -171,15 +166,6 @@ class EntitlementRepository(
             .setProductDetailsParamsList(listOf(pdParamsBuilder.build()))
             .build()
         billingClient.launchBillingFlow(activity, flowParams)
-    }
-
-    fun clearStatusMessage() {
-        mutableState.update { it.copy(statusMessage = null) }
-    }
-
-    private suspend fun refreshAll() {
-        querySkuCatalog()
-        queryExistingPurchases()
     }
 
     private suspend fun querySkuCatalog() = withContext(Dispatchers.IO) {

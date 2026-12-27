@@ -4,6 +4,14 @@ import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import kotlin.math.roundToLong
 
+data class TaxLedgerInputs(
+    val incomeEntries: List<IncomeEntry>,
+    val deductionEntries: List<DeductionEntry>,
+    val mileageTrips: List<MileageTrip>,
+    val payments: List<QuarterPaymentRecord>,
+    val today: LocalDate = LocalDate.now(),
+)
+
 object TaxEngine {
     private const val SE_EARNINGS_MULTIPLIER = 0.9235
     private const val SE_THRESHOLD_CENTS = 40_000L
@@ -50,18 +58,11 @@ object TaxEngine {
         Bracket(Long.MAX_VALUE, 0.37),
     )
 
-    fun calculate(
-        config: TaxYearConfig,
-        incomeEntries: List<IncomeEntry>,
-        deductionEntries: List<DeductionEntry>,
-        mileageTrips: List<MileageTrip>,
-        payments: List<QuarterPaymentRecord>,
-        today: LocalDate = LocalDate.now(),
-    ): TaxCalculationSummary {
-        val yearIncome = incomeEntries.filter { it.taxYear == config.taxYear }
-        val yearDeductions = deductionEntries.filter { it.taxYear == config.taxYear }
-        val yearMileage = mileageTrips.filter { it.taxYear == config.taxYear }
-        val yearPayments = payments.filter { it.taxYear == config.taxYear }
+    fun calculate(config: TaxYearConfig, inputs: TaxLedgerInputs): TaxCalculationSummary {
+        val yearIncome = inputs.incomeEntries.filter { it.taxYear == config.taxYear }
+        val yearDeductions = inputs.deductionEntries.filter { it.taxYear == config.taxYear }
+        val yearMileage = inputs.mileageTrips.filter { it.taxYear == config.taxYear }
+        val yearPayments = inputs.payments.filter { it.taxYear == config.taxYear }
 
         val grossIncomeCents = yearIncome.sumOf { it.amountCents.coerceAtLeast(0L) }
         val directDeductionsCents = yearDeductions.sumOf { it.deductibleCents.coerceAtLeast(0L) }
@@ -74,9 +75,13 @@ object TaxEngine {
 
         val seTaxCents = computeSelfEmploymentTaxCents(netProfitCents, config.filingStatus)
         val halfSeDeductionCents = seTaxCents / 2L
-        val standardDeductionCents = standardDeductionCents(config.filingStatus)
+        val stdDeduction = when (config.filingStatus) {
+            FilingStatus.SINGLE -> 1_500_000L
+            FilingStatus.MARRIED_JOINT -> 3_000_000L
+            FilingStatus.HEAD_OF_HOUSEHOLD -> 2_250_000L
+        }
         val qbiBase = (netProfitCents - halfSeDeductionCents).coerceAtLeast(0L)
-        val taxableBeforeQbi = (qbiBase - standardDeductionCents).coerceAtLeast(0L)
+        val taxableBeforeQbi = (qbiBase - stdDeduction).coerceAtLeast(0L)
         val qbiDeductionCents = (minOf(qbiBase, taxableBeforeQbi) * QBI_RATE).roundToLong()
 
         val federalTaxableCents = (taxableBeforeQbi - qbiDeductionCents).coerceAtLeast(0L)
@@ -99,15 +104,17 @@ object TaxEngine {
         )
 
         val quarterBreakdowns = buildQuarterBreakdowns(
-            config = config,
-            yearIncome = yearIncome,
-            yearDeductions = yearDeductions,
-            yearMileage = yearMileage,
-            yearPayments = yearPayments,
-            homeOfficeAnnualCents = homeOffice.activeDeductionCents,
-            grossIncomeCents = grossIncomeCents,
-            totalEstimatedTaxCents = totalEstimatedTaxCents,
-            safeHarborAnnualTargetCents = safeHarborAnnualTargetCents,
+            QuarterBuildContext(
+                config = config,
+                yearIncome = yearIncome,
+                yearDeductions = yearDeductions,
+                yearMileage = yearMileage,
+                yearPayments = yearPayments,
+                homeOfficeAnnualCents = homeOffice.activeDeductionCents,
+                grossIncomeCents = grossIncomeCents,
+                totalEstimatedTaxCents = totalEstimatedTaxCents,
+                safeHarborAnnualTargetCents = safeHarborAnnualTargetCents,
+            ),
         )
 
         val totalPaidCents = quarterBreakdowns.sumOf { it.paidCents }
@@ -134,7 +141,7 @@ object TaxEngine {
             totalPaidCents = totalPaidCents,
             remainingAnnualBalanceCents = remainingBalanceCents,
             quarters = quarterBreakdowns,
-            nextDeadline = nextDeadline(config.taxYear, today),
+            nextDeadline = nextDeadline(config.taxYear, inputs.today),
         )
     }
 
@@ -192,19 +199,6 @@ object TaxEngine {
         return totalTax.roundToLong()
     }
 
-    fun standardDeductionCents(filingStatus: FilingStatus): Long = when (filingStatus) {
-        FilingStatus.SINGLE -> 1_500_000L
-        FilingStatus.MARRIED_JOINT -> 3_000_000L
-        FilingStatus.HEAD_OF_HOUSEHOLD -> 2_250_000L
-    }
-
-    fun quarterForDate(date: LocalDate): Int = when (date.monthValue) {
-        in 1..3 -> 1
-        in 4..5 -> 2
-        in 6..8 -> 3
-        else -> 4
-    }
-
     fun nextDeadline(taxYear: Int, today: LocalDate): DeadlineInfo {
         val schedule = listOf(
             DeadlineInfo(1, taxYear, 4, 15, 0L),
@@ -225,17 +219,14 @@ object TaxEngine {
 
     fun computeYearlyComparison(
         configs: List<TaxYearConfig>,
-        incomeEntries: List<IncomeEntry>,
-        deductionEntries: List<DeductionEntry>,
-        mileageTrips: List<MileageTrip>,
-        payments: List<QuarterPaymentRecord>,
+        inputs: TaxLedgerInputs,
     ): List<YearlyVarianceRow> {
-        val years = (configs.map { it.taxYear } + incomeEntries.map { it.taxYear } + listOf(2024, 2025, 2026))
+        val years = (configs.map { it.taxYear } + inputs.incomeEntries.map { it.taxYear } + listOf(2024, 2025, 2026))
             .distinct()
             .sorted()
         return years.map { year ->
             val cfg = configs.firstOrNull { it.taxYear == year } ?: TaxYearConfig(taxYear = year)
-            val summary = calculate(cfg, incomeEntries, deductionEntries, mileageTrips, payments)
+            val summary = calculate(cfg, inputs)
             YearlyVarianceRow(
                 taxYear = year,
                 grossIncomeCents = summary.grossIncomeCents,
@@ -260,30 +251,22 @@ object TaxEngine {
         return minOf(priorHarbor, currentNinetyPct.coerceAtLeast(priorHarbor.coerceAtMost(totalEstimatedTaxCents)))
     }
 
-    private fun buildQuarterBreakdowns(
-        config: TaxYearConfig,
-        yearIncome: List<IncomeEntry>,
-        yearDeductions: List<DeductionEntry>,
-        yearMileage: List<MileageTrip>,
-        yearPayments: List<QuarterPaymentRecord>,
-        homeOfficeAnnualCents: Long,
-        grossIncomeCents: Long,
-        totalEstimatedTaxCents: Long,
-        safeHarborAnnualTargetCents: Long,
-    ): List<QuarterBreakdown> {
-        val homeOfficeQuarterCents = homeOfficeAnnualCents / 4L
-        val safeHarborPerQuarter = safeHarborAnnualTargetCents / 4L
+    private fun buildQuarterBreakdowns(ctx: QuarterBuildContext): List<QuarterBreakdown> {
+        val homeOfficeQuarterCents = ctx.homeOfficeAnnualCents / 4L
+        val safeHarborPerQuarter = ctx.safeHarborAnnualTargetCents / 4L
         return (1..4).map { q ->
-            val qIncome = yearIncome.filter { it.quarter == q }.sumOf { it.amountCents.coerceAtLeast(0L) }
-            val qDeductions = yearDeductions.filter { it.quarter == q }.sumOf { it.deductibleCents.coerceAtLeast(0L) }
-            val qMilesTenths = yearMileage.filter { it.quarter == q }.sumOf { it.milesTenths.coerceAtLeast(0L) }
-            val qMileageDeduction = computeMileageDeductionCents(qMilesTenths, config.mileageRateCentsPerMile)
-            val taxShare = if (grossIncomeCents > 0L) {
-                ((totalEstimatedTaxCents.toDouble() * qIncome.toDouble()) / grossIncomeCents.toDouble()).roundToLong()
+            val qIncome = ctx.yearIncome.filter { it.quarter == q }.sumOf { it.amountCents.coerceAtLeast(0L) }
+            val qDeductions = ctx.yearDeductions.filter { it.quarter == q }
+                .sumOf { it.deductibleCents.coerceAtLeast(0L) }
+            val qMilesTenths = ctx.yearMileage.filter { it.quarter == q }.sumOf { it.milesTenths.coerceAtLeast(0L) }
+            val qMileageDeduction = computeMileageDeductionCents(qMilesTenths, ctx.config.mileageRateCentsPerMile)
+            val taxShare = if (ctx.grossIncomeCents > 0L) {
+                ((ctx.totalEstimatedTaxCents.toDouble() * qIncome.toDouble()) / ctx.grossIncomeCents.toDouble())
+                    .roundToLong()
             } else {
                 0L
             }
-            val paid = yearPayments.filter { it.quarter == q }.sumOf { it.paidCents.coerceAtLeast(0L) }
+            val paid = ctx.yearPayments.filter { it.quarter == q }.sumOf { it.paidCents.coerceAtLeast(0L) }
             QuarterBreakdown(
                 quarter = q,
                 grossIncomeCents = qIncome,
@@ -297,4 +280,16 @@ object TaxEngine {
             )
         }
     }
+
+    private data class QuarterBuildContext(
+        val config: TaxYearConfig,
+        val yearIncome: List<IncomeEntry>,
+        val yearDeductions: List<DeductionEntry>,
+        val yearMileage: List<MileageTrip>,
+        val yearPayments: List<QuarterPaymentRecord>,
+        val homeOfficeAnnualCents: Long,
+        val grossIncomeCents: Long,
+        val totalEstimatedTaxCents: Long,
+        val safeHarborAnnualTargetCents: Long,
+    )
 }

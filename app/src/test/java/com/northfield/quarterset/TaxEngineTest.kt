@@ -8,6 +8,7 @@ import com.northfield.quarterset.domain.MileageTrip
 import com.northfield.quarterset.domain.QuarterPaymentRecord
 import com.northfield.quarterset.domain.ScheduleCCategory
 import com.northfield.quarterset.domain.TaxEngine
+import com.northfield.quarterset.domain.TaxLedgerInputs
 import com.northfield.quarterset.domain.TaxYearConfig
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -48,20 +49,18 @@ class TaxEngineTest {
 
         val summary = TaxEngine.calculate(
             config = config,
-            incomeEntries = incomes,
-            deductionEntries = deductions,
-            mileageTrips = trips,
-            payments = listOf(QuarterPaymentRecord(2025, 1, 500_000L, 20_110L)),
-            today = LocalDate.of(2025, 3, 1),
+            inputs = TaxLedgerInputs(
+                incomeEntries = incomes,
+                deductionEntries = deductions,
+                mileageTrips = trips,
+                payments = listOf(QuarterPaymentRecord(2025, 1, 500_000L, 20_110L)),
+                today = LocalDate.of(2025, 3, 1),
+            ),
         )
 
-        // Direct deduction: 50% of $1,000 = $500 (50,000c)
         assertEquals(50_000L, summary.directDeductionsCents)
-        // Mileage: 100.0 mi * $0.70 = $70 (7,000c)
         assertEquals(7_000L, summary.mileageDeductionCents)
-        // Home office simplified: 200 sqft * $5 = $1,000 (100,000c)
         assertEquals(100_000L, summary.homeOffice.activeDeductionCents)
-        // Net profit: $100,000 - $1,570 = $98,430 (9,843,000c)
         assertEquals(9_843_000L, summary.scheduleCNetProfitCents)
         assertTrue(summary.seTaxCents > 1_300_000L)
         assertEquals(summary.seTaxCents / 2L, summary.halfSeDeductionCents)
@@ -81,8 +80,8 @@ class TaxEngineTest {
             actualHomeExpensesAnnualCents = 3_000_000L,
         )
         val home = TaxEngine.computeHomeOffice(cfg)
-        assertEquals(150_000L, home.simplifiedDeductionCents) // capped at 300 * $5 = $1,500
-        assertEquals(600_000L, home.actualDeductionCents) // 20% of $30,000 = $6,000
+        assertEquals(150_000L, home.simplifiedDeductionCents)
+        assertEquals(600_000L, home.actualDeductionCents)
         assertEquals(600_000L, home.activeDeductionCents)
         assertEquals(20.0, home.ratioPercent, 0.01)
     }
@@ -96,13 +95,15 @@ class TaxEngineTest {
         )
         val summary = TaxEngine.calculate(
             config = cfg,
-            incomeEntries = listOf(
-                IncomeEntry("i1", 2025, 1, "Big Co", 20_000_000L, IncomeCategory.NEC_1099, 20_100L),
+            inputs = TaxLedgerInputs(
+                incomeEntries = listOf(
+                    IncomeEntry("i1", 2025, 1, "Big Co", 20_000_000L, IncomeCategory.NEC_1099, 20_100L),
+                ),
+                deductionEntries = emptyList(),
+                mileageTrips = emptyList(),
+                payments = emptyList(),
+                today = LocalDate.of(2025, 5, 1),
             ),
-            deductionEntries = emptyList(),
-            mileageTrips = emptyList(),
-            payments = emptyList(),
-            today = LocalDate.of(2025, 5, 1),
         )
         assertEquals(110, summary.safeHarborMultiplierPercent)
         assertEquals(2_200_000L, summary.safeHarborAnnualTargetCents)

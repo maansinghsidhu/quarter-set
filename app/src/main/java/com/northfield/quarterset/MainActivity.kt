@@ -12,6 +12,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.quarterset.glance.QuarterSetWidget
 import com.northfield.quarterset.ui.QuarterSetViewModel
 import com.northfield.quarterset.ui.QuarterSetWorkbenchRoot
+import com.northfield.quarterset.ui.WorkbenchAction
 import com.northfield.quarterset.ui.WorkbenchDestination
 import com.northfield.quarterset.ui.theme.QuarterSetTheme
 
@@ -26,7 +27,7 @@ class MainActivity : ComponentActivity() {
         val quickTrip = action == QuarterSetWidget.ACTION_LOG_TRIP || action == ACTION_SHORTCUT_TRIP
         val quickIncome = action == ACTION_SHORTCUT_INCOME
         if (quickTrip) {
-            viewModel.selectDestination(WorkbenchDestination.OFFICE_MILES)
+            viewModel.onAction(WorkbenchAction.SelectDestination(WorkbenchDestination.OFFICE_MILES))
         }
 
         setContent {

@@ -1,7 +1,6 @@
 package com.northfield.quarterset.ui
 
 import android.app.Activity
-import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -69,6 +68,18 @@ import com.northfield.quarterset.ui.screens.ProPaywallSheet
 import com.northfield.quarterset.ui.screens.ProPillBadge
 import com.northfield.quarterset.ui.screens.SettingsSheet
 
+private class ModalSelectionState(
+    initialQuickTrip: Boolean,
+    initialQuickIncome: Boolean,
+) {
+    var editingIncome by mutableStateOf<IncomeEntry?>(null)
+    var showIncomeSheet by mutableStateOf(initialQuickIncome)
+    var inspectingDeduction by mutableStateOf<DeductionEntry?>(null)
+    var showDeductionSheet by mutableStateOf(false)
+    var showTripSheet by mutableStateOf(initialQuickTrip)
+    var markPaidQuarter by mutableStateOf<Int?>(null)
+}
+
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun QuarterSetWorkbenchRoot(
@@ -79,21 +90,14 @@ fun QuarterSetWorkbenchRoot(
     onShareFile: (Uri, String, String) -> Unit = { _, _, _ -> },
 ) {
     val context = LocalContext.current
-    val activity = context as? Activity
     val snackbarHostState = remember { SnackbarHostState() }
-
-    var editingIncome by remember { mutableStateOf<IncomeEntry?>(null) }
-    var showIncomeSheet by remember { mutableStateOf(initialQuickIncome) }
-    var inspectingDeduction by remember { mutableStateOf<DeductionEntry?>(null) }
-    var showDeductionSheet by remember { mutableStateOf(false) }
-    var showTripSheet by remember { mutableStateOf(initialQuickTrip) }
-    var markPaidQuarter by remember { mutableStateOf<Int?>(null) }
+    val modalState = remember { ModalSelectionState(initialQuickTrip, initialQuickIncome) }
 
     val jsonImportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
         if (uri != null) {
-            viewModel.importJsonBackup(uri)
+            viewModel.onAction(WorkbenchAction.ImportJsonBackup(uri))
         }
     }
 
@@ -103,15 +107,9 @@ fun QuarterSetWorkbenchRoot(
                 is UiEvent.ShowMessage -> snackbarHostState.showSnackbar(event.text)
                 is UiEvent.ShareExportFile -> {
                     val uri = runCatching {
-                        FileProvider.getUriForFile(
-                            context,
-                            "${context.packageName}.fileprovider",
-                            event.file,
-                        )
+                        FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", event.file)
                     }.getOrNull()
-                    if (uri != null) {
-                        onShareFile(uri, event.mimeType, event.title)
-                    }
+                    if (uri != null) onShareFile(uri, event.mimeType, event.title)
                     snackbarHostState.showSnackbar("Prepared ${event.file.name}")
                 }
             }
@@ -126,165 +124,176 @@ fun QuarterSetWorkbenchRoot(
         topBar = {
             WorkbenchTopBar(
                 state = state,
-                onSelectTaxYear = viewModel::setTaxYear,
-                onSelectQuarter = viewModel::selectQuarter,
-                onOpenPaywall = { viewModel.setPaywallVisible(true) },
-                onOpenSettings = { viewModel.setSettingsVisible(true) },
+                onSelectTaxYear = { viewModel.onAction(WorkbenchAction.SetTaxYear(it)) },
+                onSelectQuarter = { viewModel.onAction(WorkbenchAction.SelectQuarter(it)) },
+                onOpenPaywall = { viewModel.onAction(WorkbenchAction.SetPaywallVisible(true)) },
+                onOpenSettings = { viewModel.onAction(WorkbenchAction.SetSettingsVisible(true)) },
             )
         },
         bottomBar = {
             WorkbenchBottomNav(
                 current = state.destination,
-                onSelect = viewModel::selectDestination,
+                onSelect = { viewModel.onAction(WorkbenchAction.SelectDestination(it)) },
             )
         },
     ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-        ) {
-            when (state.destination) {
-                WorkbenchDestination.PIPELINE -> PipelineScreen(
-                    state = state,
-                    onSelectQuarter = viewModel::selectQuarter,
-                    onOpenAddIncome = {
-                        editingIncome = null
-                        showIncomeSheet = true
-                    },
-                    onOpenAddDeduction = {
-                        inspectingDeduction = null
-                        showDeductionSheet = true
-                    },
-                    onOpenLogTrip = { showTripSheet = true },
-                    onOpenMarkPaid = { q -> markPaidQuarter = q },
-                    onLoadSample = viewModel::loadSampleQuarterData,
-                )
-
-                WorkbenchDestination.LEDGER -> LedgerScreen(
-                    state = state,
-                    onSelectTypeFilter = viewModel::selectLedgerTypeFilter,
-                    onOpenNewIncome = {
-                        editingIncome = null
-                        showIncomeSheet = true
-                    },
-                    onEditIncome = { entry ->
-                        editingIncome = entry
-                        showIncomeSheet = true
-                    },
-                    onOpenNewDeduction = {
-                        inspectingDeduction = null
-                        showDeductionSheet = true
-                    },
-                    onInspectDeduction = { entry ->
-                        inspectingDeduction = entry
-                        showDeductionSheet = true
-                    },
-                )
-
-                WorkbenchDestination.OFFICE_MILES -> OfficeMileageScreen(
-                    state = state,
-                    onUpdateHomeOffice = viewModel::updateHomeOffice,
-                    onOpenLogTripSheet = { showTripSheet = true },
-                    onQuickPresetTrip = { purpose, milesTenths, roundTrip ->
-                        val start = state.yearTrips.firstOrNull()?.odometerEndTenths ?: 42_100L
-                        val q = state.quarterFilter.quarterNumber ?: state.summary.nextDeadline.quarter
-                        viewModel.logOdometerTrip(purpose, start, start + milesTenths, q, roundTrip)
-                    },
-                    onDeleteTrip = viewModel::deleteMileageTrip,
-                )
-
-                WorkbenchDestination.CPA_PACKET -> ExportAnalyticsScreen(
-                    state = state,
-                    onExportScheduleCCsv = viewModel::exportScheduleCCsv,
-                    onExportMileageCsv = viewModel::exportMileageCsv,
-                    onExportCpaPdf = viewModel::exportCpaPdfPacket,
-                    onExportJsonBackup = viewModel::exportJsonBackup,
-                    onTriggerJsonImport = { jsonImportLauncher.launch(arrayOf("application/json")) },
-                    onOpenPaywall = { viewModel.setPaywallVisible(true) },
-                    onSyncCloudNow = viewModel::syncCloudNow,
-                )
-            }
-        }
-    }
-
-    val defaultQuarter = state.quarterFilter.quarterNumber ?: state.summary.nextDeadline.quarter
-
-    if (showIncomeSheet) {
-        IncomeEditorSheet(
-            existing = editingIncome,
-            defaultQuarter = defaultQuarter,
-            onDismiss = { showIncomeSheet = false },
-            onSave = viewModel::addOrUpdateIncome,
-            onDelete = viewModel::deleteIncome,
+        WorkbenchMainContent(
+            state = state,
+            modalState = modalState,
+            onAction = viewModel::onAction,
+            onTriggerJsonImport = { jsonImportLauncher.launch(arrayOf("application/json")) },
+            modifier = Modifier.padding(innerPadding),
         )
     }
 
-    if (showDeductionSheet) {
+    WorkbenchModalHost(
+        state = state,
+        modalState = modalState,
+        viewModel = viewModel,
+        activity = context as? Activity,
+    )
+}
+
+@Composable
+private fun WorkbenchMainContent(
+    state: QuarterSetUiState,
+    modalState: ModalSelectionState,
+    onAction: (WorkbenchAction) -> Unit,
+    onTriggerJsonImport: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(modifier = modifier.fillMaxSize()) {
+        when (state.destination) {
+            WorkbenchDestination.PIPELINE -> PipelineScreen(
+                state = state,
+                onSelectQuarter = { onAction(WorkbenchAction.SelectQuarter(it)) },
+                onOpenAddIncome = {
+                    modalState.editingIncome = null
+                    modalState.showIncomeSheet = true
+                },
+                onOpenAddDeduction = {
+                    modalState.inspectingDeduction = null
+                    modalState.showDeductionSheet = true
+                },
+                onOpenLogTrip = { modalState.showTripSheet = true },
+                onOpenMarkPaid = { q -> modalState.markPaidQuarter = q },
+                onLoadSample = { onAction(WorkbenchAction.LoadSampleData) },
+            )
+
+            WorkbenchDestination.LEDGER -> LedgerScreen(
+                state = state,
+                onSelectTypeFilter = { onAction(WorkbenchAction.SelectLedgerFilter(it)) },
+                onOpenNewIncome = {
+                    modalState.editingIncome = null
+                    modalState.showIncomeSheet = true
+                },
+                onEditIncome = { entry ->
+                    modalState.editingIncome = entry
+                    modalState.showIncomeSheet = true
+                },
+                onOpenNewDeduction = {
+                    modalState.inspectingDeduction = null
+                    modalState.showDeductionSheet = true
+                },
+                onInspectDeduction = { entry ->
+                    modalState.inspectingDeduction = entry
+                    modalState.showDeductionSheet = true
+                },
+            )
+
+            WorkbenchDestination.OFFICE_MILES -> OfficeMileageScreen(
+                state = state,
+                onUpdateHomeOffice = { tot, off, simp, act ->
+                    onAction(WorkbenchAction.UpdateHomeOffice(tot, off, simp, act))
+                },
+                onOpenLogTripSheet = { modalState.showTripSheet = true },
+                onQuickPresetTrip = { purpose, milesTenths, roundTrip ->
+                    val start = state.yearTrips.firstOrNull()?.odometerEndTenths ?: 42_100L
+                    val q = state.quarterFilter.quarterNumber ?: state.summary.nextDeadline.quarter
+                    onAction(WorkbenchAction.LogTrip(purpose, start, start + milesTenths, q, roundTrip))
+                },
+                onDeleteTrip = { onAction(WorkbenchAction.DeleteTrip(it)) },
+            )
+
+            WorkbenchDestination.CPA_PACKET -> ExportAnalyticsScreen(
+                state = state,
+                onExportScheduleCCsv = { onAction(WorkbenchAction.ExportScheduleCCsv) },
+                onExportMileageCsv = { onAction(WorkbenchAction.ExportMileageCsv) },
+                onExportCpaPdf = { onAction(WorkbenchAction.ExportCpaPdf) },
+                onExportJsonBackup = { onAction(WorkbenchAction.ExportJsonBackup) },
+                onTriggerJsonImport = onTriggerJsonImport,
+                onOpenPaywall = { onAction(WorkbenchAction.SetPaywallVisible(true)) },
+                onSyncCloudNow = { onAction(WorkbenchAction.SyncCloudNow) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun WorkbenchModalHost(
+    state: QuarterSetUiState,
+    modalState: ModalSelectionState,
+    viewModel: QuarterSetViewModel,
+    activity: Activity?,
+) {
+    val defaultQuarter = state.quarterFilter.quarterNumber ?: state.summary.nextDeadline.quarter
+
+    if (modalState.showIncomeSheet) {
+        IncomeEditorSheet(
+            existing = modalState.editingIncome,
+            defaultQuarter = defaultQuarter,
+            onDismiss = { modalState.showIncomeSheet = false },
+            onAction = viewModel::onAction,
+        )
+    }
+
+    if (modalState.showDeductionSheet) {
         DeductionInspectorSheet(
-            existing = inspectingDeduction,
+            existing = modalState.inspectingDeduction,
             defaultQuarter = defaultQuarter,
             isPro = state.entitlement.isPro,
             isAiClassifying = state.isAiClassifying,
             aiSuggestion = state.lastAiSuggestion,
-            onClassifyReceipt = viewModel::classifyReceipt,
-            onClearAiSuggestion = viewModel::clearAiSuggestion,
-            onOpenPaywall = { viewModel.setPaywallVisible(true) },
-            onDismiss = { showDeductionSheet = false },
-            onSave = viewModel::addOrUpdateDeduction,
-            onDelete = viewModel::deleteDeduction,
+            onAction = viewModel::onAction,
+            onDismiss = { modalState.showDeductionSheet = false },
         )
     }
 
-    if (showTripSheet) {
+    if (modalState.showTripSheet) {
         MileageTripSheet(
             defaultQuarter = defaultQuarter,
             suggestedStartTenths = state.yearTrips.firstOrNull()?.odometerEndTenths ?: 42_150L,
             rateCentsPerMile = state.config.mileageRateCentsPerMile,
-            onDismiss = { showTripSheet = false },
-            onSave = viewModel::logOdometerTrip,
+            onDismiss = { modalState.showTripSheet = false },
+            onAction = viewModel::onAction,
         )
     }
 
     if (state.showPaywallSheet) {
         ProPaywallSheet(
             state = state,
-            onDismiss = { viewModel.setPaywallVisible(false) },
-            onSelectPlan = { plan ->
-                if (activity != null) {
-                    viewModel.launchPurchase(activity, plan)
-                }
-            },
-            onRestorePurchases = viewModel::restorePurchases,
+            onDismiss = { viewModel.onAction(WorkbenchAction.SetPaywallVisible(false)) },
+            onSelectPlan = { plan -> if (activity != null) viewModel.launchPurchase(activity, plan) },
+            onRestorePurchases = { viewModel.onAction(WorkbenchAction.RestorePurchases) },
         )
     }
 
     if (state.showSettingsSheet) {
         SettingsSheet(
             state = state,
-            onDismiss = { viewModel.setSettingsVisible(false) },
-            onSaveTaxSettings = viewModel::updateTaxSettings,
-            onToggleDynamicColor = viewModel::toggleDynamicColor,
-            onToggleDebugPro = viewModel::toggleDebugProPreview,
-            onSignInCloud = {
-                if (activity != null) {
-                    viewModel.signInCloud(activity)
-                }
-            },
-            onSignOutCloud = viewModel::signOutCloud,
-            onSyncCloudNow = viewModel::syncCloudNow,
+            onDismiss = { viewModel.onAction(WorkbenchAction.SetSettingsVisible(false)) },
+            onAction = viewModel::onAction,
+            onSignInCloud = { if (activity != null) viewModel.signInCloud(activity) },
         )
     }
 
-    markPaidQuarter?.let { q ->
-        val suggested = state.summary.quarters
-            .firstOrNull { it.quarter == q }
-            ?.safeHarborInstallmentCents ?: 0L
+    modalState.markPaidQuarter?.let { q ->
+        val suggested = state.summary.quarters.firstOrNull { it.quarter == q }?.safeHarborInstallmentCents ?: 0L
         MarkPaidDialog(
             quarter = q,
             suggestedCents = suggested,
-            onDismiss = { markPaidQuarter = null },
-            onConfirm = viewModel::recordQuarterPayment,
+            onDismiss = { modalState.markPaidQuarter = null },
+            onConfirm = { quarter, cents -> viewModel.onAction(WorkbenchAction.RecordPayment(quarter, cents)) },
         )
     }
 }
@@ -328,10 +337,7 @@ private fun WorkbenchTopBar(
                     )
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(
-                        onClick = onOpenPaywall,
-                        modifier = Modifier.testTag("btn_open_paywall"),
-                    ) {
+                    IconButton(onClick = onOpenPaywall, modifier = Modifier.testTag("btn_open_paywall")) {
                         Icon(
                             imageVector = Icons.Outlined.WorkspacePremium,
                             contentDescription = stringResource(R.string.cd_pro_upgrade),
@@ -339,10 +345,7 @@ private fun WorkbenchTopBar(
                         )
                     }
                     ProPillBadge(isPro = state.entitlement.isPro)
-                    IconButton(
-                        onClick = onOpenSettings,
-                        modifier = Modifier.testTag("btn_open_settings"),
-                    ) {
+                    IconButton(onClick = onOpenSettings, modifier = Modifier.testTag("btn_open_settings")) {
                         Icon(
                             imageVector = Icons.Outlined.Settings,
                             contentDescription = stringResource(R.string.cd_open_settings),
@@ -351,9 +354,7 @@ private fun WorkbenchTopBar(
                 }
             }
             SingleChoiceSegmentedButtonRow(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("segmented_quarter_bar"),
+                modifier = Modifier.fillMaxWidth().testTag("segmented_quarter_bar"),
             ) {
                 QuarterFilter.entries.forEachIndexed { idx, filter ->
                     SegmentedButton(
@@ -376,9 +377,7 @@ private fun WorkbenchBottomNav(
     current: WorkbenchDestination,
     onSelect: (WorkbenchDestination) -> Unit,
 ) {
-    NavigationBar(
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-    ) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest) {
         NavigationBarItem(
             selected = current == WorkbenchDestination.PIPELINE,
             onClick = { onSelect(WorkbenchDestination.PIPELINE) },

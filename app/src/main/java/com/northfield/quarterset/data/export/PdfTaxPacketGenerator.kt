@@ -13,6 +13,7 @@ import com.northfield.quarterset.domain.TaxCalculationSummary
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.Locale
 
 object PdfTaxPacketGenerator {
     private const val PAGE_WIDTH = 612
@@ -101,7 +102,7 @@ object PdfTaxPacketGenerator {
             "QBI Deduction (20% Sec. 199A)" to ExportFormatter.formatCents(summary.qbiDeductionCents),
             "Federal + State Estimated Tax" to
                 ExportFormatter.formatCents(summary.federalIncomeTaxCents + summary.stateTaxCents),
-            "Total Annual Tax (${String.format("%.1f", summary.effectiveTaxRatePercent)}%)" to
+            "Total Annual Tax (${String.format(Locale.US, "%.1f", summary.effectiveTaxRatePercent)}%)" to
                 ExportFormatter.formatCents(summary.totalEstimatedTaxCents),
             "Safe-Harbor Target (${summary.safeHarborMultiplierPercent}%)" to
                 ExportFormatter.formatCents(summary.safeHarborAnnualTargetCents),

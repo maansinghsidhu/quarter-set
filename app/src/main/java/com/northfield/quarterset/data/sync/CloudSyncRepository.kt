@@ -11,11 +11,13 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
 import com.northfield.quarterset.BuildConfig
 import com.northfield.quarterset.data.QuarterSetRepository
 import com.northfield.quarterset.data.local.UserPreferencesRepository
+import com.northfield.quarterset.domain.QuarterSetBackupPayload
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -67,8 +69,7 @@ class CloudSyncRepository(
             }
             return
         }
-        val auth = tenantAuth()
-        val user = auth?.currentUser
+        val user = tenantAuth()?.currentUser
         mutableState.update {
             it.copy(
                 isFirebaseConfigured = true,
@@ -105,8 +106,7 @@ class CloudSyncRepository(
             val request = GetCredentialRequest.Builder()
                 .addCredentialOption(googleIdOption)
                 .build()
-            val credentialManager = CredentialManager.create(activity)
-            val result = credentialManager.getCredential(activity, request)
+            val result = CredentialManager.create(activity).getCredential(activity, request)
             val credential = result.credential
             if (credential is CustomCredential &&
                 credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
@@ -146,96 +146,14 @@ class CloudSyncRepository(
             )
             val payload = ledgerRepo.exportBackupPayload()
             val userRoot = db.collection("users").document(uid)
-
-            var count = 0
-            payload.configs.forEach { cfg ->
-                userRoot.collection("records").document("tax_years")
-                    .collection("items").document(cfg.taxYear.toString())
-                    .set(
-                        mapOf(
-                            "taxYear" to cfg.taxYear,
-                            "filingStatus" to cfg.filingStatus.name,
-                            "stateTaxRatePercent" to cfg.stateTaxRatePercent,
-                            "priorYearTotalTaxCents" to cfg.priorYearTotalTaxCents,
-                            "priorYearAgiCents" to cfg.priorYearAgiCents,
-                            "homeTotalSqFt" to cfg.homeTotalSqFt,
-                            "officeSqFt" to cfg.officeSqFt,
-                            "useSimplifiedHomeOffice" to cfg.useSimplifiedHomeOffice,
-                            "actualHomeExpensesAnnualCents" to cfg.actualHomeExpensesAnnualCents,
-                            "mileageRateCentsPerMile" to cfg.mileageRateCentsPerMile,
-                        ),
-                        SetOptions.merge(),
-                    ).await()
-                count++
-            }
-            payload.incomeEntries.forEach { item ->
-                userRoot.collection("records").document("income_entries")
-                    .collection("items").document(item.id)
-                    .set(
-                        mapOf(
-                            "id" to item.id,
-                            "taxYear" to item.taxYear,
-                            "quarter" to item.quarter,
-                            "clientName" to item.clientName,
-                            "amountCents" to item.amountCents,
-                            "category" to item.category.name,
-                            "receivedDateEpochDays" to item.receivedDateEpochDays,
-                            "notes" to item.notes,
-                        ),
-                        SetOptions.merge(),
-                    ).await()
-                count++
-            }
-            payload.deductionEntries.forEach { item ->
-                userRoot.collection("records").document("deduction_ledger")
-                    .collection("items").document(item.id)
-                    .set(
-                        mapOf(
-                            "id" to item.id,
-                            "taxYear" to item.taxYear,
-                            "quarter" to item.quarter,
-                            "vendorName" to item.vendorName,
-                            "amountCents" to item.amountCents,
-                            "scheduleCCategory" to item.scheduleCCategory.name,
-                            "deductibleRatioPercent" to item.deductibleRatioPercent,
-                            "dateEpochDays" to item.dateEpochDays,
-                            "notes" to item.notes,
-                            "aiClassified" to item.aiClassified,
-                        ),
-                        SetOptions.merge(),
-                    ).await()
-                count++
-            }
-            payload.mileageTrips.forEach { trip ->
-                userRoot.collection("records").document("mileage_trips")
-                    .collection("items").document(trip.id)
-                    .set(
-                        mapOf(
-                            "id" to trip.id,
-                            "taxYear" to trip.taxYear,
-                            "quarter" to trip.quarter,
-                            "purpose" to trip.purpose,
-                            "odometerStartTenths" to trip.odometerStartTenths,
-                            "odometerEndTenths" to trip.odometerEndTenths,
-                            "milesTenths" to trip.milesTenths,
-                            "dateEpochDays" to trip.dateEpochDays,
-                            "isRoundTrip" to trip.isRoundTrip,
-                        ),
-                        SetOptions.merge(),
-                    ).await()
-                count++
-            }
+            val count = pushPayloadToFirestore(userRoot, payload)
             val nowMs = System.currentTimeMillis()
             userRoot.collection("backups").document("latest")
                 .set(mapOf("exportedAtIso" to payload.exportedAtIso, "recordCount" to count, "syncedAtMs" to nowMs))
                 .await()
             prefsRepo.setLastCloudSync(nowMs)
             mutableState.update {
-                it.copy(
-                    status = CloudSyncStatus.SYNCED,
-                    lastSyncedEpochMs = nowMs,
-                    message = "Synced $count records",
-                )
+                it.copy(status = CloudSyncStatus.SYNCED, lastSyncedEpochMs = nowMs, message = "Synced $count records")
             }
             count
         }.onFailure { err ->
@@ -243,12 +161,97 @@ class CloudSyncRepository(
         }
     }
 
+    private suspend fun pushPayloadToFirestore(
+        userRoot: DocumentReference,
+        payload: QuarterSetBackupPayload,
+    ): Int {
+        var count = 0
+        payload.configs.forEach { cfg ->
+            userRoot.collection("records").document("tax_years")
+                .collection("items").document(cfg.taxYear.toString())
+                .set(
+                    mapOf(
+                        "taxYear" to cfg.taxYear,
+                        "filingStatus" to cfg.filingStatus.name,
+                        "stateTaxRatePercent" to cfg.stateTaxRatePercent,
+                        "priorYearTotalTaxCents" to cfg.priorYearTotalTaxCents,
+                        "priorYearAgiCents" to cfg.priorYearAgiCents,
+                        "homeTotalSqFt" to cfg.homeTotalSqFt,
+                        "officeSqFt" to cfg.officeSqFt,
+                        "useSimplifiedHomeOffice" to cfg.useSimplifiedHomeOffice,
+                        "actualHomeExpensesAnnualCents" to cfg.actualHomeExpensesAnnualCents,
+                        "mileageRateCentsPerMile" to cfg.mileageRateCentsPerMile,
+                    ),
+                    SetOptions.merge(),
+                ).await()
+            count++
+        }
+        payload.incomeEntries.forEach { item ->
+            userRoot.collection("records").document("income_entries")
+                .collection("items").document(item.id)
+                .set(
+                    mapOf(
+                        "id" to item.id,
+                        "taxYear" to item.taxYear,
+                        "quarter" to item.quarter,
+                        "clientName" to item.clientName,
+                        "amountCents" to item.amountCents,
+                        "category" to item.category.name,
+                        "receivedDateEpochDays" to item.receivedDateEpochDays,
+                        "notes" to item.notes,
+                    ),
+                    SetOptions.merge(),
+                ).await()
+            count++
+        }
+        payload.deductionEntries.forEach { item ->
+            userRoot.collection("records").document("deduction_ledger")
+                .collection("items").document(item.id)
+                .set(
+                    mapOf(
+                        "id" to item.id,
+                        "taxYear" to item.taxYear,
+                        "quarter" to item.quarter,
+                        "vendorName" to item.vendorName,
+                        "amountCents" to item.amountCents,
+                        "scheduleCCategory" to item.scheduleCCategory.name,
+                        "deductibleRatioPercent" to item.deductibleRatioPercent,
+                        "dateEpochDays" to item.dateEpochDays,
+                        "notes" to item.notes,
+                        "aiClassified" to item.aiClassified,
+                    ),
+                    SetOptions.merge(),
+                ).await()
+            count++
+        }
+        payload.mileageTrips.forEach { trip ->
+            userRoot.collection("records").document("mileage_trips")
+                .collection("items").document(trip.id)
+                .set(
+                    mapOf(
+                        "id" to trip.id,
+                        "taxYear" to trip.taxYear,
+                        "quarter" to trip.quarter,
+                        "purpose" to trip.purpose,
+                        "odometerStartTenths" to trip.odometerStartTenths,
+                        "odometerEndTenths" to trip.odometerEndTenths,
+                        "milesTenths" to trip.milesTenths,
+                        "dateEpochDays" to trip.dateEpochDays,
+                        "isRoundTrip" to trip.isRoundTrip,
+                    ),
+                    SetOptions.merge(),
+                ).await()
+            count++
+        }
+        return count
+    }
+
     private fun isFirebaseAvailable(): Boolean =
         runCatching { FirebaseApp.getApps(appContext).isNotEmpty() }.getOrDefault(false)
 
     private fun tenantAuth(): FirebaseAuth? = runCatching {
         FirebaseAuth.getInstance().apply {
-            tenantId = BuildConfig.FIREBASE_TENANT_ID
+            setTenantId(BuildConfig.FIREBASE_TENANT_ID)
         }
     }.getOrNull()
 }

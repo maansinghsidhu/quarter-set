@@ -41,7 +41,6 @@ import com.northfield.quarterset.ui.components.TaxBucketCanvasCard
 import com.northfield.quarterset.ui.theme.LedgerNumericStyle
 import java.util.Locale
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PipelineScreen(
     state: QuarterSetUiState,
@@ -93,17 +92,11 @@ fun PipelineScreen(
             )
         }
 
-        item {
-            ScheduleCBreakdownCard(state = state)
-        }
-
-        item {
-            Spacer(modifier = Modifier.height(12.dp))
-        }
+        item { ScheduleCBreakdownCard(state = state) }
+        item { Spacer(modifier = Modifier.height(12.dp)) }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HeroSafeHarborCard(
     state: QuarterSetUiState,
@@ -180,43 +173,47 @@ private fun HeroSafeHarborCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(12.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = onOpenAddIncome,
-                    modifier = Modifier.testTag("btn_add_income"),
-                ) {
-                    Icon(Icons.Outlined.Add, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.cta_add_1099))
-                }
-                FilledTonalButton(
-                    onClick = onOpenAddDeduction,
-                    modifier = Modifier.testTag("btn_add_deduction"),
-                ) {
-                    Icon(Icons.Outlined.ReceiptLong, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.cta_add_expense))
-                }
-                OutlinedButton(
-                    onClick = onOpenLogTrip,
-                    modifier = Modifier.testTag("btn_quick_log_trip"),
-                ) {
-                    Icon(Icons.Outlined.DirectionsCar, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.cta_log_trip))
-                }
-                OutlinedButton(
-                    onClick = onOpenMarkPaid,
-                    modifier = Modifier.testTag("btn_mark_paid"),
-                ) {
-                    Icon(Icons.Outlined.CheckCircle, contentDescription = null)
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(stringResource(R.string.cta_record_payment))
-                }
-            }
+            HeroActionButtons(
+                onOpenAddIncome = onOpenAddIncome,
+                onOpenAddDeduction = onOpenAddDeduction,
+                onOpenLogTrip = onOpenLogTrip,
+                onOpenMarkPaid = onOpenMarkPaid,
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun HeroActionButtons(
+    onOpenAddIncome: () -> Unit,
+    onOpenAddDeduction: () -> Unit,
+    onOpenLogTrip: () -> Unit,
+    onOpenMarkPaid: () -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(onClick = onOpenAddIncome, modifier = Modifier.testTag("btn_add_income")) {
+            Icon(Icons.Outlined.Add, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.cta_add_1099))
+        }
+        FilledTonalButton(onClick = onOpenAddDeduction, modifier = Modifier.testTag("btn_add_deduction")) {
+            Icon(Icons.Outlined.ReceiptLong, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.cta_add_expense))
+        }
+        OutlinedButton(onClick = onOpenLogTrip, modifier = Modifier.testTag("btn_quick_log_trip")) {
+            Icon(Icons.Outlined.DirectionsCar, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.cta_log_trip))
+        }
+        OutlinedButton(onClick = onOpenMarkPaid, modifier = Modifier.testTag("btn_mark_paid")) {
+            Icon(Icons.Outlined.CheckCircle, contentDescription = null)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(stringResource(R.string.cta_record_payment))
         }
     }
 }
@@ -245,16 +242,10 @@ private fun EmptyWorkbenchCard(
             )
             Spacer(modifier = Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    onClick = onOpenAddIncome,
-                    modifier = Modifier.testTag("btn_empty_add_income"),
-                ) {
+                Button(onClick = onOpenAddIncome, modifier = Modifier.testTag("btn_empty_add_income")) {
                     Text(stringResource(R.string.cta_add_1099))
                 }
-                OutlinedButton(
-                    onClick = onLoadSample,
-                    modifier = Modifier.testTag("btn_load_sample"),
-                ) {
+                OutlinedButton(onClick = onLoadSample, modifier = Modifier.testTag("btn_load_sample")) {
                     Text(stringResource(R.string.cta_load_sample))
                 }
             }

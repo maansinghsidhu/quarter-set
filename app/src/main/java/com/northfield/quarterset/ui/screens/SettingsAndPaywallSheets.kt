@@ -47,6 +47,8 @@ import com.northfield.quarterset.data.billing.BillingPlanId
 import com.northfield.quarterset.domain.ExportFormatter
 import com.northfield.quarterset.domain.FilingStatus
 import com.northfield.quarterset.ui.QuarterSetUiState
+import com.northfield.quarterset.ui.WorkbenchAction
+import java.util.Locale
 import kotlin.math.roundToLong
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
@@ -68,10 +70,7 @@ fun ProPaywallSheet(
                 .testTag("sheet_paywall"),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                text = stringResource(R.string.paywall_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            Text(text = stringResource(R.string.paywall_title), style = MaterialTheme.typography.headlineSmall)
             Text(
                 text = stringResource(R.string.paywall_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
@@ -83,12 +82,8 @@ fun ProPaywallSheet(
                 R.string.paywall_feat_cloud,
                 R.string.paywall_feat_yoy,
             ).forEach { resId ->
-                Text(
-                    text = "• " + stringResource(resId),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                Text(text = "• " + stringResource(resId), style = MaterialTheme.typography.bodyMedium)
             }
-
             state.entitlement.offers.forEach { offer ->
                 val isBestValue = offer.plan == BillingPlanId.YEARLY
                 Surface(
@@ -100,9 +95,7 @@ fun ProPaywallSheet(
                     shape = MaterialTheme.shapes.medium,
                 ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
+                        modifier = Modifier.fillMaxWidth().padding(14.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -130,24 +123,15 @@ fun ProPaywallSheet(
                     }
                 }
             }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                TextButton(
-                    onClick = onRestorePurchases,
-                    modifier = Modifier.testTag("btn_restore_purchases"),
-                ) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                TextButton(onClick = onRestorePurchases, modifier = Modifier.testTag("btn_restore_purchases")) {
                     Text(stringResource(R.string.cta_restore_purchases))
                 }
                 TextButton(
                     onClick = {
                         val url = "https://maansinghsidhu.github.io/" +
                             "northfield-software-ltd/privacy-policy.html#quarter-set"
-                        runCatching {
-                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                        }
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
                     },
                 ) {
                     Text(stringResource(R.string.cta_privacy_policy))
@@ -158,30 +142,14 @@ fun ProPaywallSheet(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsSheet(
     state: QuarterSetUiState,
     onDismiss: () -> Unit,
-    onSaveTaxSettings: (FilingStatus, Double, Long, Long, Int) -> Unit,
-    onToggleDynamicColor: (Boolean) -> Unit,
-    onToggleDebugPro: (Boolean) -> Unit,
+    onAction: (WorkbenchAction) -> Unit,
     onSignInCloud: () -> Unit,
-    onSignOutCloud: () -> Unit,
-    onSyncCloudNow: () -> Unit,
 ) {
-    var filingStatus by remember(state.config) { mutableStateOf(state.config.filingStatus) }
-    var stateRateText by remember(state.config) { mutableStateOf(state.config.stateTaxRatePercent.toString()) }
-    var priorTaxDollars by remember(state.config) {
-        mutableStateOf((state.config.priorYearTotalTaxCents / 100.0).toString())
-    }
-    var priorAgiDollars by remember(state.config) {
-        mutableStateOf((state.config.priorYearAgiCents / 100.0).toString())
-    }
-    var mileageRateCents by remember(state.config) {
-        mutableStateOf(state.config.mileageRateCentsPerMile.toString())
-    }
-
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
@@ -192,85 +160,15 @@ fun SettingsSheet(
                 .testTag("sheet_settings"),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                text = stringResource(R.string.settings_title),
-                style = MaterialTheme.typography.headlineSmall,
-            )
-            Text(
-                text = stringResource(R.string.settings_filing_status),
-                style = MaterialTheme.typography.labelLarge,
-            )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilingStatus.entries.forEach { fs ->
-                    FilterChip(
-                        selected = filingStatus == fs,
-                        onClick = { filingStatus = fs },
-                        label = { Text(fs.name) },
-                    )
-                }
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedTextField(
-                    value = stateRateText,
-                    onValueChange = { stateRateText = it.filter { ch -> ch.isDigit() || ch == '.' } },
-                    label = { Text(stringResource(R.string.settings_state_rate)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = mileageRateCents,
-                    onValueChange = { mileageRateCents = it.filter { ch -> ch.isDigit() } },
-                    label = { Text(stringResource(R.string.settings_mileage_rate_cents)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedTextField(
-                    value = priorTaxDollars,
-                    onValueChange = { priorTaxDollars = it.filter { ch -> ch.isDigit() || ch == '.' } },
-                    label = { Text(stringResource(R.string.settings_prior_tax)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = priorAgiDollars,
-                    onValueChange = { priorAgiDollars = it.filter { ch -> ch.isDigit() || ch == '.' } },
-                    label = { Text(stringResource(R.string.settings_prior_agi)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-            Button(
-                onClick = {
-                    onSaveTaxSettings(
-                        filingStatus,
-                        stateRateText.toDoubleOrNull() ?: 5.0,
-                        ((priorTaxDollars.toDoubleOrNull() ?: 0.0) * 100.0).roundToLong(),
-                        ((priorAgiDollars.toDoubleOrNull() ?: 0.0) * 100.0).roundToLong(),
-                        mileageRateCents.toIntOrNull() ?: 70,
-                    )
+            Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
+            SettingsTaxProfileSection(
+                state = state,
+                onSave = { action ->
+                    onAction(action)
                     onDismiss()
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("btn_save_settings"),
-            ) {
-                Text(stringResource(R.string.cta_apply_tax_settings))
-            }
-
+            )
             HorizontalDivider()
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -279,10 +177,9 @@ fun SettingsSheet(
                 Text(stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyMedium)
                 Switch(
                     checked = state.useDynamicColor,
-                    onCheckedChange = onToggleDynamicColor,
+                    onCheckedChange = { onAction(WorkbenchAction.ToggleDynamicColor(it)) },
                 )
             }
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -298,39 +195,121 @@ fun SettingsSheet(
                 }
                 Switch(
                     checked = state.entitlement.isDebugPreviewEnabled,
-                    onCheckedChange = onToggleDebugPro,
+                    onCheckedChange = { onAction(WorkbenchAction.ToggleDebugPro(it)) },
                     modifier = Modifier.testTag("switch_debug_pro"),
                 )
             }
-
             HorizontalDivider()
-
-            Text(
-                text = stringResource(R.string.cloud_sync_title),
-                style = MaterialTheme.typography.titleSmall,
-            )
-            Text(
-                text = state.cloudSync.signedInEmail
-                    ?: state.cloudSync.message
-                    ?: stringResource(R.string.cloud_sync_local_note),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (state.cloudSync.signedInEmail == null) {
-                    OutlinedButton(onClick = onSignInCloud) {
-                        Text(stringResource(R.string.cta_google_sign_in))
-                    }
-                } else {
-                    OutlinedButton(onClick = onSyncCloudNow) {
-                        Text(stringResource(R.string.cta_sync_now))
-                    }
-                    TextButton(onClick = onSignOutCloud) {
-                        Text(stringResource(R.string.cta_sign_out))
-                    }
-                }
-            }
+            SettingsCloudSection(state = state, onSignInCloud = onSignInCloud, onAction = onAction)
             Spacer(modifier = Modifier.height(16.dp))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SettingsTaxProfileSection(
+    state: QuarterSetUiState,
+    onSave: (WorkbenchAction.UpdateTaxSettings) -> Unit,
+) {
+    var filingStatus by remember(state.config) { mutableStateOf(state.config.filingStatus) }
+    var stateRateText by remember(state.config) { mutableStateOf(state.config.stateTaxRatePercent.toString()) }
+    var priorTaxDollars by remember(state.config) {
+        mutableStateOf((state.config.priorYearTotalTaxCents / 100.0).toString())
+    }
+    var priorAgiDollars by remember(state.config) {
+        mutableStateOf((state.config.priorYearAgiCents / 100.0).toString())
+    }
+    var mileageRateCents by remember(state.config) {
+        mutableStateOf(state.config.mileageRateCentsPerMile.toString())
+    }
+
+    Text(text = stringResource(R.string.settings_filing_status), style = MaterialTheme.typography.labelLarge)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilingStatus.entries.forEach { fs ->
+            FilterChip(selected = filingStatus == fs, onClick = { filingStatus = fs }, label = { Text(fs.name) })
+        }
+    }
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = stateRateText,
+            onValueChange = { stateRateText = it.filter { ch -> ch.isDigit() || ch == '.' } },
+            label = { Text(stringResource(R.string.settings_state_rate)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+        OutlinedTextField(
+            value = mileageRateCents,
+            onValueChange = { mileageRateCents = it.filter { ch -> ch.isDigit() } },
+            label = { Text(stringResource(R.string.settings_mileage_rate_cents)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+    }
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = priorTaxDollars,
+            onValueChange = { priorTaxDollars = it.filter { ch -> ch.isDigit() || ch == '.' } },
+            label = { Text(stringResource(R.string.settings_prior_tax)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+        OutlinedTextField(
+            value = priorAgiDollars,
+            onValueChange = { priorAgiDollars = it.filter { ch -> ch.isDigit() || ch == '.' } },
+            label = { Text(stringResource(R.string.settings_prior_agi)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+    }
+    Button(
+        onClick = {
+            onSave(
+                WorkbenchAction.UpdateTaxSettings(
+                    filingStatus = filingStatus,
+                    stateTaxRatePercent = stateRateText.toDoubleOrNull() ?: 5.0,
+                    priorYearTotalTaxCents = ((priorTaxDollars.toDoubleOrNull() ?: 0.0) * 100.0).roundToLong(),
+                    priorYearAgiCents = ((priorAgiDollars.toDoubleOrNull() ?: 0.0) * 100.0).roundToLong(),
+                    mileageRateCentsPerMile = mileageRateCents.toIntOrNull() ?: 70,
+                ),
+            )
+        },
+        modifier = Modifier.fillMaxWidth().testTag("btn_save_settings"),
+    ) {
+        Text(stringResource(R.string.cta_apply_tax_settings))
+    }
+}
+
+@Composable
+private fun SettingsCloudSection(
+    state: QuarterSetUiState,
+    onSignInCloud: () -> Unit,
+    onAction: (WorkbenchAction) -> Unit,
+) {
+    Text(text = stringResource(R.string.cloud_sync_title), style = MaterialTheme.typography.titleSmall)
+    Text(
+        text = state.cloudSync.signedInEmail
+            ?: state.cloudSync.message
+            ?: stringResource(R.string.cloud_sync_local_note),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (state.cloudSync.signedInEmail == null) {
+            OutlinedButton(onClick = onSignInCloud) {
+                Text(stringResource(R.string.cta_google_sign_in))
+            }
+        } else {
+            OutlinedButton(onClick = { onAction(WorkbenchAction.SyncCloudNow) }) {
+                Text(stringResource(R.string.cta_sync_now))
+            }
+            TextButton(onClick = { onAction(WorkbenchAction.SignOutCloud) }) {
+                Text(stringResource(R.string.cta_sign_out))
+            }
         }
     }
 }
@@ -344,7 +323,7 @@ fun MarkPaidDialog(
     onConfirm: (Int, Long) -> Unit,
 ) {
     var amountText by remember(quarter, suggestedCents) {
-        mutableStateOf(String.format("%.2f", suggestedCents / 100.0))
+        mutableStateOf(String.format(Locale.US, "%.2f", suggestedCents / 100.0))
     }
 
     AlertDialog(
@@ -361,10 +340,7 @@ fun MarkPaidDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
-                    text = stringResource(
-                        R.string.dialog_mark_paid_body,
-                        ExportFormatter.formatCents(suggestedCents),
-                    ),
+                    text = stringResource(R.string.dialog_mark_paid_body, ExportFormatter.formatCents(suggestedCents)),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 OutlinedTextField(
@@ -384,17 +360,13 @@ fun MarkPaidDialog(
                     onConfirm(quarter, cents)
                     onDismiss()
                 },
-                modifier = Modifier
-                    .semantics { testTagsAsResourceId = true }
-                    .testTag("btn_confirm_paid"),
+                modifier = Modifier.semantics { testTagsAsResourceId = true }.testTag("btn_confirm_paid"),
             ) {
                 Text(stringResource(R.string.cta_confirm))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cta_cancel))
-            }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cta_cancel)) }
         },
     )
 }

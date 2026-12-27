@@ -21,72 +21,63 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import java.time.Instant
 
+sealed interface LedgerMutation {
+    data class SaveConfig(val config: TaxYearConfig) : LedgerMutation
+    data class UpsertIncome(val entry: IncomeEntry) : LedgerMutation
+    data class DeleteIncome(val id: String) : LedgerMutation
+    data class UpsertDeduction(val entry: DeductionEntry) : LedgerMutation
+    data class DeleteDeduction(val id: String) : LedgerMutation
+    data class UpsertTrip(val trip: MileageTrip) : LedgerMutation
+    data class DeleteTrip(val id: String) : LedgerMutation
+    data class UpsertPayment(val record: QuarterPaymentRecord) : LedgerMutation
+    data class SetTaxYear(val year: Int) : LedgerMutation
+    data class SetDynamicColor(val enabled: Boolean) : LedgerMutation
+    data class SetDebugPro(val enabled: Boolean) : LedgerMutation
+    data class UpdateWidget(val dueLabel: String, val safeHarborCents: Long, val lastOdometer: Long) : LedgerMutation
+}
+
 class QuarterSetRepository(
     private val db: QuarterSetDatabase,
     private val prefsRepo: UserPreferencesRepository,
 ) {
     val prefsFlow: Flow<UserPrefsSnapshot> = prefsRepo.prefsFlow
-
     val configsFlow: Flow<List<TaxYearConfig>> = db.taxYearConfigDao().observeAll().map { list ->
         list.map { it.toDomain() }
     }
-
     val incomeFlow: Flow<List<IncomeEntry>> = db.incomeDao().observeAll().map { list ->
         list.map { it.toDomain() }
     }
-
     val deductionsFlow: Flow<List<DeductionEntry>> = db.deductionDao().observeAll().map { list ->
         list.map { it.toDomain() }
     }
-
     val mileageFlow: Flow<List<MileageTrip>> = db.mileageDao().observeAll().map { list ->
         list.map { it.toDomain() }
     }
-
     val paymentsFlow: Flow<List<QuarterPaymentRecord>> = db.quarterPaymentDao().observeAll().map { list ->
         list.map { it.toDomain() }
     }
 
-    suspend fun saveConfig(config: TaxYearConfig) = withContext(Dispatchers.IO) {
-        db.taxYearConfigDao().upsert(TaxYearConfigEntity.fromDomain(config))
-    }
-
-    suspend fun upsertIncome(entry: IncomeEntry) = withContext(Dispatchers.IO) {
-        db.incomeDao().upsert(IncomeEntryEntity.fromDomain(entry))
-    }
-
-    suspend fun deleteIncome(id: String) = withContext(Dispatchers.IO) {
-        db.incomeDao().deleteById(id)
-    }
-
-    suspend fun upsertDeduction(entry: DeductionEntry) = withContext(Dispatchers.IO) {
-        db.deductionDao().upsert(DeductionEntryEntity.fromDomain(entry))
-    }
-
-    suspend fun deleteDeduction(id: String) = withContext(Dispatchers.IO) {
-        db.deductionDao().deleteById(id)
-    }
-
-    suspend fun upsertMileageTrip(trip: MileageTrip) = withContext(Dispatchers.IO) {
-        db.mileageDao().upsert(MileageTripEntity.fromDomain(trip))
-    }
-
-    suspend fun deleteMileageTrip(id: String) = withContext(Dispatchers.IO) {
-        db.mileageDao().deleteById(id)
-    }
-
-    suspend fun upsertPayment(record: QuarterPaymentRecord) = withContext(Dispatchers.IO) {
-        db.quarterPaymentDao().upsert(QuarterPaymentEntity.fromDomain(record))
-    }
-
-    suspend fun setActiveTaxYear(year: Int) = prefsRepo.setActiveTaxYear(year)
-
-    suspend fun setUseDynamicColor(enabled: Boolean) = prefsRepo.setUseDynamicColor(enabled)
-
-    suspend fun setDebugProPreview(enabled: Boolean) = prefsRepo.setDebugProPreview(enabled)
-
-    suspend fun updateWidgetSummary(dueLabel: String, safeHarborCents: Long, lastOdometerTenths: Long) {
-        prefsRepo.updateWidgetSummary(dueLabel, safeHarborCents, lastOdometerTenths)
+    suspend fun apply(mutation: LedgerMutation) = withContext(Dispatchers.IO) {
+        when (mutation) {
+            is LedgerMutation.SaveConfig ->
+                db.taxYearConfigDao().upsert(TaxYearConfigEntity.fromDomain(mutation.config))
+            is LedgerMutation.UpsertIncome ->
+                db.incomeDao().upsert(IncomeEntryEntity.fromDomain(mutation.entry))
+            is LedgerMutation.DeleteIncome -> db.incomeDao().deleteById(mutation.id)
+            is LedgerMutation.UpsertDeduction ->
+                db.deductionDao().upsert(DeductionEntryEntity.fromDomain(mutation.entry))
+            is LedgerMutation.DeleteDeduction -> db.deductionDao().deleteById(mutation.id)
+            is LedgerMutation.UpsertTrip ->
+                db.mileageDao().upsert(MileageTripEntity.fromDomain(mutation.trip))
+            is LedgerMutation.DeleteTrip -> db.mileageDao().deleteById(mutation.id)
+            is LedgerMutation.UpsertPayment ->
+                db.quarterPaymentDao().upsert(QuarterPaymentEntity.fromDomain(mutation.record))
+            is LedgerMutation.SetTaxYear -> prefsRepo.setActiveTaxYear(mutation.year)
+            is LedgerMutation.SetDynamicColor -> prefsRepo.setUseDynamicColor(mutation.enabled)
+            is LedgerMutation.SetDebugPro -> prefsRepo.setDebugProPreview(mutation.enabled)
+            is LedgerMutation.UpdateWidget ->
+                prefsRepo.updateWidgetSummary(mutation.dueLabel, mutation.safeHarborCents, mutation.lastOdometer)
+        }
     }
 
     suspend fun exportBackupPayload(): QuarterSetBackupPayload = withContext(Dispatchers.IO) {
