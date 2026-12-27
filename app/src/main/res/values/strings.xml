@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuarterSet</string>
+    <string name="nav_pipeline">Pipeline</string>
+    <string name="nav_ledger">Ledger</string>
+    <string name="nav_office_miles">Office &amp; Miles</string>
+    <string name="nav_cpa_packet">CPA Packet</string>
+
+    <string name="pipeline_set_aside_label">Q%1$d Safe-Harbor Set-Aside</string>
+    <string name="pipeline_due_badge">Q%1$d Due %2$d/%3$d (%4$dd)</string>
+    <string name="pipeline_effective_rate_line" formatted="false">Eff. Rate %1$s%% · Est. Annual %2$s · %3$d%% Harbor</string>
+    <string name="pipeline_bucket_title">Quarterly Safe-Harbor Buckets</string>
+    <string name="pipeline_bucket_hint">Tap a bucket to filter</string>
+    <string name="pipeline_schedule_c_title">Schedule C Projection (FY %1$d)</string>
+
+    <string name="empty_workbench_title">Ready for your 1099 tax year</string>
+    <string name="empty_workbench_body">Log a 1099-NEC invoice, deductible expense, or odometer trip completely offline—no account required.</string>
+
+    <string name="cta_add_1099">Add 1099</string>
+    <string name="cta_add_expense">Add Expense</string>
+    <string name="cta_log_trip">Log Trip</string>
+    <string name="cta_record_payment">Record Paid</string>
+    <string name="cta_load_sample">Load Sample Year</string>
+    <string name="cta_save_income">Save Income Entry</string>
+    <string name="cta_save_deduction">Save Deduction</string>
+    <string name="cta_save_trip">Save Mileage Trip</string>
+    <string name="cta_ai_classify">Classify Text</string>
+    <string name="cta_ai_photo">Receipt Photo</string>
+    <string name="cta_export_schedule_c_csv">Export Schedule C Summary CSV</string>
+    <string name="cta_export_mileage_csv">Export Mileage Log CSV</string>
+    <string name="cta_backup_json">Backup JSON</string>
+    <string name="cta_restore_json">Restore JSON</string>
+    <string name="cta_export_cpa_pdf">Export Branded CPA PDF Packet</string>
+    <string name="cta_unlock_pro">Unlock QuarterSet Pro</string>
+    <string name="cta_subscribe">Select Plan</string>
+    <string name="cta_restore_purchases">Restore Purchases</string>
+    <string name="cta_privacy_policy">Privacy Policy</string>
+    <string name="cta_apply_tax_settings">Apply Tax Profile</string>
+    <string name="cta_google_sign_in">Google Sign-In</string>
+    <string name="cta_sign_out">Sign Out</string>
+    <string name="cta_sync_now">Sync Now</string>
+    <string name="cta_confirm">Confirm</string>
+    <string name="cta_cancel">Cancel</string>
+
+    <string name="metric_gross_1099">Gross 1099 &amp; Direct Income</string>
+    <string name="metric_direct_deductions">Schedule C Direct Expenses</string>
+    <string name="metric_mileage_deduction">Business Mileage (%1$s mi)</string>
+    <string name="metric_home_office">Home Office Deduction</string>
+    <string name="metric_net_profit">Schedule C Net Profit</string>
+    <string name="metric_se_tax" formatted="false">Self-Employment Tax (15.3%)</string>
+    <string name="metric_qbi_deduction" formatted="false">QBI Deduction (20% Sec. 199A)</string>
+    <string name="metric_federal_state_tax">Federal &amp; State Income Tax</string>
+    <string name="metric_paid_ytd">Quarterly Taxes Paid YTD</string>
+
+    <string name="filter_all">All</string>
+    <string name="filter_income">Income</string>
+    <string name="filter_deductions">Deductions</string>
+    <string name="ledger_empty_title">No ledger items in this filter</string>
+    <string name="ledger_empty_body">Add 1099 income or open the Deduction Inspector to record a Schedule C expense.</string>
+    <string name="ledger_section_income">1099 &amp; Direct Income</string>
+    <string name="ledger_section_deductions">Schedule C Deductions</string>
+
+    <string name="office_floorplan_title">Home-Office Floor-Plan Ratio</string>
+    <string name="office_method_simplified">Simplified ($5/sq ft)</string>
+    <string name="office_method_actual" formatted="false">Actual Expense %</string>
+    <string name="office_total_sqft_label">Home Total (sq ft)</string>
+    <string name="office_actual_expenses_label">Annual Home Exp ($)</string>
+    <string name="office_compare_line">Simplified %1$s vs Actual %2$s</string>
+
+    <string name="mileage_ledger_title">Odometer-Delta Mileage Log</string>
+    <string name="mileage_summary_line">%1$s business mi · %2$s IRS deduction</string>
+    <string name="preset_client_visit">Client Site Visit</string>
+    <string name="preset_client_visit_chip">+12.4 mi Round-Trip</string>
+    <string name="preset_supply_run">Office Supply Run</string>
+    <string name="preset_supply_run_chip">+8.5 mi One-Way</string>
+
+    <string name="export_free_title">Free IRS CSV &amp; Local Backups</string>
+    <string name="export_free_subtitle">Sanitized for Excel and Sheets with zero paywalls or account lock-in.</string>
+    <string name="export_pro_pdf_title">Branded CPA PDF Tax Packet</string>
+    <string name="export_pro_pdf_body">Generate a crisp single-packet Schedule C, Safe-Harbor 1040-ES, and mileage dossier for your CPA.</string>
+    <string name="analytics_yoy_title">Multi-Year YoY Tax Variance</string>
+    <string name="analytics_yoy_locked_body">Compare gross receipts, effective tax rate, and deduction velocity across tax years with QuarterSet Pro.</string>
+    <string name="cloud_sync_title">Multi-Device Cloud Backup</string>
+    <string name="cloud_sync_local_note">Offline-first local mode. Optional Google Sign-In syncs to isolated cloud storage.</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_pro_tier">FREE</string>
+
+    <string name="sheet_add_income_title">Add 1099 / Direct Income</string>
+    <string name="sheet_edit_income_title">Edit Income Entry</string>
+    <string name="sheet_deduction_inspector_title">Schedule C Deduction Inspector</string>
+    <string name="sheet_log_trip_title">Log Odometer Trip</string>
+
+    <string name="ai_receipt_prompt_label">Gemini 2.5 Flash Receipt / 1099 Text</string>
+    <string name="field_client_name">Client or Payer Name</string>
+    <string name="field_vendor_name">Vendor or Merchant</string>
+    <string name="field_amount_usd">Amount (USD)</string>
+    <string name="field_schedule_c_line">IRS Schedule C Line</string>
+    <string name="field_notes">Notes / Memo</string>
+    <string name="field_trip_purpose">Business Purpose</string>
+    <string name="field_odometer_start">Start Odometer (mi)</string>
+    <string name="field_odometer_end">End Odometer (mi)</string>
+    <string name="field_round_trip">Round-Trip (2x Delta)</string>
+    <string name="trip_preview_line">Delta: %1$s mi · Est. Deduction: %2$s</string>
+
+    <string name="paywall_title">QuarterSet Pro</string>
+    <string name="paywall_subtitle">Automate Schedule C receipt capture, CPA PDF packets, and multi-device backups.</string>
+    <string name="paywall_feat_gemini">Gemini 2.5 Flash 1099 &amp; receipt photo classifier</string>
+    <string name="paywall_feat_pdf">Branded CPA-ready PDF tax packet export</string>
+    <string name="paywall_feat_cloud">Optional encrypted multi-device cloud backup</string>
+    <string name="paywall_feat_yoy">Multi-year YoY effective tax &amp; deduction analytics</string>
+    <string name="plan_monthly_name">Monthly Pro</string>
+    <string name="plan_yearly_name">Annual Pro (Best Value)</string>
+    <string name="plan_lifetime_name">Lifetime Unlock</string>
+
+    <string name="settings_title">Tax Profile &amp; Workbench Settings</string>
+    <string name="settings_filing_status">IRS Filing Status</string>
+    <string name="settings_state_rate" formatted="false">State Tax %</string>
+    <string name="settings_mileage_rate_cents">Mileage (¢/mi)</string>
+    <string name="settings_prior_tax">Prior-Yr Tax ($)</string>
+    <string name="settings_prior_agi">Prior-Yr AGI ($)</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_pro_preview">Offline Test Pro Preview</string>
+    <string name="settings_pro_preview_sub">Enable Pro features locally for QA without Play Billing</string>
+
+    <string name="dialog_mark_paid_title">Record Q%1$d Tax Payment</string>
+    <string name="dialog_mark_paid_body">Enter the Form 1040-ES estimated payment deposited (Safe-Harbor target: %1$s).</string>
+
+    <string name="widget_name">QuarterSet Deadline &amp; Mileage</string>
+    <string name="widget_description">Quarterly IRS safe-harbor set-aside and 1-tap odometer trip shortcut.</string>
+    <string name="widget_safe_harbor_label">Next Safe-Harbor Set-Aside</string>
+    <string name="widget_log_trip_cta">1-Tap Log Trip</string>
+    <string name="shortcut_log_trip_short">Log Trip</string>
+    <string name="shortcut_log_trip_long">Log Odometer Mileage Trip</string>
+    <string name="shortcut_add_income_short">Add 1099</string>
+    <string name="shortcut_add_income_long">Add 1099 Income Entry</string>
+
+    <string name="cd_tax_bucket_canvas">Interactive quarterly safe-harbor tax buckets chart</string>
+    <string name="cd_floor_plan_canvas">Home-office square-footage floor-plan ratio diagram</string>
+    <string name="cd_yoy_variance_chart">Multi-year income versus tax comparison chart</string>
+    <string name="cd_pro_upgrade">Upgrade to QuarterSet Pro</string>
+    <string name="cd_open_settings">Open tax profile settings</string>
+    <string name="cd_delete_entry">Delete entry</string>
+    <string name="cd_ai_classified">Classified by Gemini AI</string>
+</resources>

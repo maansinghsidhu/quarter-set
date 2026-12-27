@@ -1,0 +1,15 @@
+QuarterSet, serbest meslek çalışanları, danışmanlar ve şahıs şirketleri için çevrimdışı öncelikli 1099 üç aylık vergi hesaplayıcı, C Cetveli gider defteri ve sıfır pil tüketen kilometre takip aracıdır.
+
+Arka planda GPS ile pilinizi tüketen veya ani zamlarla geçmiş kayıtları kilitleyen şişkin muhasebe uygulamalarının aksine QuarterSet, vergi çalışma masanızı %100 yerel ve her an kullanılabilir tutar.
+
+ÜCRETSİZ YEREL ÇALIŞMA MASASI:
+• Üç Aylık Güvenli Liman (Safe-Harbor) Havuzları: Q1–Q4 Form 1040-ES hedeflerini, %15,3 SE vergisini (%92,35 taban + yarı SE ayarı), %20 QBI indirimini ve %100/%110 önceki yıl güvenli liman kurallarını görselleştirin.
+• Ev-Ofis Kat Planı Kaydırıcısı: IRS Basitleştirilmiş ($5/sq ft - $1.500\'e kadar) ve gerçek gider % karşılaştırmasını gerçek zamanlı görün.
+• Sıfır Pil Kilometre Seyahat Günlüğü: Gidiş-dönüş seçenekleri ve anlık $0.70/mi IRS indirim matematiğiyle başlangıç/bitiş kilometre deltalarını kaydedin.
+• IRS C Cetveli & Kilometre CSV Dışa Aktarımları: E-tablolar veya mali müşaviriniz için formül açısından temizlenmiş CSV ve yerel JSON yedekleri.
+• Glance Ana Ekran Widget\'ı & Kısayollar: Sonraki IRS son tarihinizi kontrol edin ve tek dokunuşla seyahat kaydedin.
+
+QUARTERSET PRO (İSTEĞE BAĞLI YÜKSELTME):
+• Gemini 2.5 Flash Fiş & 1099 Sınıflandırıcı: Fiş metinlerini veya fotoğraflarını düşülebilir oran notlarıyla C Cetveli satırlarına ayrıştırın.
+• Markalı Mali Müşavir PDF Vergi Paketi: Vergi dönemi için temiz bir özet dosyası dışa aktarın.
+• Çok Cihazlı Bulut Yedekleme & YoY Değişim Analitiği: İsteğe bağlı kiracı izoleli Google ile Giriş senkronizasyonu ve çok yıllı efektif oran takibi.

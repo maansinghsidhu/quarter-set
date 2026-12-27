@@ -1,0 +1,15 @@
+QuarterSet adalah kalkulator pajak triwulanan 1099 offline-first, buku besar pengurangan Schedule C, dan pelacak mil odometer bebas baterai untuk pekerja lepas, freelancer, dan pemilik LLC tunggal.
+
+Tidak seperti aplikasi pembukuan yang menguras baterai dengan GPS latar belakang, QuarterSet menjaga ruang kerja pajak Anda 100% lokal dan siap kapan saja.
+
+WORKBENCH OFFLINE GRATIS:
+• Bucket Pajak Safe-Harbor Triwulanan: Visualisasikan target Form 1040-ES Q1–Q4, pajak SE 15,3%, dan pengurangan QBI 20%.
+• Slider Denah Kantor Rumah: Bandingkan IRS Disederhanakan ($5/sq ft) vs % Pengeluaran Aktual secara real-time.
+• Log Mil Odometer Bebas-Baterai: Catat delta odometer dengan tombol pulang-pergi dan perhitungan pengurangan IRS otomatis.
+• Ekspor CSV IRS Schedule C & Mil: CSV yang dibersihkan untuk spreadsheet atau CPA Anda.
+• Widget & Pintasan: Periksa batas waktu pajak berikutnya dan catat perjalanan dalam 1 ketukan.
+
+QUARTERSET PRO:
+• Pengklasifikasi Struk & 1099 Gemini 2.5 Flash.
+• Ekspor paket pajak PDF siap-CPA bermerek.
+• Cadangan cloud terenkripsi opsional & analitik YoY multi-tahun.

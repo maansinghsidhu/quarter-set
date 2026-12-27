@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuarterSet</string>
+    <string name="nav_pipeline">पाइपलाइन</string>
+    <string name="nav_ledger">बहीखाता</string>
+    <string name="nav_office_miles">कार्यालय और मील</string>
+    <string name="nav_cpa_packet">CPA पैकेट</string>
+
+    <string name="pipeline_set_aside_label">Q%1$d सुरक्षित-बंदरगाह प्रावधान</string>
+    <string name="pipeline_due_badge">Q%1$d देय %2$d/%3$d (%4$dd)</string>
+    <string name="pipeline_effective_rate_line" formatted="false">प्रभावी दर %1$s%% · अनुमानित वार्षिक %2$s · %3$d%% बंदरगाह</string>
+    <string name="pipeline_bucket_title">त्रैमासिक सुरक्षित-बंदरगाह बाल्टी</string>
+    <string name="pipeline_bucket_hint">फ़िल्टर करने के लिए बाल्टी पर टैप करें</string>
+    <string name="pipeline_schedule_c_title">अनुसूची C अनुमान (वित्त वर्ष %1$d)</string>
+
+    <string name="empty_workbench_title">आपके 1099 कर वर्ष के लिए तैयार</string>
+    <string name="empty_workbench_body">1099-NEC चालान, कटौती योग्य व्यय, या ओडोमीटर यात्रा को पूरी तरह से ऑफ़लाइन लॉग करें — किसी खाते की आवश्यकता नहीं है।</string>
+
+    <string name="cta_add_1099">1099 जोड़ें</string>
+    <string name="cta_add_expense">खर्च जोड़ें</string>
+    <string name="cta_log_trip">यात्रा लॉग करें</string>
+    <string name="cta_record_payment">भुगतान दर्ज करें</string>
+    <string name="cta_load_sample">नमूना वर्ष लोड करें</string>
+    <string name="cta_save_income">आय प्रविष्टि सहेजें</string>
+    <string name="cta_save_deduction">कटौती सहेजें</string>
+    <string name="cta_save_trip">माइलेज यात्रा सहेजें</string>
+    <string name="cta_ai_classify">पाठ वर्गीकृत करें</string>
+    <string name="cta_ai_photo">रसीद फोटो</string>
+    <string name="cta_export_schedule_c_csv">अनुसूची C सारांश CSV निर्यात करें</string>
+    <string name="cta_export_mileage_csv">माइलेज लॉग CSV निर्यात करें</string>
+    <string name="cta_backup_json">बैकअप JSON</string>
+    <string name="cta_restore_json">JSON पुनर्स्थापित करें</string>
+    <string name="cta_export_cpa_pdf">ब्रांडेड CPA PDF पैकेट निर्यात करें</string>
+    <string name="cta_unlock_pro">QuarterSet प्रो अनलॉक करें</string>
+    <string name="cta_subscribe">योजना चुनें</string>
+    <string name="cta_restore_purchases">खरीददारी पुनर्स्थापित करें</string>
+    <string name="cta_privacy_policy">गोपनीयता नीति</string>
+    <string name="cta_apply_tax_settings">कर प्रोफ़ाइल लागू करें</string>
+    <string name="cta_google_sign_in">गूगल साइन-इन</string>
+    <string name="cta_sign_out">साइन आउट</string>
+    <string name="cta_sync_now">अभी सिंक करें</string>
+    <string name="cta_confirm">पुष्टि करें</string>
+    <string name="cta_cancel">रद्द करें</string>
+
+    <string name="metric_gross_1099">कुल 1099 और प्रत्यक्ष आय</string>
+    <string name="metric_direct_deductions">अनुसूची C प्रत्यक्ष व्यय</string>
+    <string name="metric_mileage_deduction">व्यापारिक माइलेज (%1$s मील)</string>
+    <string name="metric_home_office">गृह कार्यालय कटौती</string>
+    <string name="metric_net_profit">अनुसूची C शुद्ध लाभ</string>
+    <string name="metric_se_tax" formatted="false">स्व-रोजगार कर (15.3%)</string>
+    <string name="metric_qbi_deduction" formatted="false">QBI कटौती (20% धारा 199A)</string>
+    <string name="metric_federal_state_tax">संघीय और राज्य आय कर</string>
+    <string name="metric_paid_ytd">वर्ष-दर-वर्ष भुगतान किए गए त्रैमासिक कर</string>
+
+    <string name="filter_all">सभी</string>
+    <string name="filter_income">आय</string>
+    <string name="filter_deductions">कटौतियां</string>
+    <string name="ledger_empty_title">इस फ़िल्टर में कोई बहीखाता आइटम नहीं है</string>
+    <string name="ledger_empty_body">1099 आय जोड़ें या अनुसूची C खर्च दर्ज करने के लिए कटौती निरीक्षक खोलें।</string>
+    <string name="ledger_section_income">1099 और प्रत्यक्ष आय</string>
+    <string name="ledger_section_deductions">अनुसूची C कटौतियां</string>
+
+    <string name="office_floorplan_title">गृह-कार्यालय फर्श-योजना अनुपात</string>
+    <string name="office_method_simplified">सरलीकृत ($5/वर्ग फीट)</string>
+    <string name="office_method_actual" formatted="false">वास्तविक व्यय %</string>
+    <string name="office_total_sqft_label">घर कुल (वर्ग फीट)</string>
+    <string name="office_actual_expenses_label">वार्षिक घरेलू खर्च ($)</string>
+    <string name="office_compare_line">सरलीकृत %1$s बनाम वास्तविक %2$s</string>
+
+    <string name="mileage_ledger_title">ओडोमीटर-डेल्टा माइलेज लॉग</string>
+    <string name="mileage_summary_line">%1$s व्यावसायिक मील · %2$s IRS कटौती</string>
+    <string name="preset_client_visit">क्लाइंट साइट यात्रा</string>
+    <string name="preset_client_visit_chip">+12.4 मील राउंड-ट्रिप</string>
+    <string name="preset_supply_run">कार्यालय आपूर्ति दौड़</string>
+    <string name="preset_supply_run_chip">+8.5 मील वन-वे</string>
+
+    <string name="export_free_title">मुफ़्त IRS CSV और स्थानीय बैकअप</string>
+    <string name="export_free_subtitle">Excel और Sheets के लिए सैनिटाइज्ड, बिना किसी पेवॉल या अकाउंट लॉक-इन के।</string>
+    <string name="export_pro_pdf_title">ब्रांडेड CPA PDF कर पैकेट</string>
+    <string name="export_pro_pdf_body">अपने CPA के लिए एक स्पष्ट एकल-पैकेट अनुसूची C, सुरक्षित-बंदरगाह 1040-ES, और माइलेज डोजियर जेनरेट करें।</string>
+    <string name="analytics_yoy_title">बहु-वर्षीय YoY कर विचलन</string>
+    <string name="analytics_yoy_locked_body">QuarterSet प्रो के साथ कर वर्षों में सकल प्राप्तियों, प्रभावी कर दर और कटौती वेग की तुलना करें।</string>
+    <string name="cloud_sync_title">बहु-डिवाइस क्लाउड बैकअप</string>
+    <string name="cloud_sync_local_note">ऑफ़लाइन-प्रथम स्थानीय मोड। वैकल्पिक गूगल साइन-इन अलग क्लाउड स्टोरेज पर सिंक करता है।</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_pro_tier">FREE</string>
+
+    <string name="sheet_add_income_title">1099 / प्रत्यक्ष आय जोड़ें</string>
+    <string name="sheet_edit_income_title">आय प्रविष्टि संपादित करें</string>
+    <string name="sheet_deduction_inspector_title">अनुसूची C कटौती निरीक्षक</string>
+    <string name="sheet_log_trip_title">ओडोमीटर यात्रा लॉग करें</string>
+
+    <string name="ai_receipt_prompt_label">जेमिनी 2.5 फ्लैश रसीद / 1099 पाठ</string>
+    <string name="field_client_name">क्लाइंट या भुगतानकर्ता का नाम</string>
+    <string name="field_vendor_name">विक्रेता या व्यापारी</string>
+    <string name="field_amount_usd">राशि (USD)</string>
+    <string name="field_schedule_c_line">IRS अनुसूची C पंक्ति</string>
+    <string name="field_notes">नोट्स / मेमो</string>
+    <string name="field_trip_purpose">व्यावसायिक उद्देश्य</string>
+    <string name="field_odometer_start">प्रारंभिक ओडोमीटर (मील)</string>
+    <string name="field_odometer_end">अंतिम ओडोमीटर (मील)</string>
+    <string name="field_round_trip">राउंड-ट्रिप (2x डेल्टा)</string>
+    <string name="trip_preview_line">डेल्टा: %1$s मील · अनुमानित कटौती: %2$s</string>
+
+    <string name="paywall_title">QuarterSet प्रो</string>
+    <string name="paywall_subtitle">अनुसूची C रसीद कैप्चर, CPA PDF पैकेट, और बहु-डिवाइस बैकअप को स्वचालित करें।</string>
+    <string name="paywall_feat_gemini">जेमिनी 2.5 फ्लैश 1099 और रसीद फोटो वर्गीकरणकर्ता</string>
+    <string name="paywall_feat_pdf">ब्रांडेड CPA-तैयार PDF कर पैकेट निर्यात</string>
+    <string name="paywall_feat_cloud">वैकल्पिक एन्क्रिप्टेड बहु-डिवाइस क्लाउड बैकअप</string>
+    <string name="paywall_feat_yoy">बहु-वर्षीय YoY प्रभावी कर और कटौती विश्लेषिकी</string>
+    <string name="plan_monthly_name">मासिक प्रो</string>
+    <string name="plan_yearly_name">वार्षिक प्रो (सर्वोत्तम मूल्य)</string>
+    <string name="plan_lifetime_name">आजीवन अनलॉक</string>
+
+    <string name="settings_title">कर प्रोफ़ाइल और कार्यक्षेत्र सेटिंग्स</string>
+    <string name="settings_filing_status">IRS फ़ाइलिंग स्थिति</string>
+    <string name="settings_state_rate" formatted="false">राज्य कर %</string>
+    <string name="settings_mileage_rate_cents">माइलेज (¢/मील)</string>
+    <string name="settings_prior_tax">पूर्व-वर्ष कर ($)</string>
+    <string name="settings_prior_agi">पूर्व-वर्ष AGI ($)</string>
+    <string name="settings_dynamic_color">मटेरियल यू गतिशील रंग</string>
+    <string name="settings_pro_preview">ऑफ़लाइन परीक्षण प्रो पूर्वावलोकन</string>
+    <string name="settings_pro_preview_sub">प्ले बिलिंग के बिना स्थानीय रूप से QA के लिए प्रो सुविधाएँ सक्षम करें</string>
+
+    <string name="dialog_mark_paid_title">Q%1$d कर भुगतान दर्ज करें</string>
+    <string name="dialog_mark_paid_body">फॉर्म 1040-ES अनुमानित भुगतान जमा दर्ज करें (सुरक्षित-बंदरगाह लक्ष्य: %1$s)।</string>
+
+    <string name="widget_name">QuarterSet समय सीमा और माइलेज</string>
+    <string name="widget_description">त्रैमासिक IRS सुरक्षित-बंदरगाह प्रावधान और 1-टैप ओडोमीटर यात्रा शॉर्टकट।</string>
+    <string name="widget_safe_harbor_label">अगला सुरक्षित-बंदरगाह प्रावधान</string>
+    <string name="widget_log_trip_cta">1-टैप ट्रिप लॉग करें</string>
+    <string name="shortcut_log_trip_short">यात्रा लॉग करें</string>
+    <string name="shortcut_log_trip_long">ओडोमीटर माइलेज यात्रा लॉग करें</string>
+    <string name="shortcut_add_income_short">1099 जोड़ें</string>
+    <string name="shortcut_add_income_long">1099 आय प्रविष्टि जोड़ें</string>
+
+    <string name="cd_tax_bucket_canvas">इंटरैक्टिव त्रैमासिक सुरक्षित-बंदरगाह कर बाल्टी चार्ट</string>
+    <string name="cd_floor_plan_canvas">गृह-कार्यालय वर्ग-फुटेज फर्श-योजना अनुपात आरेख</string>
+    <string name="cd_yoy_variance_chart">बहु-वर्षीय आय बनाम कर तुलना चार्ट</string>
+    <string name="cd_pro_upgrade">QuarterSet प्रो में अपग्रेड करें</string>
+    <string name="cd_open_settings">कर प्रोफ़ाइल सेटिंग्स खोलें</string>
+    <string name="cd_delete_entry">प्रविष्टि हटाएं</string>
+    <string name="cd_ai_classified">जेमिनी AI द्वारा वर्गीकृत</string>
+</resources>

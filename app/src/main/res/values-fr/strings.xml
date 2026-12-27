@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuarterSet</string>
+    <string name="nav_pipeline">Pipeline</string>
+    <string name="nav_ledger">Journal</string>
+    <string name="nav_office_miles">Bureau et Kilométrage</string>
+    <string name="nav_cpa_packet">Dossier CPA</string>
+
+    <string name="pipeline_set_aside_label">Réserve Safe-Harbor Q%1$d</string>
+    <string name="pipeline_due_badge">Q%1$d Échéance %2$d/%3$d (%4$d j)</string>
+    <string name="pipeline_effective_rate_line" formatted="false">Taux eff. %1$s%% · Est. annuel %2$s · Harbor %3$d%%</string>
+    <string name="pipeline_bucket_title">Poches trimestrielles Safe-Harbor</string>
+    <string name="pipeline_bucket_hint">Appuyez sur une poche pour filtrer</string>
+    <string name="pipeline_schedule_c_title">Projection Annexe C (FY %1$d)</string>
+
+    <string name="empty_workbench_title">Prêt pour votre année fiscale 1099</string>
+    <string name="empty_workbench_body">Enregistrez une facture 1099-NEC, une dépense déductible ou un trajet au compteur entièrement hors ligne — aucun compte requis.</string>
+
+    <string name="cta_add_1099">Ajouter 1099</string>
+    <string name="cta_add_expense">Ajouter une dépense</string>
+    <string name="cta_log_trip">Enregistrer un trajet</string>
+    <string name="cta_record_payment">Enregistrer payé</string>
+    <string name="cta_load_sample">Charger année modèle</string>
+    <string name="cta_save_income">Enregistrer les revenus</string>
+    <string name="cta_save_deduction">Enregistrer la déduction</string>
+    <string name="cta_save_trip">Enregistrer le kilométrage</string>
+    <string name="cta_ai_classify">Classifier le texte</string>
+    <string name="cta_ai_photo">Photo de reçu</string>
+    <string name="cta_export_schedule_c_csv">Exporter le résumé CSV Annexe C</string>
+    <string name="cta_export_mileage_csv">Exporter le CSV de kilométrage</string>
+    <string name="cta_backup_json">Sauvegarde JSON</string>
+    <string name="cta_restore_json">Restaurer JSON</string>
+    <string name="cta_export_cpa_pdf">Exporter le dossier PDF CPA</string>
+    <string name="cta_unlock_pro">Débloquer QuarterSet Pro</string>
+    <string name="cta_subscribe">Sélectionner l\'abonnement</string>
+    <string name="cta_restore_purchases">Restaurer les achats</string>
+    <string name="cta_privacy_policy">Politique de confidentialité</string>
+    <string name="cta_apply_tax_settings">Appliquer le profil fiscal</string>
+    <string name="cta_google_sign_in">Connexion Google</string>
+    <string name="cta_sign_out">Se déconnecter</string>
+    <string name="cta_sync_now">Synchroniser</string>
+    <string name="cta_confirm">Confirmer</string>
+    <string name="cta_cancel">Annuler</string>
+
+    <string name="metric_gross_1099">Revenus bruts 1099 et directs</string>
+    <string name="metric_direct_deductions">Dépenses directes Annexe C</string>
+    <string name="metric_mileage_deduction">Kilométrage pro (%1$s mi)</string>
+    <string name="metric_home_office">Déduction bureau à domicile</string>
+    <string name="metric_net_profit">Bénéfice net Annexe C</string>
+    <string name="metric_se_tax" formatted="false">Taxe d\'auto-entrepreneur (15.3%)</string>
+    <string name="metric_qbi_deduction" formatted="false">Déduction QBI (20% Sec. 199A)</string>
+    <string name="metric_federal_state_tax">Impôt fédéral et d\'État</string>
+    <string name="metric_paid_ytd">Impôts trimestriels payés YTD</string>
+
+    <string name="filter_all">Tous</string>
+    <string name="filter_income">Revenus</string>
+    <string name="filter_deductions">Déductions</string>
+    <string name="ledger_empty_title">Aucun élément dans ce filtre</string>
+    <string name="ledger_empty_body">Ajoutez des revenus 1099 ou ouvrez l\'inspecteur de déductions pour enregistrer une dépense de l\'Annexe C.</string>
+    <string name="ledger_section_income">Revenus 1099 et directs</string>
+    <string name="ledger_section_deductions">Déductions Annexe C</string>
+
+    <string name="office_floorplan_title">Ratio de plan du bureau à domicile</string>
+    <string name="office_method_simplified">Simplifié (5$/pi²)</string>
+    <string name="office_method_actual" formatted="false">% de dépenses réelles</string>
+    <string name="office_total_sqft_label">Surface totale (pi²)</string>
+    <string name="office_actual_expenses_label">Dépenses annuelles ($)</string>
+    <string name="office_compare_line">Simplifié %1$s vs Réel %2$s</string>
+
+    <string name="mileage_ledger_title">Journal de kilométrage au compteur</string>
+    <string name="mileage_summary_line">%1$s mi pro · %2$s déduction IRS</string>
+    <string name="preset_client_visit">Visite client</string>
+    <string name="preset_client_visit_chip">+12.4 mi Aller-retour</string>
+    <string name="preset_supply_run">Achats de fournitures</string>
+    <string name="preset_supply_run_chip">+8.5 mi Aller simple</string>
+
+    <string name="export_free_title">CSV IRS gratuit et sauvegardes locales</string>
+    <string name="export_free_subtitle">Nettoyé pour Excel et Sheets sans barrières payantes ni enfermement propriétaire.</string>
+    <string name="export_pro_pdf_title">Dossier fiscal PDF avec marque CPA</string>
+    <string name="export_pro_pdf_body">Générez un dossier récapitulatif net de l\'Annexe C, du Safe-Harbor 1040-ES et des trajets pour votre CPA.</string>
+    <string name="analytics_yoy_title">Variance fiscale pluriannuelle YoY</string>
+    <string name="analytics_yoy_locked_body">Comparez les recettes brutes, le taux effectif et la vélocité des déductions d\'une année sur l\'autre avec QuarterSet Pro.</string>
+    <string name="cloud_sync_title">Sauvegarde cloud multi-appareil</string>
+    <string name="cloud_sync_local_note">Mode local d\'abord. Connexion Google optionnelle pour une synchronisation cloud isolée.</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_pro_tier">GRATUIT</string>
+
+    <string name="sheet_add_income_title">Ajouter 1099 / Revenu direct</string>
+    <string name="sheet_edit_income_title">Modifier l\'entrée de revenu</string>
+    <string name="sheet_deduction_inspector_title">Inspecteur de déductions Annexe C</string>
+    <string name="sheet_log_trip_title">Enregistrer un trajet au compteur</string>
+
+    <string name="ai_receipt_prompt_label">Texte reçu / 1099 Gemini 2.5 Flash</string>
+    <string name="field_client_name">Nom du client ou payeur</string>
+    <string name="field_vendor_name">Fournisseur ou marchand</string>
+    <string name="field_amount_usd">Montant (USD)</string>
+    <string name="field_schedule_c_line">Ligne Annexe C de l\'IRS</string>
+    <string name="field_notes">Notes / Mémo</string>
+    <string name="field_trip_purpose">Motif professionnel</string>
+    <string name="field_odometer_start">Compteur début (mi)</string>
+    <string name="field_odometer_end">Compteur fin (mi)</string>
+    <string name="field_round_trip">Aller-retour (2x Delta)</string>
+    <string name="trip_preview_line">Delta : %1$s mi · Est. déduction : %2$s</string>
+
+    <string name="paywall_title">QuarterSet Pro</string>
+    <string name="paywall_subtitle">Automatisez la saisie des reçus Annexe C, les dossiers PDF CPA et les sauvegardes cloud.</string>
+    <string name="paywall_feat_gemini">Classificateur de reçus et 1099 par Gemini 2.5 Flash</string>
+    <string name="paywall_feat_pdf">Export de dossier fiscal PDF prêt pour le CPA</string>
+    <string name="paywall_feat_cloud">Sauvegarde cloud chiffrée optionnelle multi-appareil</string>
+    <string name="paywall_feat_yoy">Analyses comparatives YoY des taux et déductions</string>
+    <string name="plan_monthly_name">Pro mensuel</string>
+    <string name="plan_yearly_name">Pro annuel (Meilleure valeur)</string>
+    <string name="plan_lifetime_name">Déblocage à vie</string>
+
+    <string name="settings_title">Profil fiscal et paramètres</string>
+    <string name="settings_filing_status">Statut fiscal IRS</string>
+    <string name="settings_state_rate" formatted="false">% Impôt d\'État</string>
+    <string name="settings_mileage_rate_cents">Kilométrage (¢/mi)</string>
+    <string name="settings_prior_tax">Impôt année préc. ($)</string>
+    <string name="settings_prior_agi">AGI année préc. ($)</string>
+    <string name="settings_dynamic_color">Couleur dynamique Material You</string>
+    <string name="settings_pro_preview">Test hors ligne Pro Preview</string>
+    <string name="settings_pro_preview_sub">Activer les fonctions Pro localement pour les tests QA sans Play Billing</string>
+
+    <string name="dialog_mark_paid_title">Enregistrer le paiement d\'impôt Q%1$d</string>
+    <string name="dialog_mark_paid_body">Entrez le paiement estimé du formulaire 1040-ES versé (Cible Safe-Harbor : %1$s).</string>
+
+    <string name="widget_name">Échéance et kilométrage QuarterSet</string>
+    <string name="widget_description">Réserve trimestrielle Safe-Harbor IRS et raccourci de trajet en 1 geste.</string>
+    <string name="widget_safe_harbor_label">Prochaine réserve Safe-Harbor</string>
+    <string name="widget_log_trip_cta">Enregistrer un trajet (1 clic)</string>
+    <string name="shortcut_log_trip_short">Enregistrer trajet</string>
+    <string name="shortcut_log_trip_long">Enregistrer un trajet au compteur</string>
+    <string name="shortcut_add_income_short">Ajouter 1099</string>
+    <string name="shortcut_add_income_long">Ajouter une entrée de revenu 1099</string>
+
+    <string name="cd_tax_bucket_canvas">Graphique interactif des poches d\'impôt trimestrielles Safe-Harbor</string>
+    <string name="cd_floor_plan_canvas">Schéma du ratio de surface du bureau à domicile</string>
+    <string name="cd_yoy_variance_chart">Graphique comparatif pluriannuel des revenus et impôts</string>
+    <string name="cd_pro_upgrade">Passer à QuarterSet Pro</string>
+    <string name="cd_open_settings">Ouvrir les paramètres du profil fiscal</string>
+    <string name="cd_delete_entry">Supprimer l\'entrée</string>
+    <string name="cd_ai_classified">Classifié par l\'IA Gemini</string>
+</resources>

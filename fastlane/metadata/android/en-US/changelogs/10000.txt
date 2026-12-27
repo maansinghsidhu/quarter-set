@@ -1,0 +1,1 @@
+Initial commercial release of QuarterSet v1.0.0: offline 1099 quarterly safe-harbor tax calculator, Schedule C deduction inspector, home-office floor-plan slider, odometer mileage log, Glance widget, and Pro Gemini receipt classifier + CPA PDF export.

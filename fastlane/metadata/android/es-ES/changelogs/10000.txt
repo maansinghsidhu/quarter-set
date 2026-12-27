@@ -1,0 +1,1 @@
+Versión inicial de QuarterSet v1.0.0: calculadora de impuestos trimestrales 1099, inspector de deducciones del Anexo C, registro de millaje por odómetro, widget de Glance y clasificador Pro con Gemini AI.

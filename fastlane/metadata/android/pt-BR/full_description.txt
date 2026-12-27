@@ -1,0 +1,13 @@
+QuarterSet é uma ferramenta de trabalho fiscal offline projetada para contratados 1099, freelancers e autônomos. Construído com Kotlin, Jetpack Compose e Material 3, calcula automaticamente o lucro líquido do Anexo C do IRS, o imposto de autônomo de 15,3%, a dedução QBI de 20% e os pagamentos trimestrais safe-harbor 1040-ES, sem barreiras de login ou consumo de bateria por GPS.
+
+RECURSOS PRINCIPAIS (GRÁTIS):
+• Baldes trimestrais Safe-Harbor: Visualize as metas do Formulário 1040-ES para Q1–Q4 e regras do ano anterior.
+• Controle deslizante de home office: Compare a dedução simplificada ($5/sq ft) versus despesas reais em tempo real.
+• Registro de milhagem por odômetro: Salve deltas de odômetro com cálculo automático de dedução do IRS ($0.70/mi).
+• Exportações CSV e JSON: Relatórios limpos prontos para planilhas ou seu contador (CPA).
+• Widget Glance e atalhos: Consulte prazos e registre viagens com um toque.
+
+QUARTERSET PRO (ATUALIZAÇÃO OPCIONAL):
+• Classificador IA Gemini 2.5 Flash: Analise recibos e formulários 1099 em linhas do Anexo C instantaneamente.
+• Pacote fiscal PDF para CPA: Exporte um dossiê profissional pronto para a temporada de impostos.
+• Backup em nuvem e análise YoY: Sincronização segura opcional e rastreamento plurianual de taxas.

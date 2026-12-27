@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuarterSet</string>
+    <string name="nav_pipeline">Pipeline</string>
+    <string name="nav_ledger">Registro</string>
+    <string name="nav_office_miles">Ufficio e Miglia</string>
+    <string name="nav_cpa_packet">Pacchetto Commercialista</string>
+
+    <string name="pipeline_set_aside_label">Accantonamento Q%1$d Safe-Harbor</string>
+    <string name="pipeline_due_badge">Scadenza Q%1$d %2$d/%3$d (%4$d gg)</string>
+    <string name="pipeline_effective_rate_line" formatted="false">Rate Eff. %1$s%% · Stima Annua %2$s · %3$d%% Harbor</string>
+    <string name="pipeline_bucket_title">Secchi Safe-Harbor Trimestrali</string>
+    <string name="pipeline_bucket_hint">Tocca un secchio per filtrare</string>
+    <string name="pipeline_schedule_c_title">Previsione Quadro C (EF %1$d)</string>
+
+    <string name="empty_workbench_title">Pronto per il tuo anno fiscale 1099</string>
+    <string name="empty_workbench_body">Registra una fattura 1099-NEC, una spesa deducibile o un viaggio in contachilometri completamente offline, senza account.</string>
+
+    <string name="cta_add_1099">Aggiungi 1099</string>
+    <string name="cta_add_expense">Aggiungi Spesa</string>
+    <string name="cta_log_trip">Registra Viaggio</string>
+    <string name="cta_record_payment">Segna Pagato</string>
+    <string name="cta_load_sample">Carica Anno Campione</string>
+    <string name="cta_save_income">Salva Entrata</string>
+    <string name="cta_save_deduction">Salva Deduzione</string>
+    <string name="cta_save_trip">Salva Viaggio</string>
+    <string name="cta_ai_classify">Classifica Testo</string>
+    <string name="cta_ai_photo">Foto Ricevuta</string>
+    <string name="cta_export_schedule_c_csv">Esporta CSV Riepilogo Quadro C</string>
+    <string name="cta_export_mileage_csv">Esporta CSV Registro Chilometrico</string>
+    <string name="cta_backup_json">Backup JSON</string>
+    <string name="cta_restore_json">Ripristina JSON</string>
+    <string name="cta_export_cpa_pdf">Esporta Pacchetto PDF per Commercialista</string>
+    <string name="cta_unlock_pro">Sblocca QuarterSet Pro</string>
+    <string name="cta_subscribe">Seleziona Piano</string>
+    <string name="cta_restore_purchases">Ripristina Acquisti</string>
+    <string name="cta_privacy_policy">Informativa sulla Privacy</string>
+    <string name="cta_apply_tax_settings">Applica Profilo Fiscale</string>
+    <string name="cta_google_sign_in">Accedi con Google</string>
+    <string name="cta_sign_out">Disconnetti</string>
+    <string name="cta_sync_now">Sincronizza Ora</string>
+    <string name="cta_confirm">Conferma</string>
+    <string name="cta_cancel">Annulla</string>
+
+    <string name="metric_gross_1099">Lordo 1099 &amp; Reddito Diretto</string>
+    <string name="metric_direct_deductions">Spese Dirette Quadro C</string>
+    <string name="metric_mileage_deduction">Deduzione Chilometrica (%1$s mi)</string>
+    <string name="metric_home_office">Deduzione Ufficio Domestico</string>
+    <string name="metric_net_profit">Utile Netto Quadro C</string>
+    <string name="metric_se_tax" formatted="false">Imposta Autonomi (15,3%)</string>
+    <string name="metric_qbi_deduction" formatted="false">Deduzione QBI (20% Sec. 199A)</string>
+    <string name="metric_federal_state_tax">Imposte Federali e Statali</string>
+    <string name="metric_paid_ytd">Tasse Trimestrali Pagate YTD</string>
+
+    <string name="filter_all">Tutti</string>
+    <string name="filter_income">Entrate</string>
+    <string name="filter_deductions">Deduzioni</string>
+    <string name="ledger_empty_title">Nessuna voce in questo filtro</string>
+    <string name="ledger_empty_body">Aggiungi entrate 1099 o apri l\'Ispettore Deduzioni per registrare una spesa del Quadro C.</string>
+    <string name="ledger_section_income">1099 &amp; Entrate Dirette</string>
+    <string name="ledger_section_deductions">Deduzioni Quadro C</string>
+
+    <string name="office_floorplan_title">Rapporto Planimetria Ufficio Domestico</string>
+    <string name="office_method_simplified">Semplificato ($5/sq ft)</string>
+    <string name="office_method_actual" formatted="false">% Spese Effettive</string>
+    <string name="office_total_sqft_label">Totale Casa (sq ft)</string>
+    <string name="office_actual_expenses_label">Spese Casa Annue ($)</string>
+    <string name="office_compare_line">Semplificato %1$s vs Effettivo %2$s</string>
+
+    <string name="mileage_ledger_title">Registro Chilometrico Delta-Odometer</string>
+    <string name="mileage_summary_line">%1$s mi di lavoro · %2$s deduzione IRS</string>
+    <string name="preset_client_visit">Visita Cliente in Sede</string>
+    <string name="preset_client_visit_chip">+12,4 mi A/R</string>
+    <string name="preset_supply_run">Corsa Materiale d\'Ufficio</string>
+    <string name="preset_supply_run_chip">+8,5 mi Solo Andata</string>
+
+    <string name="export_free_title">CSV IRS Gratuito &amp; Backup Locali</string>
+    <string name="export_free_subtitle">Ottimizzato per Excel e Sheets senza paywall o vincoli di account.</string>
+    <string name="export_pro_pdf_title">Pacchetto Fiscale PDF per Commercialista</string>
+    <string name="export_pro_pdf_body">Genera un dossier di riepilogo pulito con Quadro C, Safe-Harbor 1040-ES e chilometraggio per il tuo commercialista.</string>
+    <string name="analytics_yoy_title">Varianza Fiscale Pluriennale YoY</string>
+    <string name="analytics_yoy_locked_body">Confronta entrate lorde, aliquota effettiva e velocità di deduzione tra anni fiscali con QuarterSet Pro.</string>
+    <string name="cloud_sync_title">Backup Cloud Multi-Dispositivo</string>
+    <string name="cloud_sync_local_note">Modalità locale offline-first. L\'accesso Google opzionale sincronizza con spazio cloud isolato.</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_pro_tier">GRATIS</string>
+
+    <string name="sheet_add_income_title">Aggiungi 1099 / Reddito Diretto</string>
+    <string name="sheet_edit_income_title">Modifica Voce Entrata</string>
+    <string name="sheet_deduction_inspector_title">Ispettore Deduzioni Quadro C</string>
+    <string name="sheet_log_trip_title">Registra Viaggio Contachilometri</string>
+
+    <string name="ai_receipt_prompt_label">Gemini 2.5 Flash Ricevuta / Testo 1099</string>
+    <string name="field_client_name">Nome Cliente o Pagatore</string>
+    <string name="field_vendor_name">Fornitore o Negozio</string>
+    <string name="field_amount_usd">Importo (USD)</string>
+    <string name="field_schedule_c_line">Riga IRS Quadro C</string>
+    <string name="field_notes">Note / Promemoria</string>
+    <string name="field_trip_purpose">Scopo Lavorativo</string>
+    <string name="field_odometer_start">Contachilometri Iniziale (mi)</string>
+    <string name="field_odometer_end">Contachilometri Finale (mi)</string>
+    <string name="field_round_trip">Andata e Ritorno (2x Delta)</string>
+    <string name="trip_preview_line">Delta: %1$s mi · Deduzione Stata: %2$s</string>
+
+    <string name="paywall_title">QuarterSet Pro</string>
+    <string name="paywall_subtitle">Automatizza l\'acquisizione ricevute Quadro C, pacchetti PDF e backup cloud.</string>
+    <string name="paywall_feat_gemini">Classificatore foto ricevute &amp; 1099 Gemini 2.5 Flash</string>
+    <string name="paywall_feat_pdf">Esportazione pacchetto fiscale PDF pronto per commercialista</string>
+    <string name="paywall_feat_cloud">Backup cloud multi-dispositivo cifrato opzionale</string>
+    <string name="paywall_feat_yoy">Analisi pluriennale YoY imposte e deduzioni</string>
+    <string name="plan_monthly_name">Pro Mensile</string>
+    <string name="plan_yearly_name">Pro Annuale (Miglior Valore)</string>
+    <string name="plan_lifetime_name">Sblocco a Vita</string>
+
+    <string name="settings_title">Profilo Fiscale &amp; Impostazioni</string>
+    <string name="settings_filing_status">Stato Civile Fiscale IRS</string>
+    <string name="settings_state_rate" formatted="false">% Imposta Statale</string>
+    <string name="settings_mileage_rate_cents">Chilometraggio (¢/mi)</string>
+    <string name="settings_prior_tax">Tasse Anno Precedente ($)</string>
+    <string name="settings_prior_agi">AGI Anno Precedente ($)</string>
+    <string name="settings_dynamic_color">Colore Dinamico Material You</string>
+    <string name="settings_pro_preview">Test Anteprima Pro Offline</string>
+    <string name="settings_pro_preview_sub">Abilita funzioni Pro in locale per QA senza Play Billing</string>
+
+    <string name="dialog_mark_paid_title">Registra Pagamento Tasse Q%1$d</string>
+    <string name="dialog_mark_paid_body">Inserisci il pagamento stimato Modulo 1040-ES depositato (Obiettivo Safe-Harbor: %1$s).</string>
+
+    <string name="widget_name">Scadenze &amp; Miglia QuarterSet</string>
+    <string name="widget_description">Accantonamento trimestrale Safe-Harbor IRS e scorciatoia viaggio 1-tap.</string>
+    <string name="widget_safe_harbor_label">Prossimo Accantonamento Safe-Harbor</string>
+    <string name="widget_log_trip_cta">Registra Viaggio 1-Tap</string>
+    <string name="shortcut_log_trip_short">Registra Viaggio</string>
+    <string name="shortcut_log_trip_long">Registra Viaggio Chilometrico</string>
+    <string name="shortcut_add_income_short">Aggiungi 1099</string>
+    <string name="shortcut_add_income_long">Aggiungi Entrata 1099</string>
+
+    <string name="cd_tax_bucket_canvas">Grafico interattivo secchi fiscali safe-harbor trimestrali</string>
+    <string name="cd_floor_plan_canvas">Diagramma rapporto planimetria ufficio domestico</string>
+    <string name="cd_yoy_variance_chart">Grafico comparativo entrate vs tasse pluriennale</string>
+    <string name="cd_pro_upgrade">Passa a QuarterSet Pro</string>
+    <string name="cd_open_settings">Apri impostazioni profilo fiscale</string>
+    <string name="cd_delete_entry">Elimina voce</string>
+    <string name="cd_ai_classified">Classificato da IA Gemini</string>
+</resources>

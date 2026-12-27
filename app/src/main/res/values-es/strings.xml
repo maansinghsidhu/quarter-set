@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuarterSet</string>
+    <string name="nav_pipeline">Canalización</string>
+    <string name="nav_ledger">Libro mayor</string>
+    <string name="nav_office_miles">Oficina y millas</string>
+    <string name="nav_cpa_packet">Paquete CPA</string>
+
+    <string name="pipeline_set_aside_label">Apartado de puerto seguro Q%1$d</string>
+    <string name="pipeline_due_badge">Q%1$d Vence %2$d/%3$d (%4$d d)</string>
+    <string name="pipeline_effective_rate_line" formatted="false">Tasa ef. %1$s%% · Est. anual %2$s · Puerto %3$d%%</string>
+    <string name="pipeline_bucket_title">Cubetas trimestrales de puerto seguro</string>
+    <string name="pipeline_bucket_hint">Toca una cubeta para filtrar</string>
+    <string name="pipeline_schedule_c_title">Proyección Anexo C (FY %1$d)</string>
+
+    <string name="empty_workbench_title">Listo para tu año fiscal 1099</string>
+    <string name="empty_workbench_body">Registra una factura 1099-NEC, un gasto deducible o un viaje en odómetro completamente sin conexión, sin necesidad de cuenta.</string>
+
+    <string name="cta_add_1099">Agregar 1099</string>
+    <string name="cta_add_expense">Agregar gasto</string>
+    <string name="cta_log_trip">Registrar viaje</string>
+    <string name="cta_record_payment">Registrar pago</string>
+    <string name="cta_load_sample">Cargar año de muestra</string>
+    <string name="cta_save_income">Guardar ingreso</string>
+    <string name="cta_save_deduction">Guardar deducción</string>
+    <string name="cta_save_trip">Guardar viaje de millaje</string>
+    <string name="cta_ai_classify">Clasificar texto</string>
+    <string name="cta_ai_photo">Foto de recibo</string>
+    <string name="cta_export_schedule_c_csv">Exportar resumen CSV Anexo C</string>
+    <string name="cta_export_mileage_csv">Exportar CSV de millaje</string>
+    <string name="cta_backup_json">Copia de seguridad JSON</string>
+    <string name="cta_restore_json">Restaurar JSON</string>
+    <string name="cta_export_cpa_pdf">Exportar paquete PDF CPA</string>
+    <string name="cta_unlock_pro">Desbloquear QuarterSet Pro</string>
+    <string name="cta_subscribe">Seleccionar plan</string>
+    <string name="cta_restore_purchases">Restaurar compras</string>
+    <string name="cta_privacy_policy">Política de privacidad</string>
+    <string name="cta_apply_tax_settings">Aplicar perfil fiscal</string>
+    <string name="cta_google_sign_in">Iniciar sesión con Google</string>
+    <string name="cta_sign_out">Cerrar sesión</string>
+    <string name="cta_sync_now">Sincronizar ahora</string>
+    <string name="cta_confirm">Confirmar</string>
+    <string name="cta_cancel">Cancelar</string>
+
+    <string name="metric_gross_1099">Ingreso bruto 1099 y directo</string>
+    <string name="metric_direct_deductions">Gastos directos Anexo C</string>
+    <string name="metric_mileage_deduction">Millaje comercial (%1$s mi)</string>
+    <string name="metric_home_office">Deducción de oficina en casa</string>
+    <string name="metric_net_profit">Beneficio neto Anexo C</string>
+    <string name="metric_se_tax" formatted="false">Impuesto por cuenta propia (15.3%)</string>
+    <string name="metric_qbi_deduction" formatted="false">Deducción QBI (20% Sec. 199A)</string>
+    <string name="metric_federal_state_tax">Impuesto sobre la renta federal y estatal</string>
+    <string name="metric_paid_ytd">Impuestos trimestrales pagados YTD</string>
+
+    <string name="filter_all">Todos</string>
+    <string name="filter_income">Ingresos</string>
+    <string name="filter_deductions">Deducciones</string>
+    <string name="ledger_empty_title">No hay elementos en este filtro</string>
+    <string name="ledger_empty_body">Agrega ingresos 1099 o abre el Inspector de deducciones para registrar un gasto del Anexo C.</string>
+    <string name="ledger_section_income">Ingresos 1099 y directos</string>
+    <string name="ledger_section_deductions">Deducciones Anexo C</string>
+
+    <string name="office_floorplan_title">Relación de plano de oficina en casa</string>
+    <string name="office_method_simplified">Simplificado ($5/sq ft)</string>
+    <string name="office_method_actual" formatted="false">% de gasto real</string>
+    <string name="office_total_sqft_label">Total de casa (sq ft)</string>
+    <string name="office_actual_expenses_label">Gastos anuales casa ($)</string>
+    <string name="office_compare_line">Simplificado %1$s vs Real %2$s</string>
+
+    <string name="mileage_ledger_title">Registro de millaje por odómetro</string>
+    <string name="mileage_summary_line">%1$s mi comerciales · %2$s deducción IRS</string>
+    <string name="preset_client_visit">Visita a cliente</string>
+    <string name="preset_client_visit_chip">+12.4 mi ida y vuelta</string>
+    <string name="preset_supply_run">Compra de suministros</string>
+    <string name="preset_supply_run_chip">+8.5 mi de ida</string>
+
+    <string name="export_free_title">CSV gratuito del IRS y respaldos locales</string>
+    <string name="export_free_subtitle">Saneado para Excel y Sheets sin barreras de pago ni bloqueo de cuenta.</string>
+    <string name="export_pro_pdf_title">Paquete fiscal PDF con marca CPA</string>
+    <string name="export_pro_pdf_body">Genera un resumen claro con el Anexo C, puerto seguro 1040-ES y expediente de millaje para tu CPA.</string>
+    <string name="analytics_yoy_title">Variación fiscal interanual YoY</string>
+    <string name="analytics_yoy_locked_body">Compara ingresos brutos, tasa impositiva efectiva y velocidad de deducción entre años fiscales con QuarterSet Pro.</string>
+    <string name="cloud_sync_title">Copia de seguridad en la nube multidispositivo</string>
+    <string name="cloud_sync_local_note">Modo local prioritario. Inicio de sesión opcional con Google para sincronización segura en la nube.</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_pro_tier">GRATIS</string>
+
+    <string name="sheet_add_income_title">Agregar 1099 / Ingreso directo</string>
+    <string name="sheet_edit_income_title">Editar ingreso</string>
+    <string name="sheet_deduction_inspector_title">Inspector de deducciones Anexo C</string>
+    <string name="sheet_log_trip_title">Registrar viaje por odómetro</string>
+
+    <string name="ai_receipt_prompt_label">Texto de recibo / 1099 Gemini 2.5 Flash</string>
+    <string name="field_client_name">Nombre del cliente o pagador</string>
+    <string name="field_vendor_name">Proveedor o comercio</string>
+    <string name="field_amount_usd">Monto (USD)</string>
+    <string name="field_schedule_c_line">Línea Anexo C del IRS</string>
+    <string name="field_notes">Notas / Memo</string>
+    <string name="field_trip_purpose">Propósito comercial</string>
+    <string name="field_odometer_start">Odómetro inicial (mi)</string>
+    <string name="field_odometer_end">Odómetro final (mi)</string>
+    <string name="field_round_trip">Ida y vuelta (2x Delta)</string>
+    <string name="trip_preview_line">Delta: %1$s mi · Est. deducción: %2$s</string>
+
+    <string name="paywall_title">QuarterSet Pro</string>
+    <string name="paywall_subtitle">Automatiza la captura de recibos del Anexo C, paquetes PDF para CPA y respaldos multidispositivo.</string>
+    <string name="paywall_feat_gemini">Clasificador de fotos de recibos y 1099 con Gemini 2.5 Flash</string>
+    <string name="paywall_feat_pdf">Exportación de paquete fiscal en PDF listo para CPA</string>
+    <string name="paywall_feat_cloud">Copia de seguridad cifrada opcional en la nube multidispositivo</string>
+    <string name="paywall_feat_yoy">Analítica interanual YoY de tasas impositivas y deducciones</string>
+    <string name="plan_monthly_name">Pro mensual</string>
+    <string name="plan_yearly_name">Pro anual (Mejor valor)</string>
+    <string name="plan_lifetime_name">Desbloqueo de por vida</string>
+
+    <string name="settings_title">Perfil fiscal y ajustes de mesa de trabajo</string>
+    <string name="settings_filing_status">Estado civil fiscal IRS</string>
+    <string name="settings_state_rate" formatted="false">% Impuesto estatal</string>
+    <string name="settings_mileage_rate_cents">Millaje (¢/mi)</string>
+    <string name="settings_prior_tax">Impuesto año anterior ($)</string>
+    <string name="settings_prior_agi">AGI año anterior ($)</string>
+    <string name="settings_dynamic_color">Color dinámico Material You</string>
+    <string name="settings_pro_preview">Vista previa Pro sin conexión (QA)</string>
+    <string name="settings_pro_preview_sub">Habilitar funciones Pro localmente para pruebas sin Play Billing</string>
+
+    <string name="dialog_mark_paid_title">Registrar pago de impuestos Q%1$d</string>
+    <string name="dialog_mark_paid_body">Introduce el pago estimado del Formulario 1040-ES depositado (Objetivo de puerto seguro: %1$s).</string>
+
+    <string name="widget_name">Plazo y millaje QuarterSet</string>
+    <string name="widget_description">Apartado trimestral de puerto seguro del IRS y acceso directo para registrar viajes.</string>
+    <string name="widget_safe_harbor_label">Siguiente apartado de puerto seguro</string>
+    <string name="widget_log_trip_cta">Registrar viaje con 1 toque</string>
+    <string name="shortcut_log_trip_short">Registrar viaje</string>
+    <string name="shortcut_log_trip_long">Registrar viaje de millaje por odómetro</string>
+    <string name="shortcut_add_income_short">Agregar 1099</string>
+    <string name="shortcut_add_income_long">Agregar entrada de ingresos 1099</string>
+
+    <string name="cd_tax_bucket_canvas">Gráfico interactivo de cubetas de impuestos trimestrales de puerto seguro</string>
+    <string name="cd_floor_plan_canvas">Diagrama de proporción de metros cuadrados de oficina en casa</string>
+    <string name="cd_yoy_variance_chart">Gráfico comparativo de ingresos frente a impuestos interanuales</string>
+    <string name="cd_pro_upgrade">Actualizar a QuarterSet Pro</string>
+    <string name="cd_open_settings">Abrir ajustes de perfil fiscal</string>
+    <string name="cd_delete_entry">Eliminar entrada</string>
+    <string name="cd_ai_classified">Clasificado por IA Gemini</string>
+</resources>

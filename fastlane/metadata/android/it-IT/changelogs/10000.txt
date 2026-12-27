@@ -1,0 +1,1 @@
+Rilascio iniziale di QuarterSet v1.0.0: calcolatore tasse trimestrali 1099 safe-harbor offline, ispettore deduzioni Quadro C, cursore planimetria ufficio domestico, registro chilometrico, widget Glance e classificatore Pro Gemini + export PDF commercialista.

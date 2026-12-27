@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuarterSet</string>
+    <string name="nav_pipeline">パイプライン</string>
+    <string name="nav_ledger">元帳</string>
+    <string name="nav_office_miles">オフィスと走行距離</string>
+    <string name="nav_cpa_packet">CPAパケット</string>
+
+    <string name="pipeline_set_aside_label">Q%1$d 安全港留保額</string>
+    <string name="pipeline_due_badge">Q%1$d 期限 %2$d/%3$d (あと%4$d日)</string>
+    <string name="pipeline_effective_rate_line" formatted="false">実効税率 %1$s%% · 推定年間 %2$s · ハーバー %3$d%%</string>
+    <string name="pipeline_bucket_title">四半期安全港バケツ</string>
+    <string name="pipeline_bucket_hint">バケツをタップして絞り込み</string>
+    <string name="pipeline_schedule_c_title">スケジュールC予測 (FY %1$d)</string>
+
+    <string name="empty_workbench_title">1099税務年度の準備完了</string>
+    <string name="empty_workbench_body">1099-NEC請求書、控除対象経費、またはオドメーターのトリップを完全オフラインで記録—アカウント不要。</string>
+
+    <string name="cta_add_1099">1099を追加</string>
+    <string name="cta_add_expense">経費を追加</string>
+    <string name="cta_log_trip">トリップを記録</string>
+    <string name="cta_record_payment">支払済みを記録</string>
+    <string name="cta_load_sample">サンプル年を読み込む</string>
+    <string name="cta_save_income">収入項目を保存</string>
+    <string name="cta_save_deduction">控除を保存</string>
+    <string name="cta_save_trip">走行距離トリップを保存</string>
+    <string name="cta_ai_classify">テキストを分類</string>
+    <string name="cta_ai_photo">領収書写真</string>
+    <string name="cta_export_schedule_c_csv">スケジュールC集計CSVのエクスポート</string>
+    <string name="cta_export_mileage_csv">走行距離ログCSVのエクスポート</string>
+    <string name="cta_backup_json">JSONバックアップ</string>
+    <string name="cta_restore_json">JSON復元</string>
+    <string name="cta_export_cpa_pdf">ブランド付きCPA PDFパケットのエクスポート</string>
+    <string name="cta_unlock_pro">QuarterSet Proのアンロック</string>
+    <string name="cta_subscribe">プランを選択</string>
+    <string name="cta_restore_purchases">購入の復元</string>
+    <string name="cta_privacy_policy">プライバシーポリシー</string>
+    <string name="cta_apply_tax_settings">税務プロファイルを適用</string>
+    <string name="cta_google_sign_in">Googleサインイン</string>
+    <string name="cta_sign_out">サインアウト</string>
+    <string name="cta_sync_now">今すぐ同期</string>
+    <string name="cta_confirm">確認</string>
+    <string name="cta_cancel">キャンセル</string>
+
+    <string name="metric_gross_1099">総1099 &amp; 直接収入</string>
+    <string name="metric_direct_deductions">スケジュールC直接経費</string>
+    <string name="metric_mileage_deduction">事業用走行距離 (%1$s マイル)</string>
+    <string name="metric_home_office">ホームオフィス控除</string>
+    <string name="metric_net_profit">スケジュールC純利益</string>
+    <string name="metric_se_tax" formatted="false">自営業税 (15.3%)</string>
+    <string name="metric_qbi_deduction" formatted="false">QBI控除 (20% 第199A条)</string>
+    <string name="metric_federal_state_tax">連邦および州所得税</string>
+    <string name="metric_paid_ytd">年間累計納税額</string>
+
+    <string name="filter_all">すべて</string>
+    <string name="filter_income">収入</string>
+    <string name="filter_deductions">控除</string>
+    <string name="ledger_empty_title">このフィルターに該当する項目はありません</string>
+    <string name="ledger_empty_body">1099収入を追加するか、控除インスペクターを開いてスケジュールC経費を記録してください。</string>
+    <string name="ledger_section_income">1099 &amp; 直接収入</string>
+    <string name="ledger_section_deductions">スケジュールC控除</string>
+
+    <string name="office_floorplan_title">ホームオフィス平面図の比率</string>
+    <string name="office_method_simplified">簡易方式 ($5/平方フィート)</string>
+    <string name="office_method_actual" formatted="false">実費 %</string>
+    <string name="office_total_sqft_label">自宅合計 (平方フィート)</string>
+    <string name="office_actual_expenses_label">年間自宅経費 ($)</string>
+    <string name="office_compare_line">簡易方式 %1$s 対 実費 %2$s</string>
+
+    <string name="mileage_ledger_title">オドメーター差分走行距離ログ</string>
+    <string name="mileage_summary_line">%1$s 事業マイル · %2$s IRS控除</string>
+    <string name="preset_client_visit">クライアント訪問</string>
+    <string name="preset_client_visit_chip">+12.4 マイル 往復</string>
+    <string name="preset_supply_run">オフィス用品の買い出し</string>
+    <string name="preset_supply_run_chip">+8.5 マイル 片道</string>
+
+    <string name="export_free_title">無料IRS CSV &amp; ローカルバックアップ</string>
+    <string name="export_free_subtitle">Excelやスプレッドシートに対応し、ペイウォールやアカウントロックインはありません。</string>
+    <string name="export_pro_pdf_title">ブランド付きCPA PDF税務パケット</string>
+    <string name="export_pro_pdf_body">CPA向けのすっきりとしたスケジュールC、安全港1040-ES、走行距離資料のサマリー dossierを作成します。</string>
+    <string name="analytics_yoy_title">複数年YoY税務差異</string>
+    <string name="analytics_yoy_locked_body">QuarterSet Proで税務年度ごとの総収入、実効税率、控除の伸びを比較。</string>
+    <string name="cloud_sync_title">マルチデバイスクラウドバックアップ</string>
+    <string name="cloud_sync_local_note">オフラインファーストのローカルモード。オプションのGoogleサインインで独立したクラウドストレージに同期。</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_pro_tier">FREE</string>
+
+    <string name="sheet_add_income_title">10 / 直接収入の追加</string>
+    <string name="sheet_edit_income_title">収入項目の編集</string>
+    <string name="sheet_deduction_inspector_title">スケジュールC控除インスペクター</string>
+    <string name="sheet_log_trip_title">オドメータートリップの記録</string>
+
+    <string name="ai_receipt_prompt_label">Gemini 2.5 Flash 領収書 / 1099 テキスト</string>
+    <string name="field_client_name">クライアントまたは支払者名</string>
+    <string name="field_vendor_name">ベンダーまたは事業者</string>
+    <string name="field_amount_usd">金額 (USD)</string>
+    <string name="field_schedule_c_line">IRS スケジュールCの行</string>
+    <string name="field_notes">メモ / 摘要</string>
+    <string name="field_trip_purpose">事業目的</string>
+    <string name="field_odometer_start">開始オドメーター (マイル)</string>
+    <string name="field_odometer_end">終了オドメーター (マイル)</string>
+    <string name="field_round_trip">往復 (差分の2倍)</string>
+    <string name="trip_preview_line">差分: %1$s マイル · 推定控除額: %2$s</string>
+
+    <string name="paywall_title">QuarterSet Pro</string>
+    <string name="paywall_subtitle">スケジュールCの領収書キャプチャ、CPA PDFパケット、マルチデバイスバックアップを自動化。</string>
+    <string name="paywall_feat_gemini">Gemini 2.5 Flash 1099 &amp; 領収書写真分類器</string>
+    <string name="paywall_feat_pdf">ブランド付きCPA対応PDF税務パケットのエクスポート</string>
+    <string name="paywall_feat_cloud">オプションの暗号化マルチデバイスクラウドバックアップ</string>
+    <string name="paywall_feat_yoy">複数年YoY実効税率 &amp; 控除分析</string>
+    <string name="plan_monthly_name">月額Pro</string>
+    <string name="plan_yearly_name">年間Pro (ベストバリュー)</string>
+    <string name="plan_lifetime_name">永続ライセンス</string>
+
+    <string name="settings_title">税務プロファイル &amp; ワークベンチ設定</string>
+    <string name="settings_filing_status">IRS申告ステータス</string>
+    <string name="settings_state_rate" formatted="false">州税率 %</string>
+    <string name="settings_mileage_rate_cents">走行距離 (¢/マイル)</string>
+    <string name="settings_prior_tax">前年税額 ($)</string>
+    <string name="settings_prior_agi">前年調整後総所得 ($)</string>
+    <string name="settings_dynamic_color">Material Youダイナミックカラー</string>
+    <string name="settings_pro_preview">オフラインテストProプレビュー</string>
+    <string name="settings_pro_preview_sub">Play請求なしでローカルのPro機能を有効化してQA</string>
+
+    <string name="dialog_mark_paid_title">Q%1$d 納税記録</string>
+    <string name="dialog_mark_paid_body">納付したフォーム1040-ESの予定納税額を入力してください (安全港目標: %1$s)。</string>
+
+    <string name="widget_name">QuarterSet 期限 &amp; 走行距離</string>
+    <string name="widget_description">四半期IRS安全港留保額と1タップオドメータートリップショートカット。</string>
+    <string name="widget_safe_harbor_label">次の安全港留保額</string>
+    <string name="widget_log_trip_cta">1タップでトリップを記録</string>
+    <string name="shortcut_log_trip_short">トリップ記録</string>
+    <string name="shortcut_log_trip_long">オドメーター走行距離トリップの記録</string>
+    <string name="shortcut_add_income_short">1099追加</string>
+    <string name="shortcut_add_income_long">1099収入項目の追加</string>
+
+    <string name="cd_tax_bucket_canvas">インタラクティブな四半期安全港税金バケツチャート</string>
+    <string name="cd_floor_plan_canvas">ホームオフィス平米数平面図比率図</string>
+    <string name="cd_yoy_variance_chart">複数年の収入対税金比較チャート</string>
+    <string name="cd_pro_upgrade">QuarterSet Proへアップグレード</string>
+    <string name="cd_open_settings">税務プロファイル設定を開く</string>
+    <string name="cd_delete_entry">項目の削除</string>
+    <string name="cd_ai_classified">Gemini AIによる分類</string>
+</resources>

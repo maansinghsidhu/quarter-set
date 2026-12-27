@@ -1,0 +1,15 @@
+QuarterSet is an offline-first 1099 quarterly tax calculator, Schedule C deduction ledger, and zero-battery odometer mileage tracker built for freelancers, consultants, and solo LLC owners.
+
+Unlike bloated bookkeeping apps that drain your battery with background GPS or lock historical records behind sudden renewal hikes, QuarterSet keeps your core tax workbench 100% local and available anytime.
+
+FREE OFFLINE WORKBENCH:
+• Quarterly Safe-Harbor Tax Buckets: Visualize Q1–Q4 Form 1040-ES targets, SE 15.3% tax (92.35% base + half-SE adjustment), 20% QBI deduction, and 100%/110% prior-year safe-harbor rules.
+• Home-Office Floor-Plan Slider: Visually compare IRS Simplified ($5/sq ft up to $1,500) vs Actual Expense % deductions in real time.
+• Zero-Battery Odometer Mileage Log: Record start/end odometer deltas with round-trip toggles and instant $0.70/mi IRS deduction math.
+• IRS Schedule C & Mileage CSV Exports: Formula-sanitized CSVs and local JSON backups ready for spreadsheets or your CPA.
+• Glance Home Widget & App Shortcuts: Check your next IRS deadline and log a trip in one tap.
+
+QUARTERSET PRO (OPTIONAL UPGRADE):
+• Gemini 2.5 Flash Receipt & 1099 Classifier: Parse receipt text or photos into Schedule C lines with deductible ratio notes.
+• Branded CPA PDF Tax Packet: Export a clean summary dossier for tax time.
+• Multi-Device Cloud Backup & YoY Variance Analytics: Optional tenant-isolated Google Sign-In sync and multi-year effective rate tracking.
