@@ -181,11 +181,13 @@ class QuarterSetViewModel(
     private val toolingHandler = ExportAndAiHandler(
         app = application,
         deps = deps,
-        onShowPaywall = { navState.update { it.copy(showPaywall = true) } },
-        onAiState = { updating -> aiState.update(updating) },
-        onEmitEvent = { event -> mutableEvents.emit(event) },
-        currentUiState = { uiState.value },
-        syncWidgetSnapshot = { odo -> ledgerHandler.syncWidgetSnapshot(odo) },
+        hooks = HandlerHooks(
+            onShowPaywall = { navState.update { it.copy(showPaywall = true) } },
+            onAiState = { updating -> aiState.update(updating) },
+            onEmitEvent = { event -> mutableEvents.emit(event) },
+            currentUiState = { uiState.value },
+            syncWidgetSnapshot = { odo -> ledgerHandler.syncWidgetSnapshot(odo) },
+        ),
     )
 
     private val dataBundleFlow = combine(
@@ -205,7 +207,10 @@ class QuarterSetViewModel(
         deps.cloudSyncRepo.state,
         combine(navState, aiState) { n, a -> n to a },
     ) { slice, payments, entitlement, cloud, (nav, ai) ->
-        WorkbenchStateBuilder.build(slice, payments, entitlement, cloud, nav, ai)
+        WorkbenchStateBuilder.build(
+            slice = slice,
+            runtime = RuntimeStateSlice(payments, entitlement, cloud, nav, ai),
+        )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000L),
@@ -285,40 +290,44 @@ private data class LedgerDataSlice(
     val trips: List<MileageTrip>,
 )
 
+private data class RuntimeStateSlice(
+    val payments: List<QuarterPaymentRecord>,
+    val entitlement: EntitlementState,
+    val cloud: CloudSyncState,
+    val nav: NavControls,
+    val ai: AiProgress,
+)
+
 private object WorkbenchStateBuilder {
     fun build(
         slice: LedgerDataSlice,
-        payments: List<QuarterPaymentRecord>,
-        entitlement: EntitlementState,
-        cloud: CloudSyncState,
-        nav: NavControls,
-        ai: AiProgress,
+        runtime: RuntimeStateSlice,
     ): QuarterSetUiState {
         val year = slice.prefs.activeTaxYear
         val activeConfig = slice.configs.firstOrNull { it.taxYear == year } ?: TaxYearConfig(taxYear = year)
-        val inputs = TaxLedgerInputs(slice.incomes, slice.deductions, slice.trips, payments)
+        val inputs = TaxLedgerInputs(slice.incomes, slice.deductions, slice.trips, runtime.payments)
         val summary = TaxEngine.calculate(activeConfig, inputs)
-        val qNum = nav.quarterFilter.quarterNumber
+        val qNum = runtime.nav.quarterFilter.quarterNumber
         return QuarterSetUiState(
             isLoading = false,
-            destination = nav.destination,
+            destination = runtime.nav.destination,
             activeTaxYear = year,
-            quarterFilter = nav.quarterFilter,
-            ledgerTypeFilter = nav.ledgerTypeFilter,
+            quarterFilter = runtime.nav.quarterFilter,
+            ledgerTypeFilter = runtime.nav.ledgerTypeFilter,
             config = activeConfig,
             summary = summary,
             yearIncomes = slice.incomes.filter { it.taxYear == year && (qNum == null || it.quarter == qNum) },
             yearDeductions = slice.deductions.filter { it.taxYear == year && (qNum == null || it.quarter == qNum) },
             yearTrips = slice.trips.filter { it.taxYear == year && (qNum == null || it.quarter == qNum) },
-            yearPayments = payments.filter { it.taxYear == year },
+            yearPayments = runtime.payments.filter { it.taxYear == year },
             yearlyComparison = TaxEngine.computeYearlyComparison(slice.configs, inputs),
-            entitlement = entitlement,
-            cloudSync = cloud,
+            entitlement = runtime.entitlement,
+            cloudSync = runtime.cloud,
             useDynamicColor = slice.prefs.useDynamicColor,
-            isAiClassifying = ai.isClassifying,
-            lastAiSuggestion = ai.lastResult,
-            showPaywallSheet = nav.showPaywall,
-            showSettingsSheet = nav.showSettings,
+            isAiClassifying = runtime.ai.isClassifying,
+            lastAiSuggestion = runtime.ai.lastResult,
+            showPaywallSheet = runtime.nav.showPaywall,
+            showSettingsSheet = runtime.nav.showSettings,
         )
     }
 }
@@ -455,14 +464,18 @@ private class LedgerWriteHandler(
     }
 }
 
+private class HandlerHooks(
+    val onShowPaywall: () -> Unit,
+    val onAiState: ((AiProgress) -> AiProgress) -> Unit,
+    val onEmitEvent: suspend (UiEvent) -> Unit,
+    val currentUiState: () -> QuarterSetUiState,
+    val syncWidgetSnapshot: suspend (Long?) -> Unit,
+)
+
 private class ExportAndAiHandler(
     private val app: Application,
     private val deps: QuarterSetDependencies,
-    private val onShowPaywall: () -> Unit,
-    private val onAiState: ((AiProgress) -> AiProgress) -> Unit,
-    private val onEmitEvent: suspend (UiEvent) -> Unit,
-    private val currentUiState: () -> QuarterSetUiState,
-    private val syncWidgetSnapshot: suspend (Long?) -> Unit,
+    private val hooks: HandlerHooks,
 ) {
     suspend fun handle(action: WorkbenchAction) {
         when (action) {
@@ -475,7 +488,7 @@ private class ExportAndAiHandler(
             is WorkbenchAction.ImportJsonBackup -> importJsonBackup(action.uri)
             is WorkbenchAction.SignOutCloud -> {
                 deps.cloudSyncRepo.signOut()
-                onEmitEvent(UiEvent.ShowMessage("Signed out of cloud sync"))
+                hooks.onEmitEvent(UiEvent.ShowMessage("Signed out of cloud sync"))
             }
             is WorkbenchAction.SyncCloudNow -> syncCloudNow()
             is WorkbenchAction.LoadSampleData -> loadSampleQuarterData()
@@ -484,18 +497,18 @@ private class ExportAndAiHandler(
     }
 
     private suspend fun classifyReceipt(rawText: String, imageUri: Uri?) {
-        if (!currentUiState().entitlement.isPro) {
-            onShowPaywall()
+        if (!hooks.currentUiState().entitlement.isPro) {
+            hooks.onShowPaywall()
             return
         }
-        onAiState { it.copy(isClassifying = true) }
+        hooks.onAiState { it.copy(isClassifying = true) }
         val bitmap = imageUri?.let { decodeBitmapSafely(it) }
         val result = deps.classifier.classifyReceipt(rawText, bitmap)
-        onAiState { it.copy(isClassifying = false, lastResult = result) }
+        hooks.onAiState { it.copy(isClassifying = false, lastResult = result) }
     }
 
     private suspend fun exportCsv(isMileage: Boolean) {
-        val state = currentUiState()
+        val state = hooks.currentUiState()
         val content = if (isMileage) {
             ExportFormatter.buildMileageCsv(state.activeTaxYear, state.config.mileageRateCentsPerMile, state.yearTrips)
         } else {
@@ -507,13 +520,13 @@ private class ExportAndAiHandler(
             "QuarterSet_ScheduleC_FY${state.activeTaxYear}.csv"
         }
         val file = PdfTaxPacketGenerator.writeExportFile(app, name, content)
-        onEmitEvent(UiEvent.ShareExportFile(file, "text/csv", name))
+        hooks.onEmitEvent(UiEvent.ShareExportFile(file, "text/csv", name))
     }
 
     private suspend fun exportCpaPdf() {
-        val state = currentUiState()
+        val state = hooks.currentUiState()
         if (!state.entitlement.isPro) {
-            onShowPaywall()
+            hooks.onShowPaywall()
             return
         }
         val file = PdfTaxPacketGenerator.generateCpaPdfPacket(
@@ -522,13 +535,13 @@ private class ExportAndAiHandler(
             state.yearIncomes,
             state.yearDeductions,
         )
-        onEmitEvent(UiEvent.ShareExportFile(file, "application/pdf", "CPA Tax Packet PDF"))
+        hooks.onEmitEvent(UiEvent.ShareExportFile(file, "application/pdf", "CPA Tax Packet PDF"))
     }
 
     private suspend fun exportJsonBackup() {
         val json = ExportFormatter.encodeBackupJson(deps.ledgerRepo.exportBackupPayload())
         val file = PdfTaxPacketGenerator.writeExportFile(app, "QuarterSet_Backup.json", json)
-        onEmitEvent(UiEvent.ShareExportFile(file, "application/json", "QuarterSet JSON Backup"))
+        hooks.onEmitEvent(UiEvent.ShareExportFile(file, "application/json", "QuarterSet JSON Backup"))
     }
 
     private suspend fun importJsonBackup(uri: Uri) {
@@ -544,26 +557,26 @@ private class ExportAndAiHandler(
         bytesResult.mapCatching { ExportFormatter.decodeBackupJson(it).getOrThrow() }
             .onSuccess { payload ->
                 deps.ledgerRepo.importBackupPayload(payload)
-                syncWidgetSnapshot(null)
-                onEmitEvent(UiEvent.ShowMessage("Imported backup (${payload.incomeEntries.size} income)"))
+                hooks.syncWidgetSnapshot(null)
+                hooks.onEmitEvent(UiEvent.ShowMessage("Imported backup (${payload.incomeEntries.size} income)"))
             }
             .onFailure { err ->
-                onEmitEvent(UiEvent.ShowMessage(err.message ?: "Import failed"))
+                hooks.onEmitEvent(UiEvent.ShowMessage(err.message ?: "Import failed"))
             }
     }
 
     private suspend fun syncCloudNow() {
-        if (!currentUiState().entitlement.isPro) {
-            onShowPaywall()
+        if (!hooks.currentUiState().entitlement.isPro) {
+            hooks.onShowPaywall()
             return
         }
         deps.cloudSyncRepo.syncNow()
-            .onSuccess { count -> onEmitEvent(UiEvent.ShowMessage("Synced $count records")) }
-            .onFailure { err -> onEmitEvent(UiEvent.ShowMessage(err.message ?: "Sync failed")) }
+            .onSuccess { count -> hooks.onEmitEvent(UiEvent.ShowMessage("Synced $count records")) }
+            .onFailure { err -> hooks.onEmitEvent(UiEvent.ShowMessage(err.message ?: "Sync failed")) }
     }
 
     private suspend fun loadSampleQuarterData() {
-        val year = currentUiState().activeTaxYear
+        val year = hooks.currentUiState().activeTaxYear
         val today = LocalDate.now().toEpochDay()
         deps.ledgerRepo.apply(
             LedgerMutation.SaveConfig(
@@ -652,7 +665,7 @@ private class ExportAndAiHandler(
                 ),
             ),
         )
-        syncWidgetSnapshot(42_485L)
+        hooks.syncWidgetSnapshot(42_485L)
     }
 
     private suspend fun decodeBitmapSafely(uri: Uri): Bitmap? = withContext(Dispatchers.IO) {
