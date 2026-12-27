@@ -1,0 +1,15 @@
+QuarterSet è un calcolatore di tasse trimestrali 1099 offline-first, registro deduzioni Quadro C e tracciatore chilometrico a zero consumo di batteria per freelance, consulenti e ditte individuali.
+
+A differenza delle app di contabilità gonfie che scaricano la batteria con il GPS in background o bloccano i record storici dietro rincari improvvisi, QuarterSet mantiene il tuo workbench fiscale al 100% locale e disponibile ovunque.
+
+WORKBENCH LOCALE GRATUITO:
+• Secchi Fiscali Safe-Harbor Trimestrali: Visualizza obiettivi Q1–Q4 Modulo 1040-ES, tasse SE 15,3% (base 92,35% + rettifica metà-SE), deduzione QBI 20% e regole safe-harbor anno precedente 100%/110%.
+• Cursore Planimetria Ufficio Domestico: Confronta visivamente IRS Semplificato ($5/sq ft fino a $1.500) vs % spese effettive in tempo reale.
+• Registro Chilometrico a Zero Batteria: Registra delta contachilometri inizio/fine con toggle andata e ritorno e calcolo deduzione IRS istantaneo ($0.70/mi).
+• Esportazioni CSV IRS Quadro C & Chilometraggio: CSV igienizzati per fogli di calcolo e backup JSON locali pronti per il tuo commercialista.
+• Widget Glance e Scorciatoie App: Controlla la prossima scadenza IRS e registra un viaggio in un sol tap.
+
+QUARTERSET PRO (AGGIORNAMENTO OPZIONALE):
+• Classificatore Ricevute & 1099 Gemini 2.5 Flash: Analizza testo o foto di ricevute nelle righe del Quadro C con note di deducibilità.
+• Pacchetto Fiscale PDF per Commercialista: Esporta un dossier di riepilogo pulito per il periodo delle tasse.
+• Backup Cloud Multi-Dispositivo & Analisi YoY: Sincronizzazione Google opzionale isolata per tenant e tracciamento aliquota effettiva pluriennale.

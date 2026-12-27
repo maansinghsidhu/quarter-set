@@ -1,0 +1,1 @@
+Erstveröffentlichung von QuarterSet v1.0.0: Offline 1099 Quartalsteuer-Safe-Harbor Rechner, Anlage-C-Abzugsinspektor, Home-Office-Grundriss-Schieberegler, Kilometer-Fahrtenbuch, Glance-Widget sowie Pro Gemini Belegklassifizierer + StB-PDF-Export.

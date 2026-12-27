@@ -1,0 +1,13 @@
+QuarterSet es una mesa de trabajo fiscal fuera de línea diseñada para contratistas 1099, freelancers y propietarios de LLC unipersonales. Desarrollado con Kotlin, Jetpack Compose y Material 3, calcula automáticamente el beneficio neto del Anexo C del IRS, el impuesto de autoempleo del 15.3%, la deducción QBI del 20%, y los pagos trimestrales de puerto seguro (safe-harbor) 1040-ES, sin muros de inicio de sesión ni consumo de batería por GPS en segundo plano.
+
+CARACTERÍSTICAS PRINCIPALES (GRATIS):
+• Cubetas de puerto seguro trimestrales: Visualiza las metas del Formulario 1040-ES para Q1–Q4, impuestos SE y reglas de puerto seguro del año anterior.
+• Deslizador de plano de oficina en casa: Compara la deducción simplificada ($5/sq ft) frente a gastos reales en tiempo real.
+• Registro de millaje por odómetro: Guarda deltas de odómetro y cálculo automático de deducción del IRS ($0.70/mi).
+• Exportaciones CSV y JSON: Informes limpios listos para hojas de cálculo o tu contador.
+• Widget de Glance y accesos directos: Consulta plazos y registra viajes con un solo toque.
+
+QUARTERSET PRO (ACTUALIZACIÓN OPCIONAL):
+• Clasificador IA Gemini 2.5 Flash: Procesa recibos y formularios 1099 en líneas del Anexo C al instante.
+• Paquete fiscal PDF para CPA: Exporta un dossier profesional para la temporada de impuestos.
+• Respaldo en la nube y analítica interanual YoY: Sincronización segura opcional y seguimiento pluriannual de tasas.

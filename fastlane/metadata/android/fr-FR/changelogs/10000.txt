@@ -1,0 +1,1 @@
+Version initiale de QuarterSet v1.0.0 : calculateur d'impôts trimestriels 1099, inspecteur de déductions Annexe C, journal de kilométrage, widget Glance et classificateur Pro Gemini.

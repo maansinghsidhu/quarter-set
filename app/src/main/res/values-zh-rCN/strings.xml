@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuarterSet</string>
+    <string name="nav_pipeline">流水线</string>
+    <string name="nav_ledger">账本</string>
+    <string name="nav_office_miles">办公与里程</string>
+    <string name="nav_cpa_packet">CPA 资料包</string>
+
+    <string name="pipeline_set_aside_label">Q%1$d 安全港预留金</string>
+    <string name="pipeline_due_badge">Q%1$d 截止 %2$d/%3$d (剩 %4$d 天)</string>
+    <string name="pipeline_effective_rate_line" formatted="false">实际税率 %1$s%% · 预计全年 %2$s · 安全港 %3$d%%</string>
+    <string name="pipeline_bucket_title">季度安全港税收存钱罐</string>
+    <string name="pipeline_bucket_hint">点击存钱罐进行筛选</string>
+    <string name="pipeline_schedule_c_title">附表 C 预测 (FY %1$d)</string>
+
+    <string name="empty_workbench_title">已为 1099 纳税年度做好准备</string>
+    <string name="empty_workbench_body">完全离线记录 1099-NEC 收入、可抵扣费用或里程行程，无需注册账户。</string>
+
+    <string name="cta_add_1099">添加 1099</string>
+    <string name="cta_add_expense">添加费用</string>
+    <string name="cta_log_trip">记录行程</string>
+    <string name="cta_record_payment">记录已付税款</string>
+    <string name="cta_load_sample">加载示例年份</string>
+    <string name="cta_save_income">保存收入条目</string>
+    <string name="cta_save_deduction">保存抵扣项</string>
+    <string name="cta_save_trip">保存里程行程</string>
+    <string name="cta_ai_classify">智能分类文本</string>
+    <string name="cta_ai_photo">收据照片</string>
+    <string name="cta_export_schedule_c_csv">导出附表 C 汇总 CSV</string>
+    <string name="cta_export_mileage_csv">导出里程日志 CSV</string>
+    <string name="cta_backup_json">备份 JSON</string>
+    <string name="cta_restore_json">恢复 JSON</string>
+    <string name="cta_export_cpa_pdf">导出带品牌的 CPA PDF 资料包</string>
+    <string name="cta_unlock_pro">解锁 QuarterSet Pro</string>
+    <string name="cta_subscribe">选择方案</string>
+    <string name="cta_restore_purchases">恢复购买</string>
+    <string name="cta_privacy_policy">隐私政策</string>
+    <string name="cta_apply_tax_settings">应用税务配置</string>
+    <string name="cta_google_sign_in">使用 Google 登录</string>
+    <string name="cta_sign_out">退出登录</string>
+    <string name="cta_sync_now">立即同步</string>
+    <string name="cta_confirm">确认</string>
+    <string name="cta_cancel">取消</string>
+
+    <string name="metric_gross_1099">1099 总收入与直接收入</string>
+    <string name="metric_direct_deductions">附表 C 直接费用</string>
+    <string name="metric_mileage_deduction">商务里程 (%1$s 英里)</string>
+    <string name="metric_home_office">家庭办公室抵扣</string>
+    <string name="metric_net_profit">附表 C 净利润</string>
+    <string name="metric_se_tax" formatted="false">自雇税 (15.3%)</string>
+    <string name="metric_qbi_deduction" formatted="false">QBI 业务收入扣除 (20% 第 199A 条)</string>
+    <string name="metric_federal_state_tax">联邦与州所得税</string>
+    <string name="metric_paid_ytd">本年已缴季度税</string>
+
+    <string name="filter_all">全部</string>
+    <string name="filter_income">收入</string>
+    <string name="filter_deductions">抵扣</string>
+    <string name="ledger_empty_title">当前筛选条件下暂无账目</string>
+    <string name="ledger_empty_body">请添加 1099 收入或打开抵扣检查器以记录附表 C 费用。</string>
+    <string name="ledger_section_income">1099 与直接收入</string>
+    <string name="ledger_section_deductions">附表 C 抵扣项目</string>
+
+    <string name="office_floorplan_title">家庭办公室平面图比例</string>
+    <string name="office_method_simplified">简化法 ($5/平方英尺)</string>
+    <string name="office_method_actual" formatted="false">实际费用占比 %</string>
+    <string name="office_total_sqft_label">住宅总面积 (平方英尺)</string>
+    <string name="office_actual_expenses_label">年度住宅总支出 ($)</string>
+    <string name="office_compare_line">简化法 %1$s 对比实际法 %2$s</string>
+
+    <string name="mileage_ledger_title">里程表差值行程日志</string>
+    <string name="mileage_summary_line">%1$s 商务英里 · %2$s IRS 抵扣</string>
+    <string name="preset_client_visit">拜访客户现场</string>
+    <string name="preset_client_visit_chip">+12.4 英里 往返</string>
+    <string name="preset_supply_run">采购办公用品</string>
+    <string name="preset_supply_run_chip">+8.5 英里 单程</string>
+
+    <string name="export_free_title">免费 IRS CSV 与本地备份</string>
+    <string name="export_free_subtitle">适配 Excel 与表格软件，零付费墙，绝不锁定用户数据。</string>
+    <string name="export_pro_pdf_title">品牌定制 CPA PDF 税务资料包</string>
+    <string name="export_pro_pdf_body">为您的 CPA 生成整洁规范的附表 C、安全港 1040-ES 及里程明细档案包。</string>
+    <string name="analytics_yoy_title">多年度同比税务差异分析</string>
+    <string name="analytics_yoy_locked_body">通过 QuarterSet Pro 跨年度对比总收入、实际税率与抵扣增长趋势。</string>
+    <string name="cloud_sync_title">多设备云端备份</string>
+    <string name="cloud_sync_local_note">离线优先本地模式。可选 Google 登录同步至隔离的云端存储空间。</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_pro_tier">FREE</string>
+
+    <string name="sheet_add_income_title">添加 1099 / 直接收入</string>
+    <string name="sheet_edit_income_title">编辑收入条目</string>
+    <string name="sheet_deduction_inspector_title">附表 C 抵扣检查器</string>
+    <string name="sheet_log_trip_title">记录里程表行程</string>
+
+    <string name="ai_receipt_prompt_label">Gemini 2.5 Flash 收据与 1099 文本解析</string>
+    <string name="field_client_name">客户或付款方名称</string>
+    <string name="field_vendor_name">供应商或商户名称</string>
+    <string name="field_amount_usd">金额 (USD)</string>
+    <string name="field_schedule_c_line">IRS 附表 C 行号</string>
+    <string name="field_notes">备注 / 摘要</string>
+    <string name="field_trip_purpose">商务目的</string>
+    <string name="field_odometer_start">起始里程表 (英里)</string>
+    <string name="field_odometer_end">结束里程表 (英里)</string>
+    <string name="field_round_trip">往返行程 (差值 2 倍)</string>
+    <string name="trip_preview_line">行程差值: %1$s 英里 · 预计抵扣: %2$s</string>
+
+    <string name="paywall_title">QuarterSet Pro</string>
+    <string name="paywall_subtitle">自动化附表 C 收据识别、CPA PDF 资料包导出与多设备云端备份。</string>
+    <string name="paywall_feat_gemini">Gemini 2.5 Flash 1099 与收据照片智能分类</string>
+    <string name="paywall_feat_pdf">专业级 CPA 认证 PDF 税务包导出</string>
+    <string name="paywall_feat_cloud">可选加密多设备云端备份</string>
+    <string name="paywall_feat_yoy">多年度同比实际税率与抵扣分析</string>
+    <string name="plan_monthly_name">月度 Pro 版</string>
+    <string name="plan_yearly_name">年度 Pro 版 (超值推荐)</string>
+    <string name="plan_lifetime_name">永久买断版</string>
+
+    <string name="settings_title">税务配置与工作台设置</string>
+    <string name="settings_filing_status">IRS 报税身份状态</string>
+    <string name="settings_state_rate" formatted="false">州税率 %</string>
+    <string name="settings_mileage_rate_cents">里程补贴 (¢/英里)</string>
+    <string name="settings_prior_tax">去年纳税额 ($)</string>
+    <string name="settings_prior_agi">去年调整后总收入 ($)</string>
+    <string name="settings_dynamic_color">Material You 动态取色</string>
+    <string name="settings_pro_preview">离线测试 Pro 预览</string>
+    <string name="settings_pro_preview_sub">无需 Google Play 计费即可在本地启用 Pro 功能进行测试</string>
+
+    <string name="dialog_mark_paid_title">记录 Q%1$d 税款缴纳</string>
+    <string name="dialog_mark_paid_body">请输入已向 IRS 缴纳的 1040-ES 预估税金额 (安全港目标: %1$s)。</string>
+
+    <string name="widget_name">QuarterSet 截止日期与里程</string>
+    <string name="widget_description">季度 IRS 安全港预留金与一键里程记录快捷方式。</string>
+    <string name="widget_safe_harbor_label">下一期安全港预留金</string>
+    <string name="widget_log_trip_cta">一键记录行程</string>
+    <string name="shortcut_log_trip_short">记录行程</string>
+    <string name="shortcut_log_trip_long">记录里程表商务行程</string>
+    <string name="shortcut_add_income_short">添加 1099</string>
+    <string name="shortcut_add_income_long">添加 1099 收入条目</string>
+
+    <string name="cd_tax_bucket_canvas">交互式季度安全港税收存钱罐图表</string>
+    <string name="cd_floor_plan_canvas">家庭办公室面积比例平面图表</string>
+    <string name="cd_yoy_variance_chart">多年度收入与税负对比图表</string>
+    <string name="cd_pro_upgrade">升级至 QuarterSet Pro</string>
+    <string name="cd_open_settings">打开税务档案设置</string>
+    <string name="cd_delete_entry">删除条目</string>
+    <string name="cd_ai_classified">由 Gemini AI 智能分类</string>
+</resources>

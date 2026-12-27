@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuarterSet</string>
+    <string name="nav_pipeline">Pipeline</string>
+    <string name="nav_ledger">Buku Besar</string>
+    <string name="nav_office_miles">Kantor &amp; Mil</string>
+    <string name="nav_cpa_packet">Paket CPA</string>
+
+    <string name="pipeline_set_aside_label">Penyisihan Safe-Harbor Q%1$d</string>
+    <string name="pipeline_due_badge">Q%1$d Jatuh Tempo %2$d/%3$d (%4$dd)</string>
+    <string name="pipeline_effective_rate_line" formatted="false">Tarif Efektif %1$s%% · Estimasi Tahunan %2$s · %3$d%% Harbor</string>
+    <string name="pipeline_bucket_title">Bucket Safe-Harbor Per Triwulan</string>
+    <string name="pipeline_bucket_hint">Ketuk bucket untuk memfilter</string>
+    <string name="pipeline_schedule_c_title">Proyeksi Schedule C (Tahun Fiskal %1$d)</string>
+
+    <string name="empty_workbench_title">Siap untuk tahun pajak 1099 Anda</string>
+    <string name="empty_workbench_body">Catat faktur 1099-NEC, pengeluaran yang dapat dikurangkan, atau perjalanan odometer sepenuhnya secara offline—tanpa akun.</string>
+
+    <string name="cta_add_1099">Tambah 1099</string>
+    <string name="cta_add_expense">Tambah Pengeluaran</string>
+    <string name="cta_log_trip">Catat Perjalanan</string>
+    <string name="cta_record_payment">Catat Dibayar</string>
+    <string name="cta_load_sample">Muat Tahun Sampel</string>
+    <string name="cta_save_income">Simpan Entri Pendapatan</string>
+    <string name="cta_save_deduction">Simpan Pengurangan</string>
+    <string name="cta_save_trip">Simpan Perjalanan Mil</string>
+    <string name="cta_ai_classify">Klasifikasikan Teks</string>
+    <string name="cta_ai_photo">Foto Struk</string>
+    <string name="cta_export_schedule_c_csv">Ekspor CSV Ringkasan Schedule C</string>
+    <string name="cta_export_mileage_csv">Ekspor CSV Log Mil</string>
+    <string name="cta_backup_json">Cadangan JSON</string>
+    <string name="cta_restore_json">Pulihkan JSON</string>
+    <string name="cta_export_cpa_pdf">Ekspor Paket PDF CPA Bermerek</string>
+    <string name="cta_unlock_pro">Buka Kunci QuarterSet Pro</string>
+    <string name="cta_subscribe">Pilih Paket</string>
+    <string name="cta_restore_purchases">Pulihkan Pembelian</string>
+    <string name="cta_privacy_policy">Kebijakan Privasi</string>
+    <string name="cta_apply_tax_settings">Terapkan Profil Pajak</string>
+    <string name="cta_google_sign_in">Masuk dengan Google</string>
+    <string name="cta_sign_out">Keluar</string>
+    <string name="cta_sync_now">Sinkronkan Sekarang</string>
+    <string name="cta_confirm">Konfirmasi</string>
+    <string name="cta_cancel">Batal</string>
+
+    <string name="metric_gross_1099">Pendapatan Bruto 1099 &amp; Langsung</string>
+    <string name="metric_direct_deductions">Pengeluaran Langsung Schedule C</string>
+    <string name="metric_mileage_deduction">Mil Bisnis (%1$s mi)</string>
+    <string name="metric_home_office">Pengurangan Kantor Rumah</string>
+    <string name="metric_net_profit">Laba Bersih Schedule C</string>
+    <string name="metric_se_tax" formatted="false">Pajak Wirausaha (15,3%)</string>
+    <string name="metric_qbi_deduction" formatted="false">Pengurangan QBI (20% Bag. 199A)</string>
+    <string name="metric_federal_state_tax">Pajak Penghasilan Federal &amp; Negara Bagian</string>
+    <string name="metric_paid_ytd">Pajak Triwulanan Dibayar YTD</string>
+
+    <string name="filter_all">Semua</string>
+    <string name="filter_income">Pendapatan</string>
+    <string name="filter_deductions">Pengurangan</string>
+    <string name="ledger_empty_title">Tidak ada item buku besar dalam filter ini</string>
+    <string name="ledger_empty_body">Tambahkan pendapatan 1099 atau buka Inspektur Pengurangan untuk mencatat pengeluaran Schedule C.</string>
+    <string name="ledger_section_income">1099 &amp; Pendapatan Langsung</string>
+    <string name="ledger_section_deductions">Pengurangan Schedule C</string>
+
+    <string name="office_floorplan_title">Rasio Denah Kantor Rumah</string>
+    <string name="office_method_simplified">Disederhanakan ($5/sq ft)</string>
+    <string name="office_method_actual" formatted="false">% Pengeluaran Aktual</string>
+    <string name="office_total_sqft_label">Total Rumah (sq ft)</string>
+    <string name="office_actual_expenses_label">Pengeluaran Rumah Tahunan ($)</string>
+    <string name="office_compare_line">Disederhanakan %1$s vs Aktual %2$s</string>
+
+    <string name="mileage_ledger_title">Log Mil Delta Odometer</string>
+    <string name="mileage_summary_line">%1$s mi bisnis · %2$s pengurangan IRS</string>
+    <string name="preset_client_visit">Kunjungan Situs Klien</string>
+    <string name="preset_client_visit_chip">+12,4 mi Pulang-Pergi</string>
+    <string name="preset_supply_run">Pengambilan Perlengkapan Kantor</string>
+    <string name="preset_supply_run_chip">+8,5 mi Sekali Jalan</string>
+
+    <string name="export_free_title">CSV IRS Gratis &amp; Cadangan Lokal</string>
+    <string name="export_free_subtitle">Dibersihkan untuk Excel dan Sheets tanpa paywall atau penguncian akun.</string>
+    <string name="export_pro_pdf_title">Paket Pajak PDF CPA Bermerek</string>
+    <string name="export_pro_pdf_body">Hasilkan ringkasan Schedule C, Safe-Harbor 1040-ES, dan dokumen mil yang rapi untuk CPA Anda.</string>
+    <string name="analytics_yoy_title">Varian Pajak YoY Multi-Tahun</string>
+    <string name="analytics_yoy_locked_body">Bandingkan penerimaan bruto, tarif pajak efektif, dan kecepatan pengurangan antar tahun pajak dengan QuarterSet Pro.</string>
+    <string name="cloud_sync_title">Cadangan Cloud Multi-Perangkat</string>
+    <string name="cloud_sync_local_note">Mode lokal offline-first. Masuk Google opsional disinkronkan ke penyimpanan cloud terisolasi.</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_pro_tier">BEBAS</string>
+
+    <string name="sheet_add_income_title">Tambah 1099 / Pendapatan Langsung</string>
+    <string name="sheet_edit_income_title">Edit Entri Pendapatan</string>
+    <string name="sheet_deduction_inspector_title">Inspektur Pengurangan Schedule C</string>
+    <string name="sheet_log_trip_title">Catat Perjalanan Odometer</string>
+
+    <string name="ai_receipt_prompt_label">Gemini 2.5 Flash Struk / Teks 1099</string>
+    <string name="field_client_name">Nama Klien atau Pembayar</string>
+    <string name="field_vendor_name">Vendor atau Pedagang</string>
+    <string name="field_amount_usd">Jumlah (USD)</string>
+    <string name="field_schedule_c_line">Baris Schedule C IRS</string>
+    <string name="field_notes">Catatan / Memo</string>
+    <string name="field_trip_purpose">Tujuan Bisnis</string>
+    <string name="field_odometer_start">Odometer Awal (mi)</string>
+    <string name="field_odometer_end">Odometer Akhir (mi)</string>
+    <string name="field_round_trip">Pulang-Pergi (2x Delta)</string>
+    <string name="trip_preview_line">Delta: %1$s mi · Est. Pengurangan: %2$s</string>
+
+    <string name="paywall_title">QuarterSet Pro</string>
+    <string name="paywall_subtitle">Otomatiskan pengambilan struk Schedule C, paket PDF CPA, dan cadangan multi-perangkat.</string>
+    <string name="paywall_feat_gemini">Pengklasifikasi foto struk &amp; 1099 Gemini 2.5 Flash</string>
+    <string name="paywall_feat_pdf">Ekspor paket pajak PDF siap-CPA bermerek</string>
+    <string name="paywall_feat_cloud">Cadangan cloud multi-perangkat terenkripsi opsional</string>
+    <string name="paywall_feat_yoy">Analisis tingkat pajak &amp; pengurangan efektif YoY multi-tahun</string>
+    <string name="plan_monthly_name">Pro Bulanan</string>
+    <string name="plan_yearly_name">Pro Tahunan (Nilai Terbaik)</string>
+    <string name="plan_lifetime_name">Buka Kunci Seumur Hidup</string>
+
+    <string name="settings_title">Profil Pajak &amp; Pengaturan Workbench</string>
+    <string name="settings_filing_status">Status Pengajuan IRS</string>
+    <string name="settings_state_rate" formatted="false">Pajak Negara Bagian %</string>
+    <string name="settings_mileage_rate_cents">Mil (¢/mi)</string>
+    <string name="settings_prior_tax">Pajak Tahun Lalu ($)</string>
+    <string name="settings_prior_agi">AGI Tahun Lalu ($)</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_pro_preview">Pratinjau Pro Uji Offline</string>
+    <string name="settings_pro_preview_sub">Aktifkan fitur Pro secara lokal untuk QA tanpa Play Billing</string>
+
+    <string name="dialog_mark_paid_title">Catat Pembayaran Pajak Q%1$d</string>
+    <string name="dialog_mark_paid_body">Masukkan pembayaran estimasi Form 1040-ES yang disetor (target safe-harbor: %1$s).</string>
+
+    <string name="widget_name">Batas Waktu &amp; Mil QuarterSet</string>
+    <string name="widget_description">Penyisihan safe-harbor IRS triwulanan dan pintasan perjalanan odometer 1 ketukan.</string>
+    <string name="widget_safe_harbor_label">Penyisihan Safe-Harbor Berikutnya</string>
+    <string name="widget_log_trip_cta">Catat Perjalanan 1 Ketukan</string>
+    <string name="shortcut_log_trip_short">Catat Perjalanan</string>
+    <string name="shortcut_log_trip_long">Catat Perjalanan Mil Odometer</string>
+    <string name="shortcut_add_income_short">Tambah 1099</string>
+    <string name="shortcut_add_income_long">Tambah Entri Pendapatan 1099</string>
+
+    <string name="cd_tax_bucket_canvas">Grafik bucket pajak safe-harbor triwulanan interaktif</string>
+    <string name="cd_floor_plan_canvas">Diagram rasio denah kantor rumah berdasarkan luas lantai</string>
+    <string name="cd_yoy_variance_chart">Grafik perbandingan pendapatan versus pajak multi-tahun</string>
+    <string name="cd_pro_upgrade">Tingkatkan ke QuarterSet Pro</string>
+    <string name="cd_open_settings">Buka pengaturan profil pajak</string>
+    <string name="cd_delete_entry">Hapus entri</string>
+    <string name="cd_ai_classified">Diklasifikasikan oleh Gemini AI</string>
+</resources>

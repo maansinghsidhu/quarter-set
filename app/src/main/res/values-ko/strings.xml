@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuarterSet</string>
+    <string name="nav_pipeline">파이프라인</string>
+    <string name="nav_ledger">원장</string>
+    <string name="nav_office_miles">사무실 및 마일리지</string>
+    <string name="nav_cpa_packet">CPA 패킷</string>
+
+    <string name="pipeline_set_aside_label">Q%1$d 세이프하버 유보금</string>
+    <string name="pipeline_due_badge">Q%1$d 기한 %2$d/%3$d (%4$d일 남음)</string>
+    <string name="pipeline_effective_rate_line" formatted="false">유효 세율 %1$s%% · 예상 연간 %2$s · 하버 %3$d%%</string>
+    <string name="pipeline_bucket_title">분기별 세이프하버 버킷</string>
+    <string name="pipeline_bucket_hint">버킷을 탭하여 필터링</string>
+    <string name="pipeline_schedule_c_title">스케줄 C 예측 (FY %1$d)</string>
+
+    <string name="empty_workbench_title">1099 세무 연도 준비 완료</string>
+    <string name="empty_workbench_body">1099-NEC 인보이스, 공제 가능 비용, 오도미터 주행 기록을 완전 오프라인으로 기록하세요 — 계정이 필요하지 않습니다.</string>
+
+    <string name="cta_add_1099">1099 추가</string>
+    <string name="cta_add_expense">비용 추가</string>
+    <string name="cta_log_trip">주행 기록</string>
+    <string name="cta_record_payment">납부 기록</string>
+    <string name="cta_load_sample">샘플 연도 불러오기</string>
+    <string name="cta_save_income">수입 항목 저장</string>
+    <string name="cta_save_deduction">공제 항목 저장</string>
+    <string name="cta_save_trip">주행 거리 저장</string>
+    <string name="cta_ai_classify">텍스트 분류</string>
+    <string name="cta_ai_photo">영수증 사진</string>
+    <string name="cta_export_schedule_c_csv">스케줄 C 요약 CSV 내보내기</string>
+    <string name="cta_export_mileage_csv">주행 거리 로그 CSV 내보내기</string>
+    <string name="cta_backup_json">JSON 백업</string>
+    <string name="cta_restore_json">JSON 복원</string>
+    <string name="cta_export_cpa_pdf">브랜드 CPA PDF 패킷 내보내기</string>
+    <string name="cta_unlock_pro">QuarterSet Pro 잠금 해제</string>
+    <string name="cta_subscribe">요금제 선택</string>
+    <string name="cta_restore_purchases">구매 복원</string>
+    <string name="cta_privacy_policy">개인정보 처리방침</string>
+    <string name="cta_apply_tax_settings">세무 프로필 적용</string>
+    <string name="cta_google_sign_in">Google 로그인</string>
+    <string name="cta_sign_out">로그아웃</string>
+    <string name="cta_sync_now">지금 동기화</string>
+    <string name="cta_confirm">확인</string>
+    <string name="cta_cancel">취소</string>
+
+    <string name="metric_gross_1099">총 1099 &amp; 직접 수입</string>
+    <string name="metric_direct_deductions">스케줄 C 직접 비용</string>
+    <string name="metric_mileage_deduction">업무용 주행 거리 (%1$s 마일)</string>
+    <string name="metric_home_office">홈오피스 공제</string>
+    <string name="metric_net_profit">스케줄 C 순이익</string>
+    <string name="metric_se_tax" formatted="false">자영업세 (15.3%)</string>
+    <string name="metric_qbi_deduction" formatted="false">QBI 공제 (20% 섹션 199A)</string>
+    <string name="metric_federal_state_tax">연방 및 주 소득세</string>
+    <string name="metric_paid_ytd">연간 누적 납부액</string>
+
+    <string name="filter_all">전체</string>
+    <string name="filter_income">수입</string>
+    <string name="filter_deductions">공제</string>
+    <string name="ledger_empty_title">이 필터에 해당하는 항목이 없습니다</string>
+    <string name="ledger_empty_body">1099 수입을 추가하거나 공제 검사기를 열어 스케줄 C 비용을 기록하세요.</string>
+    <string name="ledger_section_income">1099 &amp; 직접 수입</string>
+    <string name="ledger_section_deductions">스케줄 C 공제</string>
+
+    <string name="office_floorplan_title">홈오피스 평면도 비율</string>
+    <string name="office_method_simplified">간이 방식 (sq ft당 $5)</string>
+    <string name="office_method_actual" formatted="false">실제 비용 %</string>
+    <string name="office_total_sqft_label">자택 총 면적 (sq ft)</string>
+    <string name="office_actual_expenses_label">연간 자택 유지비 ($)</string>
+    <string name="office_compare_line">간이 %1$s 대 실제 %2$s</string>
+
+    <string name="mileage_ledger_title">오도미터 차이 주행 거리 로그</string>
+    <string name="mileage_summary_line">%1$s 업무 마일 · %2$s IRS 공제</string>
+    <string name="preset_client_visit">고객사 방문</string>
+    <string name="preset_client_visit_chip">+12.4 마일 왕복</string>
+    <string name="preset_supply_run">사무용품 구매</string>
+    <string name="preset_supply_run_chip">+8.5 마일 편도</string>
+
+    <string name="export_free_title">무료 IRS CSV &amp; 로컬 백업</string>
+    <string name="export_free_subtitle">Excel 및 시트와 호환되며 페이월이나 계정 종속성이 없습니다.</string>
+    <string name="export_pro_pdf_title">브랜드 CPA PDF 세무 패킷</string>
+    <string name="export_pro_pdf_body">CPA를 위한 깔끔한 스케줄 C, 세이프하버 1040-ES 및 주행 거리 보고서 패킷을 내보내세요.</string>
+    <string name="analytics_yoy_title">다년도 YoY 세무 변동 분석</string>
+    <string name="analytics_yoy_locked_body">QuarterSet Pro로 세무 연도별 총수입, 유효 세율, 공제 증가 추세를 비교하세요.</string>
+    <string name="cloud_sync_title">다기기 클라우드 백업</string>
+    <string name="cloud_sync_local_note">오프라인 우선 로컬 모드. 선택적 Google 로그인으로 독립된 클라우드 스토리지에 동기화합니다.</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_pro_tier">FREE</string>
+
+    <string name="sheet_add_income_title">1099 / 직접 수입 추가</string>
+    <string name="sheet_edit_income_title">수입 항목 편집</string>
+    <string name="sheet_deduction_inspector_title">스케줄 C 공제 검사기</string>
+    <string name="sheet_log_trip_title">오도미터 주행 기록</string>
+
+    <string name="ai_receipt_prompt_label">Gemini 2.5 Flash 영수증 / 1099 텍스트</string>
+    <string name="field_client_name">클라이언트 또는 지급인 이름</string>
+    <string name="field_vendor_name">공급업체 또는 상점</string>
+    <string name="field_amount_usd">금액 (USD)</string>
+    <string name="field_schedule_c_line">IRS 스케줄 C 라인</string>
+    <string name="field_notes">메모 / 적요</string>
+    <string name="field_trip_purpose">업무 목적</string>
+    <string name="field_odometer_start">시작 오도미터 (마일)</string>
+    <string name="field_odometer_end">종료 오도미터 (마일)</string>
+    <string name="field_round_trip">왕복 (2배)</string>
+    <string name="trip_preview_line">차이: %1$s 마일 · 예상 공제액: %2$s</string>
+
+    <string name="paywall_title">QuarterSet Pro</string>
+    <string name="paywall_subtitle">스케줄 C 영수증 캡처, CPA PDF 패킷, 다기기 백업을 자동화하세요.</string>
+    <string name="paywall_feat_gemini">Gemini 2.5 Flash 1099 &amp; 영수증 사진 분류기</string>
+    <string name="paywall_feat_pdf">CPA 제출용 브랜드 PDF 세무 패킷 내보내기</string>
+    <string name="paywall_feat_cloud">선택적 암호화 다기기 클라우드 백업</string>
+    <string name="paywall_feat_yoy">다년도 YoY 유효 세율 &amp; 공제 분석</string>
+    <string name="plan_monthly_name">월간 Pro</string>
+    <string name="plan_yearly_name">연간 Pro (최고 가성비)</string>
+    <string name="plan_lifetime_name">평생 소장</string>
+
+    <string name="settings_title">세무 프로필 &amp; 워크벤치 설정</string>
+    <string name="settings_filing_status">IRS 신고 상태</string>
+    <string name="settings_state_rate" formatted="false">주 세율 %</string>
+    <string name="settings_mileage_rate_cents">주행 거리 단가 (¢/마일)</string>
+    <string name="settings_prior_tax">전년도 세금 ($)</string>
+    <string name="settings_prior_agi">전년도 조정 총소득 ($)</string>
+    <string name="settings_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="settings_pro_preview">오프라인 테스트 Pro 미리보기</string>
+    <string name="settings_pro_preview_sub">Play 결제 없이 로컬에서 Pro 기능 활성화 및 테스트</string>
+
+    <string name="dialog_mark_paid_title">Q%1$d 세금 납부 기록</string>
+    <string name="dialog_mark_paid_body">납부한 양식 1040-ES 추정 납부액을 입력하세요 (세이프하버 목표: %1$s).</string>
+
+    <string name="widget_name">QuarterSet 마감일 &amp; 주행 거리</string>
+    <string name="widget_description">분기별 IRS 세이프하버 유보금 및 1-탭 오도미터 주행 기록 단축키.</string>
+    <string name="widget_safe_harbor_label">다음 세이프하버 유보금</string>
+    <string name="widget_log_trip_cta">1-탭 주행 기록</string>
+    <string name="shortcut_log_trip_short">주행 기록</string>
+    <string name="shortcut_log_trip_long">오도미터 주행 거리 기록</string>
+    <string name="shortcut_add_income_short">1099 추가</string>
+    <string name="shortcut_add_income_long">1099 수입 항목 추가</string>
+
+    <string name="cd_tax_bucket_canvas">인터랙티브 분기별 세이프하버 세금 버킷 차트</string>
+    <string name="cd_floor_plan_canvas">홈오피스 평면도 면적 비율 다이어그램</string>
+    <string name="cd_yoy_variance_chart">다년도 수입 대비 세금 비교 차트</string>
+    <string name="cd_pro_upgrade">QuarterSet Pro로 업그레이드</string>
+    <string name="cd_open_settings">세무 프로필 설정 열기</string>
+    <string name="cd_delete_entry">항목 삭제</string>
+    <string name="cd_ai_classified">Gemini AI로 분류됨</string>
+</resources>

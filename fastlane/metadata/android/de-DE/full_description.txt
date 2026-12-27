@@ -1,0 +1,15 @@
+QuarterSet ist ein Offline-First 1099-Quartalsteuerrechner, ein Anlage-C-Abzugs-Kassenbuch und ein akkumulierter Kilometer-Fahrtenbuch-Tracker für Freiberufler, Berater und Einzelunternehmer.
+
+Im Gegensatz zu überladenen Buchhaltungs-Apps, die Ihren Akku mit Hintergrund-GPS belasten oder den historischen Zugriff nach Preiserhöhungen sperren, hält QuarterSet Ihre Steuer-Workstation zu 100 % lokal und einsatzbereit.
+
+KOSTENLOSE LOKALE WORKBENCH:
+• Quartalsweise Safe-Harbor-Steuertöpfe: Visualisieren Sie Q1–Q4 Form 1040-ES Ziele, SE 15,3% Steuer (92,35% Basis + halbe SE Anpassung), 20% QBI-Abzug und 100%/110% Vorjahres-Safe-Harbor Regeln.
+• Home-Office Grundriss-Schieberegler: Vergleichen Sie visuell IRS Vereinfacht ($5/sq ft bis zu $1.500) vs. tatsächliche Ausgaben % in Echtzeit.
+• Akkuschonendes Kilometer-Fahrtenbuch: Erfassen Sie Start-/End-Kilometerzählerdeltas mit Hin- & Rückfahrt-Umschaltung und sofortiger IRS-Pauschalenrechnung ($0.70/mi).
+• IRS Anlage C & Meilen CSV-Exporte: Formelbereinigte CSVs und lokale JSON-Backups bereit für Tabellenkalkulationen oder Ihren Steuerberater.
+• Glance Startbildschirm-Widget & App-Verknüpfungen: Prüfen Sie Ihre nächste IRS-Frist und erfassen Sie Fahrten mit einem Tippen.
+
+QUARTERSET PRO (OPTIONALES UPGRADE):
+• Gemini 2.5 Flash Beleg- & 1099-Klassifizierer: Parsen Sie Belegtexte oder Fotos in Anlage-C-Zeilen mit absetzbaren Quotennotizen.
+• StB-gerechtes PDF-Steuerpaket: Exportieren Sie ein übersichtliches Zusammenfassungsdossier für die Steuerzeit.
+• Geräteübergreifendes Cloud-Backup & YoY-Abweichungsanalyse: Optionales mandantenisoliertes Google-Anmeldungssynchronisieren und mehrjährige effektive Steuersatzverfolgung.

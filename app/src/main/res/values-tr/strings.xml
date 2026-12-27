@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuarterSet</string>
+    <string name="nav_pipeline">Pipeline</string>
+    <string name="nav_ledger">Defter</string>
+    <string name="nav_office_miles">Ofis ve Mil</string>
+    <string name="nav_cpa_packet">Mali Müşavir Paketi</string>
+
+    <string name="pipeline_set_aside_label">Q%1$d Güvenli Liman (Safe-Harbor) Karşılığı</string>
+    <string name="pipeline_due_badge">Q%1$d Son Ödeme %2$s/%3$s (%4$d gün)</string>
+    <string name="pipeline_effective_rate_line" formatted="false">Efekt. Oran %1$s%% · Tahmini Yıllık %2$s · %3$d%% Liman</string>
+    <string name="pipeline_bucket_title">Üç Aylık Güvenli Liman Havuzları</string>
+    <string name="pipeline_bucket_hint">Filtrelemek için bir havuza dokunun</string>
+    <string name="pipeline_schedule_c_title">C Cetveli Projeksiyonu (Yıl %1$d)</string>
+
+    <string name="empty_workbench_title">1099 vergi yılınız için hazır</string>
+    <string name="empty_workbench_body">1099-NEC faturası, vergiden düşülebilir gider veya kilometre seyahatini tamamen çevrimdışı kaydedin – hesap gerekmez.</string>
+
+    <string name="cta_add_1099">1099 Ekle</string>
+    <string name="cta_add_expense">Gider Ekle</string>
+    <string name="cta_log_trip">Seyahat Kaydet</string>
+    <string name="cta_record_payment">Ödendi İşaretle</string>
+    <string name="cta_load_sample">Örnek Yılı Yükle</string>
+    <string name="cta_save_income">Geliri Kaydet</string>
+    <string name="cta_save_deduction">İndirimi Kaydet</string>
+    <string name="cta_save_trip">Seyahati Kaydet</string>
+    <string name="cta_ai_classify">Metni Sınıflandır</string>
+    <string name="cta_ai_photo">Fiş Fotoğrafı</string>
+    <string name="cta_export_schedule_c_csv">C Cetveli Özet CSV Dışa Aktar</string>
+    <string name="cta_export_mileage_csv">Kilometre Günlüğü CSV Dışa Aktar</string>
+    <string name="cta_backup_json">JSON Yedekle</string>
+    <string name="cta_restore_json">JSON Geri Yükle</string>
+    <string name="cta_export_cpa_pdf">Markalı Mali Müşavir PDF Paketi</string>
+    <string name="cta_unlock_pro">QuarterSet Pro\'nun Kilidini Aç</string>
+    <string name="cta_subscribe">Plan Seç</string>
+    <string name="cta_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="cta_privacy_policy">Gizlilik Politikası</string>
+    <string name="cta_apply_tax_settings">Vergi Profilini Uygula</string>
+    <string name="cta_google_sign_in">Google ile Giriş Yap</string>
+    <string name="cta_sign_out">Çıkış Yap</string>
+    <string name="cta_sync_now">Şimdi Eşitle</string>
+    <string name="cta_confirm">Onayla</string>
+    <string name="cta_cancel">İptal</string>
+
+    <string name="metric_gross_1099">Brüt 1099 &amp; Doğrudan Gelir</string>
+    <string name="metric_direct_deductions">C Cetveli Doğrudan Giderler</string>
+    <string name="metric_mileage_deduction">İş Kilometre İndirimi (%1$s mi)</string>
+    <string name="metric_home_office">Ev Ofis İndirimi</string>
+    <string name="metric_net_profit">C Cetveli Net Kar</string>
+    <string name="metric_se_tax" formatted="false">Serbest Meslek Vergisi (%15,3)</string>
+    <string name="metric_qbi_deduction" formatted="false">QBI İndirimi (%20 Sec. 199A)</string>
+    <string name="metric_federal_state_tax">Federal &amp; Eyalet Gelir Vergisi</string>
+    <string name="metric_paid_ytd">Yıl İçi Ödenen Üç Aylık Vergiler</string>
+
+    <string name="filter_all">Tümü</string>
+    <string name="filter_income">Gelir</string>
+    <string name="filter_deductions">İndirimler</string>
+    <string name="ledger_empty_title">Bu filtrede defter kaydı yok</string>
+    <string name="ledger_empty_body">1099 geliri ekleyin veya bir C Cetveli gideri kaydetmek için Gider Denetçisi\'ni açın.</string>
+    <string name="ledger_section_income">1099 &amp; Doğrudan Gelir</string>
+    <string name="ledger_section_deductions">C Cetveli İndirimleri</string>
+
+    <string name="office_floorplan_title">Ev-Ofis Kat Planı Oranı</string>
+    <string name="office_method_simplified">Basitleştirilmiş ($5/sq ft)</string>
+    <string name="office_method_actual" formatted="false">Gerçek Gider %</string>
+    <string name="office_total_sqft_label">Ev Toplam Alanı (sq ft)</string>
+    <string name="office_actual_expenses_label">Yıllık Ev Gideri ($)</string>
+    <string name="office_compare_line">Basitleştirilmiş %1$s vs Gerçek %2$s</string>
+
+    <string name="mileage_ledger_title">Kilometre Sayacı Delta Seyahat Günlüğü</string>
+    <string name="mileage_summary_line">%1$s iş mil · %2$s IRS indirimi</string>
+    <string name="preset_client_visit">Müşteri Saha Ziyareti</string>
+    <string name="preset_client_visit_chip">+12,4 mi Gidiş-Dönüş</string>
+    <string name="preset_supply_run">Ofis Malzemesi Koşusu</string>
+    <string name="preset_supply_run_chip">+8,5 mi Tek Yön</string>
+
+    <string name="export_free_title">Ücretsiz IRS CSV &amp; Yerel Yedekler</string>
+    <string name="export_free_subtitle">Excel ve Sheets için uyumlu, ödeme duvarı veya hesap zorunluluğu yok.</string>
+    <string name="export_pro_pdf_title">Markalı Mali Müşavir PDF Vergi Paketi</string>
+    <string name="export_pro_pdf_body">Mali müşaviriniz için temiz bir C Cetveli, Safe-Harbor 1040-ES ve kilometre dosyası özeti oluşturun.</string>
+    <string name="analytics_yoy_title">Çok Yıllı Yıllık Vergi Değişimi</string>
+    <string name="analytics_yoy_locked_body">QuarterSet Pro ile brüt gelirleri, efektif vergi oranını ve indirim hızını yıllara göre karşılaştırın.</string>
+    <string name="cloud_sync_title">Çok Cihazlı Bulut Yedekleme</string>
+    <string name="cloud_sync_local_note">Çevrimdışı öncelikli yerel mod. İsteğe bağlı Google ile Giriş, izole bulut depolama alanıyla eşitler.</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_pro_tier">ÜCRETSİZ</string>
+
+    <string name="sheet_add_income_title">1099 / Doğrudan Gelir Ekle</string>
+    <string name="sheet_edit_income_title">Gelir Kaydını Düzenle</string>
+    <string name="sheet_deduction_inspector_title">C Cetveli Gider Denetçisi</string>
+    <string name="sheet_log_trip_title">Kilometre Seyahati Kaydet</string>
+
+    <string name="ai_receipt_prompt_label">Gemini 2.5 Flash Fiş / 1099 Metni</string>
+    <string name="field_client_name">Müşteri veya Ödeme Yapan Adı</string>
+    <string name="field_vendor_name">Satıcı veya Mağaza</string>
+    <string name="field_amount_usd">Tutar (USD)</string>
+    <string name="field_schedule_c_line">IRS C Cetveli Satırı</string>
+    <string name="field_notes">Notlar / Açıklama</string>
+    <string name="field_trip_purpose">İş Amacı</string>
+    <string name="field_odometer_start">Başlangıç Kilometresi (mi)</string>
+    <string name="field_odometer_end">Bitiş Kilometresi (mi)</string>
+    <string name="field_round_trip">Gidiş-Dönüş (2x Delta)</string>
+    <string name="trip_preview_line">Delta: %1$s mi · Tahmini İndirim: %2$s</string>
+
+    <string name="paywall_title">QuarterSet Pro</string>
+    <string name="paywall_subtitle">C Cetveli fiş yakalama, mali müşavir PDF paketleri ve bulut yedeklemelerini otomatikleştirin.</string>
+    <string name="paywall_feat_gemini">Gemini 2.5 Flash 1099 ve fiş foto sınıflandırıcısı</string>
+    <string name="paywall_feat_pdf">Mali müşavire hazır markalı PDF vergi paketi dışa aktarımı</string>
+    <string name="paywall_feat_cloud">İsteğe bağlı şifreli çok cihazlı bulut yedekleme</string>
+    <string name="paywall_feat_yoy">Çok yıllı efektif vergi ve indirim analitiği</string>
+    <string name="plan_monthly_name">Aylık Pro</string>
+    <string name="plan_yearly_name">Yıllık Pro (En İyi Değer)</string>
+    <string name="plan_lifetime_name">Ömür Boyu Kilit Açma</string>
+
+    <string name="settings_title">Vergi Profili &amp; Defter Ayarları</string>
+    <string name="settings_filing_status">IRS Dosyalama Durumu</string>
+    <string name="settings_state_rate" formatted="false">Eyalet Vergi %</string>
+    <string name="settings_mileage_rate_cents">Kilometre (¢/mi)</string>
+    <string name="settings_prior_tax">Önceki Yıl Vergi ($)</string>
+    <string name="settings_prior_agi">Önceki Yıl AGI ($)</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_pro_preview">Çevrimdışı Test Pro Önizlemesi</string>
+    <string name="settings_pro_preview_sub">Play Billing olmadan QA için Pro özelliklerini yerel olarak etkinleştirin</string>
+
+    <string name="dialog_mark_paid_title">Q%1$d Vergi Ödemesini Kaydet</string>
+    <string name="dialog_mark_paid_body">Yatırılan Form 1040-ES tahmini ödemesini girin (Güvenli Liman hedefi: %1$s).</string>
+
+    <string name="widget_name">QuarterSet Süreler &amp; Miller</string>
+    <string name="widget_description">Üç aylık IRS güvenli liman karşılığı ve tek dokunuşla kilometre seyahat kısayolu.</string>
+    <string name="widget_safe_harbor_label">Sonraki Güvenli Liman Karşılığı</string>
+    <string name="widget_log_trip_cta">Tek Dokunuşla Yolculuk Kaydet</string>
+    <string name="shortcut_log_trip_short">Yolculuk Kaydet</string>
+    <string name="shortcut_log_trip_long">Kilometre Seyahati Kaydet</string>
+    <string name="shortcut_add_income_short">1099 Ekle</string>
+    <string name="shortcut_add_income_long">1099 Gelir Girişi Ekle</string>
+
+    <string name="cd_tax_bucket_canvas">İnteraktif üç aylık güvenli liman vergi havuzları grafiği</string>
+    <string name="cd_floor_plan_canvas">Ev-ofis metrekare kat planı oran diyagramı</string>
+    <string name="cd_yoy_variance_chart">Çok yıllı gelir ve vergi karşılaştırma grafiği</string>
+    <string name="cd_pro_upgrade">QuarterSet Pro\'ya Yükselt</string>
+    <string name="cd_open_settings">Vergi profili ayarlarını aç</string>
+    <string name="cd_delete_entry">Kaydı sil</string>
+    <string name="cd_ai_classified">Gemini Yapay Zeka tarafından sınıflandırıldı</string>
+</resources>

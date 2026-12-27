@@ -1,0 +1,1 @@
+QuarterSet v1.0.0 ilk ticari sürümü: çevrimdışı 1099 üç aylık safe-harbor vergi hesaplayıcı, C Cetveli gider denetçisi, ev-ofis kat planı kaydırıcısı, kilometre seyahat günlüğü, Glance widget ve Pro Gemini fiş sınıflandırıcı + mali müşavir PDF dışa aktarımı.

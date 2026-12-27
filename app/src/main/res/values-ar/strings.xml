@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">QuarterSet</string>
+    <string name="nav_pipeline">الخط الأنبوبي</string>
+    <string name="nav_ledger">دفتر الأستاذ</string>
+    <string name="nav_office_miles">المكتب والميال</string>
+    <string name="nav_cpa_packet">حزمة CPA</string>
+
+    <string name="pipeline_set_aside_label">مخصص الملاذ الآمن Q%1$d</string>
+    <string name="pipeline_due_badge">استحقاق Q%1$d %2$d/%3$d (%4$dd)</string>
+    <string name="pipeline_effective_rate_line" formatted="false">المعدل الفعلي %1$s%% · التقدير السنوي %2$s · %3$d%% الملاذ</string>
+    <string name="pipeline_bucket_title">دلاء الملاذ الآمن ربع السنوية</string>
+    <string name="pipeline_bucket_hint">اضغط على الدلو للتصفية</string>
+    <string name="pipeline_schedule_c_title">إسقاط الجدول C (السنة المالية %1$d)</string>
+
+    <string name="empty_workbench_title">جاهز لسنة الضرائب 1099 الخاصة بك</string>
+    <string name="empty_workbench_body">سجل فاتورة 1099-NEC، أو مصروفًا قابلاً للخصم، أو رحلة عداد المسافات دون اتصال بالإنترنت تمامًا - لا يلزم وجود حساب.</string>
+
+    <string name="cta_add_1099">إضافة 1099</string>
+    <string name="cta_add_expense">إضافة مصروف</string>
+    <string name="cta_log_trip">تسجيل رحلة</string>
+    <string name="cta_record_payment">تسجيل المدفوع</string>
+    <string name="cta_load_sample">تحميل سنة نموذجية</string>
+    <string name="cta_save_income">حفظ إدخال الدخل</string>
+    <string name="cta_save_deduction">حفظ الخصم</string>
+    <string name="cta_save_trip">حفظ رحلة الأميال</string>
+    <string name="cta_ai_classify">تصنيف النص</string>
+    <string name="cta_ai_photo">صورة الإيصال</string>
+    <string name="cta_export_schedule_c_csv">تصدير CSV ملخص الجدول C</string>
+    <string name="cta_export_mileage_csv">تصدير CSV سجل الأميال</string>
+    <string name="cta_backup_json">نسخ احتياطي JSON</string>
+    <string name="cta_restore_json">استعادة JSON</string>
+    <string name="cta_export_cpa_pdf">تصدير حزمة PDF CPA تحمل علامة تجارية</string>
+    <string name="cta_unlock_pro">إلغاء قفل QuarterSet Pro</string>
+    <string name="cta_subscribe">اختر الخطة</string>
+    <string name="cta_restore_purchases">استعادة المشتريات</string>
+    <string name="cta_privacy_policy">سياسة الخصوصية</string>
+    <string name="cta_apply_tax_settings">تطبيق ملف الضرائب</string>
+    <string name="cta_google_sign_in">تسجيل الدخول بواسطة Google</string>
+    <string name="cta_sign_out">تسجيل الخروج</string>
+    <string name="cta_sync_now">المزامنة الآن</string>
+    <string name="cta_confirm">تأكيد</string>
+    <string name="cta_cancel">إلغاء</string>
+
+    <string name="metric_gross_1099">إجمالي 1099 والدخل المباشر</string>
+    <string name="metric_direct_deductions">نفقات الجدول C المباشرة</string>
+    <string name="metric_mileage_deduction">أميال العمل (%1$s ميل)</string>
+    <string name="metric_home_office">خصم المكتب المنزلي</string>
+    <string name="metric_net_profit">صافي ربح الجدول C</string>
+    <string name="metric_se_tax" formatted="false">ضريبة العمل الحر (15.3%)</string>
+    <string name="metric_qbi_deduction" formatted="false">خصم QBI (20% المادة 199A)</string>
+    <string name="metric_federal_state_tax">ضريبة الدخل الفيدرالية وولايات</string>
+    <string name="metric_paid_ytd">الضرائب ربع السنوية المدفوعة حتى تاريخه</string>
+
+    <string name="filter_all">الكل</string>
+    <string name="filter_income">الدخل</string>
+    <string name="filter_deductions">الخصومات</string>
+    <string name="ledger_empty_title">لا توجد عناصر في دفتر الأستاذ ضمن هذا المرشح</string>
+    <string name="ledger_empty_body">أضف دخل 1099 أو افتح فاحص الخصومات لتسجيل مصروف الجدول C.</string>
+    <string name="ledger_section_income">1099 والدخل المباشر</string>
+    <string name="ledger_section_deductions">خصومات الجدول C</string>
+
+    <string name="office_floorplan_title">نسبة مخطط مساحة المكتب المنزلي</string>
+    <string name="office_method_simplified">مبسط ($5 لكل قدم مربع)</string>
+    <string name="office_method_actual" formatted="false">نسبة النفقات الفعلية %</string>
+    <string name="office_total_sqft_label">إجمالي المنزل (قدم مربع)</string>
+    <string name="office_actual_expenses_label">نفقات المنزل السنوية ($)</string>
+    <string name="office_compare_line">المبسط %1$s مقابل الفعلي %2$s</string>
+
+    <string name="mileage_ledger_title">سجل أميال دلتا عداد المسافات</string>
+    <string name="mileage_summary_line">%1$s ميل عمل · %2$s خصم مصلحة الضرائب</string>
+    <string name="preset_client_visit">زيارة موقع العميل</string>
+    <string name="preset_client_visit_chip">+12.4 ميل ذهاب وعودة</string>
+    <string name="preset_supply_run">جلب لوازم المكتب</string>
+    <string name="preset_supply_run_chip">+8.5 ميل في اتجاه واحد</string>
+
+    <string name="export_free_title">CSV مصلحة الضرائب المجاني والنسخ الاحتياطي المحلي</string>
+    <string name="export_free_subtitle">مفهرس لـ Excel و Sheets بدون جدران دفع أو قفل الحساب.</string>
+    <string name="export_pro_pdf_title">حزمة ضرائب PDF CPA تحمل علامة تجارية</string>
+    <string name="export_pro_pdf_body">أنشئ جدول C ملخصًا واضحًا، و1040-ES للملاذ الآمن، وملف الأميال لـ CPA الخاص بك.</string>
+    <string name="analytics_yoy_title">تباين الضرائب سنويًا متعدد السنوات</string>
+    <string name="analytics_yoy_locked_body">قارن الإيرادات الإجمالية، ومعدل الضريبة الفعلي، وسرعة الخصم عبر سنوات الضرائب مع QuarterSet Pro.</string>
+    <string name="cloud_sync_title">نسخ احتياطي سحابي متعدد الأجهزة</string>
+    <string name="cloud_sync_local_note">وضع محلي أولي بدون اتصال. مزامنة اختيارية لتسجيل الدخول إلى Google تخزن في تخزين سحابي معزول.</string>
+
+    <string name="badge_pro_active">PRO</string>
+    <string name="badge_pro_tier">FREE</string>
+
+    <string name="sheet_add_income_title">إضافة 1099 / دخل مباشر</string>
+    <string name="sheet_edit_income_title">تعديل إدخال الدخل</string>
+    <string name="sheet_deduction_inspector_title">فاحص خصومات الجدول C</string>
+    <string name="sheet_log_trip_title">تسجيل رحلة عداد المسافات</string>
+
+    <string name="ai_receipt_prompt_label">إيصال Gemini 2.5 Flash / نص 1099</string>
+    <string name="field_client_name">اسم العميل أو دافع الأموال</string>
+    <string name="field_vendor_name">المورد أو التاجر</string>
+    <string name="field_amount_usd">المبلغ (USD)</string>
+    <string name="field_schedule_c_line">سطر جدول C لمصلحة الضرائب</string>
+    <string name="field_notes">ملاحظات / مذكرة</string>
+    <string name="field_trip_purpose">غرض العمل</string>
+    <string name="field_odometer_start">عداد المسافات البدائي (ميل)</string>
+    <string name="field_odometer_end">عداد المسافات النهائي (ميل)</string>
+    <string name="field_round_trip">ذهاب وعودة (2x دلتا)</string>
+    <string name="trip_preview_line">دلتا: %1$s ميل · الخصم المقدر: %2$s</string>
+
+    <string name="paywall_title">QuarterSet Pro</string>
+    <string name="paywall_subtitle">أتمتة التقاط إيصالات الجدول C، وحزم PDF الخاصة بـ CPA، والنسخ الاحتياطي متعدد الأجهزة.</string>
+    <string name="paywall_feat_gemini">مصنف صور الإيصالات و1099 بواسطة Gemini 2.5 Flash</string>
+    <string name="paywall_feat_pdf">تصدير حزمة ضرائب PDF جاهزة لـ CPA تحمل علامة تجارية</string>
+    <string name="paywall_feat_cloud">نسخ احتياطي سحابي مشفر متعدد الأجهزة اختيارياً</string>
+    <string name="paywall_feat_yoy">تحليلات معدل الضريبة الفعلي والخصومات سنويًا متعدد السنوات</string>
+    <string name="plan_monthly_name">Pro الشهري</string>
+    <string name="plan_yearly_name">Pro السنوي (أفضل قيمة)</string>
+    <string name="plan_lifetime_name">إلغاء القفل مدى الحياة</string>
+
+    <string name="settings_title">ملف الضرائب وإعدادات منصة العمل</string>
+    <string name="settings_filing_status">حالة تقديم مصلحة الضرائب</string>
+    <string name="settings_state_rate" formatted="false">ضريبة الولاية %</string>
+    <string name="settings_mileage_rate_cents">الأميل (¢/ميل)</string>
+    <string name="settings_prior_tax">ضريبة العام السابق ($)</string>
+    <string name="settings_prior_agi">AGI العام السابق ($)</string>
+    <string name="settings_dynamic_color">لون Material You الديناميكي</string>
+    <string name="settings_pro_preview">معاينة Pro للاختبار دون اتصال</string>
+    <string name="settings_pro_preview_sub">تمكين ميزات Pro محليًا لضمان الجودة بدون فواتير Play</string>
+
+    <string name="dialog_mark_paid_title">تسجيل دفع ضريبة Q%1$d</string>
+    <string name="dialog_mark_paid_body">أدخل الدفع المقدر المودع نموذج 1040-ES (هدف الملاذ الآمن: %1$s).</string>
+
+    <string name="widget_name">الموعد النهائي والأميل لـ QuarterSet</string>
+    <string name="widget_description">مخصص الملاذ الآمن ربع السنوية لمصلحة الضرائب واختصار رحلة عداد المسافات بنقرة واحدة.</string>
+    <string name="widget_safe_harbor_label">مخصص الملاذ الآمن التالي</string>
+    <string name="widget_log_trip_cta">تسجيل رحلة بنقرة واحدة</string>
+    <string name="shortcut_log_trip_short">تسجيل رحلة</string>
+    <string name="shortcut_log_trip_long">تسجيل رحلة أميال عداد المسافات</string>
+    <string name="shortcut_add_income_short">إضافة 1099</string>
+    <string name="shortcut_add_income_long">إضافة إدخال دخل 1099</string>
+
+    <string name="cd_tax_bucket_canvas">مخطط دلاء الضرائب ربع السنوية للملاذ الآمن التفاعلي</string>
+    <string name="cd_floor_plan_canvas">رسم بياني لنسبة مساحة مخطط مساحة المكتب المنزلي</string>
+    <string name="cd_yoy_variance_chart">مخطط مقارنة الدخل مقابل الضرائب متعدد السنوات</string>
+    <string name="cd_pro_upgrade">الترقية إلى QuarterSet Pro</string>
+    <string name="cd_open_settings">فتح إعدادات ملف الضرائب</string>
+    <string name="cd_delete_entry">حذف الإدخال</string>
+    <string name="cd_ai_classified">مُصنّف بواسطة Gemini AI</string>
+</resources>
