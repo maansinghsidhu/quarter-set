@@ -41,7 +41,6 @@ import com.northfield.quarterset.R
 import com.northfield.quarterset.domain.ExportFormatter
 import com.northfield.quarterset.domain.YearlyVarianceRow
 import com.northfield.quarterset.ui.QuarterSetUiState
-import com.northfield.quarterset.ui.theme.LedgerNumericStyle
 import java.util.Locale
 import kotlin.math.max
 
