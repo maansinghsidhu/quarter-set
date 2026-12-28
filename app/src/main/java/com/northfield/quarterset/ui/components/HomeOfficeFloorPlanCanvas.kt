@@ -53,6 +53,7 @@ fun HomeOfficeFloorPlanCanvasCard(
                 Text(
                     text = stringResource(R.string.office_floorplan_title),
                     style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
                 )
                 Text(
                     text = String.format(

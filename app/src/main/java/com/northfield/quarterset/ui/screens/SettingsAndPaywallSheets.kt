@@ -14,11 +14,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -27,10 +31,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -44,6 +49,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.quarterset.R
 import com.northfield.quarterset.data.billing.BillingPlanId
+import com.northfield.quarterset.data.billing.BillingPlanOffer
 import com.northfield.quarterset.domain.ExportFormatter
 import com.northfield.quarterset.domain.FilingStatus
 import com.northfield.quarterset.ui.QuarterSetUiState
@@ -60,7 +66,10 @@ fun ProPaywallSheet(
     onRestorePurchases: () -> Unit,
 ) {
     val context = LocalContext.current
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -85,44 +94,12 @@ fun ProPaywallSheet(
                 Text(text = "• " + stringResource(resId), style = MaterialTheme.typography.bodyMedium)
             }
             state.entitlement.offers.forEach { offer ->
-                val isBestValue = offer.plan == BillingPlanId.YEARLY
-                Surface(
-                    color = if (isBestValue) {
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
-                    } else {
-                        MaterialTheme.colorScheme.surfaceContainerLow
-                    },
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(14.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = when (offer.plan) {
-                                    BillingPlanId.MONTHLY -> stringResource(R.string.plan_monthly_name)
-                                    BillingPlanId.YEARLY -> stringResource(R.string.plan_yearly_name)
-                                    BillingPlanId.LIFETIME -> stringResource(R.string.plan_lifetime_name)
-                                },
-                                style = MaterialTheme.typography.titleSmall,
-                            )
-                            Text(
-                                text = offer.formattedPrice,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                        Button(
-                            onClick = { onSelectPlan(offer.plan) },
-                            modifier = Modifier.testTag("btn_buy_${offer.plan.name.lowercase()}"),
-                        ) {
-                            Text(stringResource(R.string.cta_subscribe))
-                        }
-                    }
-                }
+                PaywallOfferCard(offer = offer, onSelectPlan = onSelectPlan)
             }
+            PaywallStatusBanners(
+                hasPendingPurchase = state.entitlement.hasPendingPurchase,
+                statusMessage = state.entitlement.statusMessage,
+            )
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 TextButton(onClick = onRestorePurchases, modifier = Modifier.testTag("btn_restore_purchases")) {
                     Text(stringResource(R.string.cta_restore_purchases))
@@ -142,6 +119,85 @@ fun ProPaywallSheet(
     }
 }
 
+@Composable
+private fun PaywallOfferCard(
+    offer: BillingPlanOffer,
+    onSelectPlan: (BillingPlanId) -> Unit,
+) {
+    val isBestValue = offer.plan == BillingPlanId.YEARLY
+    Surface(
+        color = if (isBestValue) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        },
+        shape = MaterialTheme.shapes.medium,
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = when (offer.plan) {
+                        BillingPlanId.MONTHLY -> stringResource(R.string.plan_monthly_name)
+                        BillingPlanId.YEARLY -> stringResource(R.string.plan_yearly_name)
+                        BillingPlanId.LIFETIME -> stringResource(R.string.plan_lifetime_name)
+                    },
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    text = offer.formattedPrice,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Button(
+                onClick = { onSelectPlan(offer.plan) },
+                modifier = Modifier.testTag("btn_buy_${offer.plan.name.lowercase()}"),
+            ) {
+                Text(stringResource(R.string.cta_subscribe))
+            }
+        }
+    }
+}
+
+@Composable
+private fun PaywallStatusBanners(
+    hasPendingPurchase: Boolean,
+    statusMessage: String?,
+) {
+    if (hasPendingPurchase) {
+        Surface(
+            color = MaterialTheme.colorScheme.tertiaryContainer,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth().testTag("banner_pending_purchase"),
+        ) {
+            Text(
+                text = stringResource(R.string.paywall_pending_purchase),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onTertiaryContainer,
+                modifier = Modifier.padding(10.dp),
+            )
+        }
+    }
+    statusMessage?.let { msg ->
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth().testTag("banner_billing_status"),
+        ) {
+            Text(
+                text = msg,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(10.dp),
+            )
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsSheet(
@@ -150,58 +206,86 @@ fun SettingsSheet(
     onAction: (WorkbenchAction) -> Unit,
     onSignInCloud: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 12.dp)
+                .padding(horizontal = 20.dp, vertical = 8.dp)
                 .testTag("sheet_settings"),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
-            SettingsTaxProfileSection(
-                state = state,
-                onSave = { action ->
-                    onAction(action)
-                    onDismiss()
-                },
-            )
-            HorizontalDivider()
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyMedium)
-                Switch(
-                    checked = state.useDynamicColor,
-                    onCheckedChange = { onAction(WorkbenchAction.ToggleDynamicColor(it)) },
+                Text(
+                    text = stringResource(R.string.settings_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.weight(1f),
                 )
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(stringResource(R.string.settings_pro_preview), style = MaterialTheme.typography.bodyMedium)
-                    Text(
-                        text = stringResource(R.string.settings_pro_preview_sub),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.testTag("btn_close_settings"),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Close,
+                        contentDescription = stringResource(R.string.cta_cancel),
                     )
                 }
-                Switch(
-                    checked = state.entitlement.isDebugPreviewEnabled,
-                    onCheckedChange = { onAction(WorkbenchAction.ToggleDebugPro(it)) },
-                    modifier = Modifier.testTag("switch_debug_pro"),
-                )
             }
-            HorizontalDivider()
-            SettingsCloudSection(state = state, onSignInCloud = onSignInCloud, onAction = onAction)
-            Spacer(modifier = Modifier.height(16.dp))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                SettingsTaxProfileSection(
+                    state = state,
+                    onSave = { action ->
+                        onAction(action)
+                        onDismiss()
+                    },
+                )
+                HorizontalDivider()
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyMedium)
+                    Switch(
+                        checked = state.useDynamicColor,
+                        onCheckedChange = { onAction(WorkbenchAction.ToggleDynamicColor(it)) },
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.settings_pro_preview), style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            text = stringResource(R.string.settings_pro_preview_sub),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = state.entitlement.isDebugPreviewEnabled,
+                        onCheckedChange = { onAction(WorkbenchAction.ToggleDebugPro(it)) },
+                        modifier = Modifier.testTag("switch_debug_pro"),
+                    )
+                }
+                HorizontalDivider()
+                SettingsCloudSection(state = state, onSignInCloud = onSignInCloud, onAction = onAction)
+                Spacer(modifier = Modifier.height(16.dp))
+            }
         }
     }
 }
@@ -212,15 +296,17 @@ private fun SettingsTaxProfileSection(
     state: QuarterSetUiState,
     onSave: (WorkbenchAction.UpdateTaxSettings) -> Unit,
 ) {
-    var filingStatus by remember(state.config) { mutableStateOf(state.config.filingStatus) }
-    var stateRateText by remember(state.config) { mutableStateOf(state.config.stateTaxRatePercent.toString()) }
-    var priorTaxDollars by remember(state.config) {
+    var filingStatus by rememberSaveable(state.config.taxYear) { mutableStateOf(state.config.filingStatus) }
+    var stateRateText by rememberSaveable(state.config.taxYear) {
+        mutableStateOf(state.config.stateTaxRatePercent.toString())
+    }
+    var priorTaxDollars by rememberSaveable(state.config.taxYear) {
         mutableStateOf((state.config.priorYearTotalTaxCents / 100.0).toString())
     }
-    var priorAgiDollars by remember(state.config) {
+    var priorAgiDollars by rememberSaveable(state.config.taxYear) {
         mutableStateOf((state.config.priorYearAgiCents / 100.0).toString())
     }
-    var mileageRateCents by remember(state.config) {
+    var mileageRateCents by rememberSaveable(state.config.taxYear) {
         mutableStateOf(state.config.mileageRateCentsPerMile.toString())
     }
 
@@ -322,7 +408,7 @@ fun MarkPaidDialog(
     onDismiss: () -> Unit,
     onConfirm: (Int, Long) -> Unit,
 ) {
-    var amountText by remember(quarter, suggestedCents) {
+    var amountText by rememberSaveable(quarter, suggestedCents) {
         mutableStateOf(String.format(Locale.US, "%.2f", suggestedCents / 100.0))
     }
 

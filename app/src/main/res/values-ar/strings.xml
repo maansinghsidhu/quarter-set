@@ -142,4 +142,5 @@
     <string name="cd_open_settings">فتح إعدادات ملف الضرائب</string>
     <string name="cd_delete_entry">حذف الإدخال</string>
     <string name="cd_ai_classified">مُصنّف بواسطة Gemini AI</string>
+    <string name="paywall_pending_purchase">الشراء بانتظار تأكيد Google Play. سيتم تفعيل Pro فور اكتمال الدفع.</string>
 </resources>

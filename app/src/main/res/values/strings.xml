@@ -112,6 +112,7 @@
     <string name="plan_monthly_name">Monthly Pro</string>
     <string name="plan_yearly_name">Annual Pro (Best Value)</string>
     <string name="plan_lifetime_name">Lifetime Unlock</string>
+    <string name="paywall_pending_purchase">Purchase pending confirmation in Google Play. Pro unlocks once payment clears.</string>
 
     <string name="settings_title">Tax Profile &amp; Workbench Settings</string>
     <string name="settings_filing_status">IRS Filing Status</string>

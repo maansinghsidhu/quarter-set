@@ -142,4 +142,5 @@
     <string name="cd_open_settings">कर प्रोफ़ाइल सेटिंग्स खोलें</string>
     <string name="cd_delete_entry">प्रविष्टि हटाएं</string>
     <string name="cd_ai_classified">जेमिनी AI द्वारा वर्गीकृत</string>
+    <string name="paywall_pending_purchase">खरीदारी Google Play पुष्टि की प्रतीक्षा में है। भुगतान पूरा होने पर Pro अनलॉक हो जाएगा।</string>
 </resources>

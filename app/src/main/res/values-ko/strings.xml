@@ -142,4 +142,5 @@
     <string name="cd_open_settings">세무 프로필 설정 열기</string>
     <string name="cd_delete_entry">항목 삭제</string>
     <string name="cd_ai_classified">Gemini AI로 분류됨</string>
+    <string name="paywall_pending_purchase">Google Play에서 결제 확인 대기 중입니다. 결제가 완료되면 Pro가 잠금 해제됩니다.</string>
 </resources>

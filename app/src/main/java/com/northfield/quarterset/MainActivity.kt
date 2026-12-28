@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val action = intent?.action
+        val action = if (savedInstanceState == null) intent?.action else null
         val quickTrip = action == QuarterSetWidget.ACTION_LOG_TRIP || action == ACTION_SHORTCUT_TRIP
         val quickIncome = action == ACTION_SHORTCUT_INCOME
         if (quickTrip) {

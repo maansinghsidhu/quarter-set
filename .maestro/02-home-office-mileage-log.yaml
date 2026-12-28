@@ -1,0 +1,38 @@
+appId: com.northfield.quarterset
+---
+- launchApp:
+    appId: "com.northfield.quarterset"
+    clearState: true
+- tapOn:
+    id: "nav_office_miles"
+- assertVisible:
+    id: "screen_office_miles"
+- assertVisible:
+    id: "canvas_home_office_floorplan"
+- tapOn:
+    id: "btn_office_actual"
+- tapOn:
+    id: "btn_office_simplified"
+- assertVisible:
+    id: "text_home_office_deduction"
+- scrollUntilVisible:
+    element:
+      id: "btn_open_trip_sheet"
+    direction: DOWN
+- tapOn:
+    id: "btn_open_trip_sheet"
+- tapOn:
+    id: "input_trip_purpose"
+- inputText: "Client Site Audit"
+- hideKeyboard
+- tapOn:
+    id: "input_odo_end"
+- inputText: "4265.0"
+- hideKeyboard
+- tapOn:
+    id: "switch_round_trip"
+- tapOn:
+    id: "btn_save_trip"
+- assertVisible:
+    id: "text_mileage_summary"
+- takeScreenshot: "02-home-office-mileage-log"

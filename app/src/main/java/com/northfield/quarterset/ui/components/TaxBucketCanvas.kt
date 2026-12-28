@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.northfield.quarterset.R
 import com.northfield.quarterset.domain.ExportFormatter
@@ -206,7 +207,8 @@ private fun TaxBucketLegendRow(
                     text = ExportFormatter.formatCents(q.safeHarborInstallmentCents),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
                 )
             }
         }

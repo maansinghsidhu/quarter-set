@@ -142,4 +142,5 @@
     <string name="cd_open_settings">税務プロファイル設定を開く</string>
     <string name="cd_delete_entry">項目の削除</string>
     <string name="cd_ai_classified">Gemini AIによる分類</string>
+    <string name="paywall_pending_purchase">Google Playでの購入確認待ちです。お支払い完了後にProが有効になります。</string>
 </resources>

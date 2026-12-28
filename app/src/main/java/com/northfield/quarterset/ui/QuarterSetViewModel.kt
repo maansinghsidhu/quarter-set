@@ -182,7 +182,7 @@ class QuarterSetViewModel(
         app = application,
         deps = deps,
         hooks = HandlerHooks(
-            onShowPaywall = { navState.update { it.copy(showPaywall = true) } },
+            onShowPaywall = { navState.update { it.copy(showSettings = false, showPaywall = true) } },
             onAiState = { updating -> aiState.update(updating) },
             onEmitEvent = { event -> mutableEvents.emit(event) },
             currentUiState = { uiState.value },
@@ -228,7 +228,7 @@ class QuarterSetViewModel(
 
     fun signInCloud(activity: Activity) {
         if (!uiState.value.entitlement.isPro) {
-            navState.update { it.copy(showPaywall = true) }
+            navState.update { it.copy(showSettings = false, showPaywall = true) }
             return
         }
         viewModelScope.launch {
@@ -243,8 +243,10 @@ class QuarterSetViewModel(
             is WorkbenchAction.SelectDestination -> navState.update { it.copy(destination = action.destination) }
             is WorkbenchAction.SelectQuarter -> navState.update { it.copy(quarterFilter = action.filter) }
             is WorkbenchAction.SelectLedgerFilter -> navState.update { it.copy(ledgerTypeFilter = action.filter) }
-            is WorkbenchAction.SetPaywallVisible -> navState.update { it.copy(showPaywall = action.visible) }
-            is WorkbenchAction.SetSettingsVisible -> navState.update { it.copy(showSettings = action.visible) }
+            is WorkbenchAction.SetPaywallVisible ->
+                navState.update { it.copy(showPaywall = action.visible, showSettings = false) }
+            is WorkbenchAction.SetSettingsVisible ->
+                navState.update { it.copy(showSettings = action.visible, showPaywall = false) }
             is WorkbenchAction.ClearAiSuggestion -> aiState.update { it.copy(lastResult = null) }
             else -> viewModelScope.launch {
                 if (!ledgerHandler.handle(action)) {
