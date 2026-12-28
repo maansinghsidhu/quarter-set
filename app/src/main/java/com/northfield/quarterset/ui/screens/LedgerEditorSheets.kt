@@ -233,8 +233,9 @@ fun DeductionInspectorSheet(
                 onNotesChange = { notes = it },
             )
             val parsedCents = ((amountDollars.toDoubleOrNull() ?: 0.0) * 100.0).roundToLong()
-            Button(
-                onClick = {
+            DeductionSaveButton(
+                enabled = vendorName.isNotBlank() && parsedCents > 0L,
+                onSave = {
                     onAction(
                         WorkbenchAction.SaveDeduction(
                             existing?.id,
@@ -250,13 +251,23 @@ fun DeductionInspectorSheet(
                     onAction(WorkbenchAction.ClearAiSuggestion)
                     onDismiss()
                 },
-                enabled = vendorName.isNotBlank() && parsedCents > 0L,
-                modifier = Modifier.fillMaxWidth().testTag("btn_save_deduction"),
-            ) {
-                Text(stringResource(R.string.cta_save_deduction))
-            }
+            )
             Spacer(modifier = Modifier.height(16.dp))
         }
+    }
+}
+
+@Composable
+private fun DeductionSaveButton(
+    enabled: Boolean,
+    onSave: () -> Unit,
+) {
+    Button(
+        onClick = onSave,
+        enabled = enabled,
+        modifier = Modifier.fillMaxWidth().testTag("btn_save_deduction"),
+    ) {
+        Text(stringResource(R.string.cta_save_deduction))
     }
 }
 
