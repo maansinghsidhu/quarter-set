@@ -21,7 +21,8 @@ appId: com.northfield.quarterset
     direction: DOWN
 - tapOn:
     id: "switch_debug_pro"
-- pressKey: Back
+- tapOn:
+    id: "btn_close_settings"
 - tapOn:
     id: "nav_ledger"
 - assertVisible:

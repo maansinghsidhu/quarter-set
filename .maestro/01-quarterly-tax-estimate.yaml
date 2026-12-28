@@ -17,6 +17,10 @@ appId: com.northfield.quarterset
     id: "input_income_amount"
 - inputText: "25000"
 - hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_save_income"
+    direction: DOWN
 - tapOn:
     id: "btn_save_income"
 - scrollUntilVisible:

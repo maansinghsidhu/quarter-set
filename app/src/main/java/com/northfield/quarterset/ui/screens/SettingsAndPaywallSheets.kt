@@ -14,11 +14,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -27,6 +31,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -61,7 +66,10 @@ fun ProPaywallSheet(
     onRestorePurchases: () -> Unit,
 ) {
     val context = LocalContext.current
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -198,58 +206,86 @@ fun SettingsSheet(
     onAction: (WorkbenchAction) -> Unit,
     onSignInCloud: () -> Unit,
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 12.dp)
+                .padding(horizontal = 20.dp, vertical = 8.dp)
                 .testTag("sheet_settings"),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineSmall)
-            SettingsTaxProfileSection(
-                state = state,
-                onSave = { action ->
-                    onAction(action)
-                    onDismiss()
-                },
-            )
-            HorizontalDivider()
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyMedium)
-                Switch(
-                    checked = state.useDynamicColor,
-                    onCheckedChange = { onAction(WorkbenchAction.ToggleDynamicColor(it)) },
+                Text(
+                    text = stringResource(R.string.settings_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.weight(1f),
                 )
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(stringResource(R.string.settings_pro_preview), style = MaterialTheme.typography.bodyMedium)
-                    Text(
-                        text = stringResource(R.string.settings_pro_preview_sub),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                IconButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.testTag("btn_close_settings"),
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Close,
+                        contentDescription = stringResource(R.string.cta_cancel),
                     )
                 }
-                Switch(
-                    checked = state.entitlement.isDebugPreviewEnabled,
-                    onCheckedChange = { onAction(WorkbenchAction.ToggleDebugPro(it)) },
-                    modifier = Modifier.testTag("switch_debug_pro"),
-                )
             }
-            HorizontalDivider()
-            SettingsCloudSection(state = state, onSignInCloud = onSignInCloud, onAction = onAction)
-            Spacer(modifier = Modifier.height(16.dp))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                SettingsTaxProfileSection(
+                    state = state,
+                    onSave = { action ->
+                        onAction(action)
+                        onDismiss()
+                    },
+                )
+                HorizontalDivider()
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(R.string.settings_dynamic_color), style = MaterialTheme.typography.bodyMedium)
+                    Switch(
+                        checked = state.useDynamicColor,
+                        onCheckedChange = { onAction(WorkbenchAction.ToggleDynamicColor(it)) },
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(stringResource(R.string.settings_pro_preview), style = MaterialTheme.typography.bodyMedium)
+                        Text(
+                            text = stringResource(R.string.settings_pro_preview_sub),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = state.entitlement.isDebugPreviewEnabled,
+                        onCheckedChange = { onAction(WorkbenchAction.ToggleDebugPro(it)) },
+                        modifier = Modifier.testTag("switch_debug_pro"),
+                    )
+                }
+                HorizontalDivider()
+                SettingsCloudSection(state = state, onSignInCloud = onSignInCloud, onAction = onAction)
+                Spacer(modifier = Modifier.height(16.dp))
+            }
         }
     }
 }
